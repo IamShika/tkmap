@@ -1,6 +1,5 @@
-# Hosting at [tktour.site](https://tktour.site)
+# Hosting at [iamshika.github.io/tkmap](https://iamshika.github.io/tkmap)
 This is the map of my school, as a final project with limited budget. We used Ai to create this website and adjust everything.
-[tktour.site](https://tktour.site)
 
 # $`\textcolor{pink}{\text{VERSION : BETA 1.1NOV26}}`$
 
