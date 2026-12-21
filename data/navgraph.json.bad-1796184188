@@ -1,0 +1,2753 @@
+{
+  "nodes": {
+    "nmwyjdvrep8": {
+      "floor": 1,
+      "lat": 14.085887647246665,
+      "lng": 100.60658075129123,
+      "type": "corridor"
+    },
+    "nmwyjdvres9": {
+      "floor": 1,
+      "lat": 14.085878868295978,
+      "lng": 100.6076195009843,
+      "type": "corridor"
+    },
+    "nmwyjdvrevj": {
+      "floor": 1,
+      "lat": 14.085415880488625,
+      "lng": 100.60659201733739,
+      "type": "corridor"
+    },
+    "nmwyje5fc9b": {
+      "floor": 1,
+      "lat": 14.085408985673638,
+      "lng": 100.60761806533947,
+      "type": "corridor"
+    },
+    "nmwyjen2k9w": {
+      "floor": 1,
+      "lat": 14.08529499825795,
+      "lng": 100.60883447860618,
+      "type": "corridor"
+    },
+    "nmwyjen2kyi": {
+      "floor": 1,
+      "lat": 14.08527697048261,
+      "lng": 100.60762397475946,
+      "type": "corridor"
+    },
+    "nmwyjex48aq": {
+      "floor": 1,
+      "lat": 14.085891279223105,
+      "lng": 100.60885014804069,
+      "type": "corridor"
+    },
+    "nmwyjex48dq": {
+      "floor": 1,
+      "lat": 14.085295172840162,
+      "lng": 100.60885222581868,
+      "type": "corridor"
+    },
+    "nmwyjf72jim": {
+      "floor": 1,
+      "lat": 14.085349336910738,
+      "lng": 100.60890799865905,
+      "type": "corridor"
+    },
+    "nmwyjf72jru": {
+      "floor": 1,
+      "lat": 14.085357400811603,
+      "lng": 100.6092170491346,
+      "type": "corridor"
+    },
+    "nmwyjf72jvt": {
+      "floor": 1,
+      "lat": 14.085910667330964,
+      "lng": 100.60890497918916,
+      "type": "corridor"
+    },
+    "nmwyjfffk2g": {
+      "floor": 1,
+      "lat": 14.085318603751192,
+      "lng": 100.6088521441483,
+      "type": "corridor"
+    },
+    "nmwyjfffk7w": {
+      "floor": 1,
+      "lat": 14.085327509364319,
+      "lng": 100.60922476732918,
+      "type": "corridor"
+    },
+    "nmwyjhe6ye5": {
+      "floor": 1,
+      "lat": 14.084244829120806,
+      "lng": 100.6088416080724,
+      "type": "corridor"
+    },
+    "nmwyjhllm41": {
+      "floor": 1,
+      "lat": 14.084560037171626,
+      "lng": 100.60884479445706,
+      "type": "corridor"
+    },
+    "nmwyjhllmfo": {
+      "floor": 1,
+      "lat": 14.084570372723846,
+      "lng": 100.6075997696077,
+      "type": "corridor"
+    },
+    "nmwyji13cbm": {
+      "floor": 1,
+      "lat": 14.084924340718393,
+      "lng": 100.60884847713974,
+      "type": "corridor"
+    },
+    "nmwyji13cd0": {
+      "floor": 1,
+      "lat": 14.084923544847603,
+      "lng": 100.60761186784146,
+      "type": "corridor"
+    },
+    "nmwyji96yyi": {
+      "floor": 1,
+      "lat": 14.084254402020917,
+      "lng": 100.60758984748594,
+      "type": "corridor"
+    },
+    "nmwyjiha2v": {
+      "floor": 1,
+      "lat": 14.084563546393127,
+      "lng": 100.60698520388172,
+      "type": "corridor"
+    },
+    "nmwyjiw7lj0": {
+      "floor": 1,
+      "lat": 14.085107919548008,
+      "lng": 100.60660754170135,
+      "type": "corridor"
+    },
+    "nmwyjiw7ls9": {
+      "floor": 1,
+      "lat": 14.085089321981286,
+      "lng": 100.60615120012267,
+      "type": "corridor"
+    },
+    "nmwyjj35lct": {
+      "floor": 1,
+      "lat": 14.08508527683179,
+      "lng": 100.6070612328989,
+      "type": "corridor"
+    },
+    "nmwyjj35lse": {
+      "floor": 1,
+      "lat": 14.085079861106692,
+      "lng": 100.60664047970766,
+      "type": "corridor"
+    },
+    "nmwyjjh0haf": {
+      "floor": 1,
+      "lat": 14.084975446414347,
+      "lng": 100.60709937951441,
+      "type": "corridor"
+    },
+    "nmwyjjh0hd6": {
+      "floor": 1,
+      "lat": 14.085085611428767,
+      "lng": 100.60708215634429,
+      "type": "corridor"
+    },
+    "nmwyjjh0hga": {
+      "floor": 1,
+      "lat": 14.084848920311899,
+      "lng": 100.6072244956269,
+      "type": "corridor"
+    },
+    "nmwyjjp6qdx": {
+      "floor": 1,
+      "lat": 14.084857004018845,
+      "lng": 100.60760958842458,
+      "type": "corridor"
+    },
+    "nmwyjjxvu5n": {
+      "floor": 1,
+      "lat": 14.084510386701282,
+      "lng": 100.6068147127782,
+      "type": "corridor"
+    },
+    "nmwyjjxvuib": {
+      "floor": 1,
+      "lat": 14.085081864853532,
+      "lng": 100.6067961528376,
+      "type": "corridor"
+    },
+    "nmwyjk4m28z": {
+      "floor": 1,
+      "lat": 14.085083677286695,
+      "lng": 100.60693696261349,
+      "type": "corridor"
+    },
+    "nmwyjk4m2wm": {
+      "floor": 1,
+      "lat": 14.08454680539586,
+      "lng": 100.60694387401094,
+      "type": "corridor"
+    },
+    "nmwyjk8refc": {
+      "floor": 1,
+      "lat": 14.084831424512108,
+      "lng": 100.60694020997884,
+      "type": "corridor"
+    },
+    "nmwyjk8rexe": {
+      "floor": 1,
+      "lat": 14.084813867602074,
+      "lng": 100.60680485660528,
+      "type": "corridor"
+    },
+    "nmwyjkgbkwo": {
+      "floor": 1,
+      "lat": 14.084808562669863,
+      "lng": 100.60664755053284,
+      "type": "corridor"
+    },
+    "nmwyjkv3uta": {
+      "floor": 1,
+      "lat": 14.08451071678354,
+      "lng": 100.60665244699999,
+      "type": "corridor"
+    },
+    "nmwyjl6mqu4": {
+      "floor": 1,
+      "lat": 14.084513623268435,
+      "lng": 100.60687829057343,
+      "type": "corridor"
+    },
+    "nmwyjlgqqm9": {
+      "floor": 1,
+      "lat": 14.084515795064576,
+      "lng": 100.60692531184378,
+      "type": "corridor"
+    },
+    "nmwyjlt63cm": {
+      "floor": 1,
+      "lat": 14.084240137139759,
+      "lng": 100.60690511660727,
+      "type": "corridor"
+    },
+    "nmwyjlt63ny": {
+      "floor": 1,
+      "lat": 14.08439751477134,
+      "lng": 100.60690052500615,
+      "type": "corridor"
+    },
+    "nmwyjlt63qn": {
+      "floor": 1,
+      "lat": 14.084514713528558,
+      "lng": 100.60690189565081,
+      "type": "corridor"
+    },
+    "nmwyjlt63ty": {
+      "floor": 1,
+      "lat": 14.084378215963952,
+      "lng": 100.60690562677632,
+      "type": "corridor"
+    },
+    "nmwyjm4t5gy": {
+      "floor": 1,
+      "lat": 14.084239803625252,
+      "lng": 100.60665256399568,
+      "type": "corridor"
+    },
+    "nmwyjmhg8ek": {
+      "floor": 1,
+      "lat": 14.084228187641045,
+      "lng": 100.60620546822327,
+      "type": "corridor"
+    },
+    "nmwyjmy4qbu": {
+      "floor": 1,
+      "lat": 14.08401507020541,
+      "lng": 100.60623907856103,
+      "type": "corridor"
+    },
+    "nmwyjmy4qh7": {
+      "floor": 1,
+      "lat": 14.084094769293955,
+      "lng": 100.60623472165685,
+      "type": "corridor"
+    },
+    "nmwyjmy4qmn": {
+      "floor": 1,
+      "lat": 14.083984825658646,
+      "lng": 100.60663491829655,
+      "type": "corridor"
+    },
+    "nmwyjmy4qrx": {
+      "floor": 1,
+      "lat": 14.083976373811595,
+      "lng": 100.60627080635942,
+      "type": "corridor"
+    },
+    "nmwyjnckyhj": {
+      "floor": 1,
+      "lat": 14.085349455643751,
+      "lng": 100.60676798794964,
+      "type": "corridor"
+    },
+    "nmwyjnckypm": {
+      "floor": 1,
+      "lat": 14.0852035597283,
+      "lng": 100.60676844782233,
+      "type": "corridor"
+    },
+    "nmwyjngmwec": {
+      "floor": 1,
+      "lat": 14.085203193316973,
+      "lng": 100.60660273893428,
+      "type": "corridor"
+    },
+    "nmwyjnoznjs": {
+      "floor": 1,
+      "lat": 14.085229503419109,
+      "lng": 100.60762234873184,
+      "type": "corridor"
+    },
+    "nmwyjnoznx": {
+      "floor": 1,
+      "lat": 14.0852473420898,
+      "lng": 100.6067683098177,
+      "type": "corridor"
+    },
+    "nmwyjnvnm4z": {
+      "floor": 1,
+      "lat": 14.085084589770181,
+      "lng": 100.60700785438361,
+      "type": "corridor"
+    },
+    "nmwyjnvnmfk": {
+      "floor": 1,
+      "lat": 14.085242394453582,
+      "lng": 100.60700518138377,
+      "type": "corridor"
+    },
+    "nmwyjqnyi7i": {
+      "floor": 1,
+      "lat": 14.085867433109676,
+      "lng": 100.6089052117517,
+      "type": "corridor"
+    },
+    "nmwyjqnyirf": {
+      "floor": 1,
+      "lat": 14.085875402166778,
+      "lng": 100.60965436174797,
+      "type": "corridor"
+    },
+    "nmwyjqzj5nt": {
+      "floor": 1,
+      "lat": 14.085960597495657,
+      "lng": 100.60909511905038,
+      "type": "corridor"
+    },
+    "nmwyjqzj5oz": {
+      "floor": 1,
+      "lat": 14.085992305378781,
+      "lng": 100.60907122961265,
+      "type": "corridor"
+    },
+    "nmwyjqzj5ql": {
+      "floor": 1,
+      "lat": 14.08599515093887,
+      "lng": 100.60889745102293,
+      "type": "corridor"
+    },
+    "nmwyjraeq7g": {
+      "floor": 1,
+      "lat": 14.0842653314631,
+      "lng": 100.60925182484488,
+      "type": "corridor"
+    },
+    "nmwyjraeqp1": {
+      "floor": 1,
+      "lat": 14.084265366060034,
+      "lng": 100.60884181567683,
+      "type": "corridor"
+    },
+    "nmwyjrshdeo": {
+      "floor": 1,
+      "lat": 14.08438022852198,
+      "lng": 100.60913367730018,
+      "type": "corridor"
+    },
+    "nmwyjrshe4p": {
+      "floor": 1,
+      "lat": 14.084408980690611,
+      "lng": 100.60913309604877,
+      "type": "corridor"
+    },
+    "nmwyjrshej5": {
+      "floor": 1,
+      "lat": 14.0844095444846,
+      "lng": 100.60908601555042,
+      "type": "corridor"
+    },
+    "nmwyjs18x6t": {
+      "floor": 1,
+      "lat": 14.084409273069493,
+      "lng": 100.60910868049321,
+      "type": "corridor"
+    },
+    "nmwyjs18xwd": {
+      "floor": 1,
+      "lat": 14.08488481948234,
+      "lng": 100.6090955662064,
+      "type": "corridor"
+    },
+    "nmwyjs6rudv": {
+      "floor": 1,
+      "lat": 14.084886510807706,
+      "lng": 100.60902639856232,
+      "type": "corridor"
+    },
+    "nmwyjsdu9rr": {
+      "floor": 1,
+      "lat": 14.084721091333265,
+      "lng": 100.60902244614766,
+      "type": "corridor"
+    },
+    "nmwyjsdu9uk": {
+      "floor": 1,
+      "lat": 14.084721693417642,
+      "lng": 100.60910006478308,
+      "type": "corridor"
+    },
+    "nmwyjso1ug1": {
+      "floor": 1,
+      "lat": 14.085184547295086,
+      "lng": 100.60885110752383,
+      "type": "corridor"
+    },
+    "nmwyjso1uvd": {
+      "floor": 1,
+      "lat": 14.085183454039537,
+      "lng": 100.6092229894225,
+      "type": "corridor"
+    },
+    "nmwyjt1ghbx": {
+      "floor": 1,
+      "lat": 14.085184061833276,
+      "lng": 100.60901624225328,
+      "type": "corridor"
+    },
+    "nmwyjt1ghor": {
+      "floor": 1,
+      "lat": 14.084637049161131,
+      "lng": 100.6090170182855,
+      "type": "corridor"
+    },
+    "nmwyjt6c2z4": {
+      "floor": 1,
+      "lat": 14.08472092270188,
+      "lng": 100.60901689929635,
+      "type": "corridor"
+    },
+    "nmwyjtaypjy": {
+      "floor": 1,
+      "lat": 14.08488740370486,
+      "lng": 100.60901666311422,
+      "type": "corridor"
+    },
+    "nmx2pxnrhhl": {
+      "floor": 1,
+      "lat": 14.086019878665326,
+      "lng": 100.60979728351208,
+      "name": "ประตู 1",
+      "num": 1,
+      "type": "gate"
+    },
+    "nmx2pxux6pr": {
+      "floor": 1,
+      "lat": 14.086011857213805,
+      "lng": 100.60886871997803,
+      "name": "ประตู 2",
+      "num": 2,
+      "type": "gate"
+    },
+    "nmx2py1x0yt": {
+      "floor": 1,
+      "lat": 14.086030470434281,
+      "lng": 100.6076109672212,
+      "name": "ประตู 3",
+      "num": 3,
+      "type": "gate"
+    },
+    "nmx2py94yz8": {
+      "floor": 1,
+      "lat": 14.086019643241926,
+      "lng": 100.60658377181568,
+      "name": "ประตู 4",
+      "num": 4,
+      "type": "gate"
+    },
+    "nmx2s0byrpi": {
+      "floor": 1,
+      "lat": 14.085081857735329,
+      "lng": 100.60759947357984,
+      "name": "ประตูห้องสมุด",
+      "placeId": "room_mx2s01zf8s",
+      "type": "door"
+    }
+  },
+  "edges": [
+    {
+      "from": "nmwyjdvres9",
+      "to": "nmwyjdvrep8"
+    },
+    {
+      "from": "nmwyjdvrep8",
+      "to": "nmwyjdvrevj"
+    },
+    {
+      "from": "nmwyjdvrevj",
+      "to": "nmwyje5fc9b"
+    },
+    {
+      "from": "nmwyje5fc9b",
+      "to": "nmwyjdvres9"
+    },
+    {
+      "from": "nmwyje5fc9b",
+      "to": "nmwyjen2kyi"
+    },
+    {
+      "from": "nmwyjen2kyi",
+      "to": "nmwyjen2k9w"
+    },
+    {
+      "from": "nmwyjex48dq",
+      "to": "nmwyjen2k9w"
+    },
+    {
+      "from": "nmwyjf72jim",
+      "to": "nmwyjf72jru"
+    },
+    {
+      "from": "nmwyjex48aq",
+      "to": "nmwyjfffk2g"
+    },
+    {
+      "from": "nmwyjfffk2g",
+      "to": "nmwyjex48dq"
+    },
+    {
+      "from": "nmwyjfffk2g",
+      "to": "nmwyjfffk7w"
+    },
+    {
+      "from": "nmwyjhllm41",
+      "to": "nmwyjhllmfo"
+    },
+    {
+      "from": "nmwyji13cbm",
+      "to": "nmwyjhllm41"
+    },
+    {
+      "from": "nmwyji13cd0",
+      "to": "nmwyji13cbm"
+    },
+    {
+      "from": "nmwyjhe6ye5",
+      "to": "nmwyji96yyi"
+    },
+    {
+      "from": "nmwyji96yyi",
+      "to": "nmwyjhllmfo"
+    },
+    {
+      "from": "nmwyjhllmfo",
+      "to": "nmwyjiha2v"
+    },
+    {
+      "from": "nmwyjiw7ls9",
+      "to": "nmwyjiw7lj0"
+    },
+    {
+      "from": "nmwyjjh0hga",
+      "to": "nmwyjjh0haf"
+    },
+    {
+      "from": "nmwyjjh0haf",
+      "to": "nmwyjjh0hd6"
+    },
+    {
+      "from": "nmwyjjh0hd6",
+      "to": "nmwyjj35lct"
+    },
+    {
+      "from": "nmwyjhllmfo",
+      "to": "nmwyjjp6qdx"
+    },
+    {
+      "from": "nmwyjjp6qdx",
+      "to": "nmwyji13cd0"
+    },
+    {
+      "from": "nmwyjjp6qdx",
+      "to": "nmwyjjh0hga"
+    },
+    {
+      "from": "nmwyjj35lse",
+      "to": "nmwyjjxvuib"
+    },
+    {
+      "from": "nmwyjjxvuib",
+      "to": "nmwyjk4m28z"
+    },
+    {
+      "from": "nmwyjk4m2wm",
+      "to": "nmwyjk8refc"
+    },
+    {
+      "from": "nmwyjk8refc",
+      "to": "nmwyjk4m28z"
+    },
+    {
+      "from": "nmwyjjxvuib",
+      "to": "nmwyjk8rexe"
+    },
+    {
+      "from": "nmwyjk8rexe",
+      "to": "nmwyjjxvu5n"
+    },
+    {
+      "from": "nmwyjk8refc",
+      "to": "nmwyjk8rexe"
+    },
+    {
+      "from": "nmwyjk8rexe",
+      "to": "nmwyjkgbkwo"
+    },
+    {
+      "from": "nmwyjkgbkwo",
+      "to": "nmwyjj35lse"
+    },
+    {
+      "from": "nmwyjj35lse",
+      "to": "nmwyjiw7lj0"
+    },
+    {
+      "from": "nmwyjkgbkwo",
+      "to": "nmwyjkv3uta"
+    },
+    {
+      "from": "nmwyjjxvu5n",
+      "to": "nmwyjkv3uta"
+    },
+    {
+      "from": "nmwyjjxvu5n",
+      "to": "nmwyjl6mqu4"
+    },
+    {
+      "from": "nmwyjlgqqm9",
+      "to": "nmwyjk4m2wm"
+    },
+    {
+      "from": "nmwyjk4m2wm",
+      "to": "nmwyjiha2v"
+    },
+    {
+      "from": "nmwyjl6mqu4",
+      "to": "nmwyjlt63qn"
+    },
+    {
+      "from": "nmwyjlt63qn",
+      "to": "nmwyjlgqqm9"
+    },
+    {
+      "from": "nmwyjlt63qn",
+      "to": "nmwyjlt63ny"
+    },
+    {
+      "from": "nmwyjlt63ny",
+      "to": "nmwyjlt63ty"
+    },
+    {
+      "from": "nmwyjlt63ty",
+      "to": "nmwyjlt63cm"
+    },
+    {
+      "from": "nmwyjlt63cm",
+      "to": "nmwyji96yyi"
+    },
+    {
+      "from": "nmwyjlt63cm",
+      "to": "nmwyjm4t5gy"
+    },
+    {
+      "from": "nmwyjm4t5gy",
+      "to": "nmwyjkv3uta"
+    },
+    {
+      "from": "nmwyjm4t5gy",
+      "to": "nmwyjmhg8ek"
+    },
+    {
+      "from": "nmwyjmy4qh7",
+      "to": "nmwyjmy4qbu"
+    },
+    {
+      "from": "nmwyjmy4qbu",
+      "to": "nmwyjmy4qrx"
+    },
+    {
+      "from": "nmwyjmy4qrx",
+      "to": "nmwyjmy4qmn"
+    },
+    {
+      "from": "nmwyjiw7lj0",
+      "to": "nmwyjngmwec"
+    },
+    {
+      "from": "nmwyjngmwec",
+      "to": "nmwyjdvrevj"
+    },
+    {
+      "from": "nmwyjnckypm",
+      "to": "nmwyjngmwec"
+    },
+    {
+      "from": "nmwyji13cd0",
+      "to": "nmwyjnoznjs"
+    },
+    {
+      "from": "nmwyjnoznjs",
+      "to": "nmwyjen2kyi"
+    },
+    {
+      "from": "nmwyjnckyhj",
+      "to": "nmwyjnoznx"
+    },
+    {
+      "from": "nmwyjnoznx",
+      "to": "nmwyjnckypm"
+    },
+    {
+      "from": "nmwyjnoznjs",
+      "to": "nmwyjnvnmfk"
+    },
+    {
+      "from": "nmwyjnvnmfk",
+      "to": "nmwyjnoznx"
+    },
+    {
+      "from": "nmwyjk4m28z",
+      "to": "nmwyjnvnm4z"
+    },
+    {
+      "from": "nmwyjnvnm4z",
+      "to": "nmwyjj35lct"
+    },
+    {
+      "from": "nmwyjnvnmfk",
+      "to": "nmwyjnvnm4z"
+    },
+    {
+      "from": "nmwyjf72jvt",
+      "to": "nmwyjqnyi7i"
+    },
+    {
+      "from": "nmwyjqnyi7i",
+      "to": "nmwyjf72jim"
+    },
+    {
+      "from": "nmwyjqnyirf",
+      "to": "nmwyjqnyi7i"
+    },
+    {
+      "from": "nmwyjqzj5nt",
+      "to": "nmwyjqzj5oz"
+    },
+    {
+      "from": "nmwyjqzj5oz",
+      "to": "nmwyjqzj5ql"
+    },
+    {
+      "from": "nmwyjhllm41",
+      "to": "nmwyjraeqp1"
+    },
+    {
+      "from": "nmwyjraeqp1",
+      "to": "nmwyjhe6ye5"
+    },
+    {
+      "from": "nmwyjraeqp1",
+      "to": "nmwyjraeq7g"
+    },
+    {
+      "from": "nmwyjrshdeo",
+      "to": "nmwyjrshe4p"
+    },
+    {
+      "from": "nmwyjrshe4p",
+      "to": "nmwyjs18x6t"
+    },
+    {
+      "from": "nmwyjs18x6t",
+      "to": "nmwyjrshej5"
+    },
+    {
+      "from": "nmwyjs18xwd",
+      "to": "nmwyjs6rudv"
+    },
+    {
+      "from": "nmwyjs18x6t",
+      "to": "nmwyjsdu9uk"
+    },
+    {
+      "from": "nmwyjsdu9uk",
+      "to": "nmwyjs18xwd"
+    },
+    {
+      "from": "nmwyjsdu9uk",
+      "to": "nmwyjsdu9rr"
+    },
+    {
+      "from": "nmwyjex48dq",
+      "to": "nmwyjso1ug1"
+    },
+    {
+      "from": "nmwyjso1ug1",
+      "to": "nmwyji13cbm"
+    },
+    {
+      "from": "nmwyjso1ug1",
+      "to": "nmwyjt1ghbx"
+    },
+    {
+      "from": "nmwyjt1ghbx",
+      "to": "nmwyjso1uvd"
+    },
+    {
+      "from": "nmwyjt6c2z4",
+      "to": "nmwyjt1ghor"
+    },
+    {
+      "from": "nmwyjt6c2z4",
+      "to": "nmwyjsdu9rr"
+    },
+    {
+      "from": "nmwyjt1ghbx",
+      "to": "nmwyjtaypjy"
+    },
+    {
+      "from": "nmwyjtaypjy",
+      "to": "nmwyjt6c2z4"
+    },
+    {
+      "from": "nmwyjs6rudv",
+      "to": "nmwyjtaypjy"
+    }
+  ],
+  "transitions": [],
+  "areas": [
+    {
+      "floor": 1,
+      "id": "amx2q03htb3",
+      "poly": [
+        [
+          14.085070913237033,
+          100.60678149169149
+        ],
+        [
+          14.084831041463346,
+          100.60678958801844
+        ],
+        [
+          14.084820132798527,
+          100.60665785360828
+        ],
+        [
+          14.08506909601445,
+          100.60665038989038
+        ]
+      ]
+    },
+    {
+      "floor": 1,
+      "id": "amx2q123hzh",
+      "poly": [
+        [
+          14.084795766654338,
+          100.60665604537797
+        ],
+        [
+          14.084800571749227,
+          100.60678996958643
+        ],
+        [
+          14.084526914418419,
+          100.60679350143528
+        ],
+        [
+          14.084526748581993,
+          100.60666288673929
+        ]
+      ]
+    },
+    {
+      "floor": 1,
+      "id": "amx2q1mps6n",
+      "poly": [
+        [
+          14.08602037608324,
+          100.60653297535401
+        ],
+        [
+          14.086019654024625,
+          100.60660623022545
+        ],
+        [
+          14.085991345957751,
+          100.60661320253519
+        ],
+        [
+          14.085984028229802,
+          100.60664077865317
+        ],
+        [
+          14.085890933744707,
+          100.60664030964665
+        ],
+        [
+          14.085890279025406,
+          100.60655026211208
+        ],
+        [
+          14.085900720824455,
+          100.60651711552651
+        ],
+        [
+          14.085978635360277,
+          100.6065218443785
+        ]
+      ]
+    },
+    {
+      "floor": 1,
+      "id": "amx2q2egkvg",
+      "poly": [
+        [
+          14.085454623644893,
+          100.60766564657774
+        ],
+        [
+          14.085451775666755,
+          100.60882880623586
+        ],
+        [
+          14.086008235666839,
+          100.60884518412547
+        ],
+        [
+          14.085999277037558,
+          100.60766867939236
+        ],
+        [
+          14.08572513018376,
+          100.60765171902347
+        ]
+      ]
+    },
+    {
+      "floor": 1,
+      "id": "amx2q3famg5",
+      "poly": [
+        [
+          14.085600566845216,
+          100.60919668625019
+        ],
+        [
+          14.085607033216391,
+          100.60939581249744
+        ],
+        [
+          14.084232128541572,
+          100.60937485772939
+        ],
+        [
+          14.084246673544868,
+          100.6091604356356
+        ]
+      ]
+    },
+    {
+      "floor": 1,
+      "id": "amx2q4rn4r",
+      "poly": [
+        [
+          14.085451989439875,
+          100.60979119901424
+        ],
+        [
+          14.085441167356862,
+          100.60989209144174
+        ],
+        [
+          14.08537776271828,
+          100.61001291663786
+        ],
+        [
+          14.08528367540201,
+          100.6100919519256
+        ],
+        [
+          14.085012282181182,
+          100.61012924855936
+        ],
+        [
+          14.084711357419039,
+          100.61013973718872
+        ],
+        [
+          14.084327670634437,
+          100.61013474101071
+        ],
+        [
+          14.084175708688946,
+          100.61005476940835
+        ],
+        [
+          14.084097628179649,
+          100.60997948266976
+        ],
+        [
+          14.084049522901893,
+          100.6098654193379
+        ],
+        [
+          14.08404949055739,
+          100.60980619208613
+        ],
+        [
+          14.084060824008816,
+          100.60970100105419
+        ],
+        [
+          14.084107624303158,
+          100.60961611867657
+        ],
+        [
+          14.084152333944417,
+          100.60955395932359
+        ],
+        [
+          14.084268660229114,
+          100.60947065859818
+        ],
+        [
+          14.084448861187312,
+          100.60947001440377
+        ],
+        [
+          14.08476060416487,
+          100.60946245182043
+        ],
+        [
+          14.085105520436187,
+          100.6094653487645
+        ],
+        [
+          14.085266320896523,
+          100.60948894586602
+        ],
+        [
+          14.085371425532841,
+          100.60957606901587
+        ],
+        [
+          14.08542699672347,
+          100.60966542414775
+        ],
+        [
+          14.08544504211109,
+          100.60973717023938
+        ]
+      ]
+    },
+    {
+      "floor": 1,
+      "id": "amx2q56ixs1",
+      "poly": [
+        [
+          14.08560873667443,
+          100.60760500282629
+        ],
+        [
+          14.085617234608094,
+          100.60749211755262
+        ],
+        [
+          14.085425944014986,
+          100.60748314805625
+        ],
+        [
+          14.085421446929985,
+          100.60760394744204
+        ]
+      ]
+    },
+    {
+      "floor": 1,
+      "id": "amx2q5ro8mf",
+      "poly": [
+        [
+          14.085452905118856,
+          100.60661136197547
+        ],
+        [
+          14.085444827146432,
+          100.60686709247221
+        ],
+        [
+          14.085724011096815,
+          100.60688305498769
+        ],
+        [
+          14.085729481398161,
+          100.606603421523
+        ]
+      ]
+    },
+    {
+      "floor": 1,
+      "id": "amx2q6i41vw",
+      "poly": [
+        [
+          14.085572473559182,
+          100.60957456554473
+        ],
+        [
+          14.085566038387611,
+          100.60938884491156
+        ],
+        [
+          14.08561851104021,
+          100.60939332653004
+        ],
+        [
+          14.085612591868554,
+          100.60957684220244
+        ]
+      ]
+    },
+    {
+      "floor": 1,
+      "id": "amx2q7bs7ae",
+      "poly": [
+        [
+          14.084240247920008,
+          100.60659760390263
+        ],
+        [
+          14.084145664926709,
+          100.60660449915616
+        ],
+        [
+          14.084140992892927,
+          100.60625531299581
+        ],
+        [
+          14.084225241156844,
+          100.60625299038708
+        ]
+      ]
+    },
+    {
+      "floor": 1,
+      "id": "amx2s7w6ltl",
+      "poly": [
+        [
+          14.084925748016175,
+          100.60761185376782
+        ],
+        [
+          14.084922422224693,
+          100.60776806567856
+        ],
+        [
+          14.084608246034307,
+          100.60777037398697
+        ],
+        [
+          14.084599401988385,
+          100.6076110071075
+        ],
+        [
+          14.08465580201576,
+          100.60760748188613
+        ],
+        [
+          14.084660825536986,
+          100.60763966348878
+        ],
+        [
+          14.08485889520881,
+          100.60764555748784
+        ],
+        [
+          14.084864505676777,
+          100.60761532984685
+        ]
+      ]
+    },
+    {
+      "id": "amx2sa3uel4",
+      "floor": 1,
+      "poly": [
+        [
+          14.084734332609699,
+          100.6077684467935
+        ],
+        [
+          14.084706775935615,
+          100.60862284156781
+        ],
+        [
+          14.08456607124593,
+          100.60862034906523
+        ],
+        [
+          14.08457103998606,
+          100.60776905861081
+        ]
+      ]
+    },
+    {
+      "id": "amx2sb8l71h",
+      "floor": 1,
+      "poly": [
+        [
+          14.084860210540867,
+          100.6077677630567
+        ],
+        [
+          14.084855770204541,
+          100.60868666787417
+        ],
+        [
+          14.08492231146883,
+          100.6086918956268
+        ],
+        [
+          14.084923458777865,
+          100.60776592954915
+        ]
+      ]
+    }
+  ],
+  "autoFromPins": false,
+  "settings": {
+    "joinDistance": 0
+  },
+  "version": "4"
+} "lng": 100.60732076907148,
+      "type": "corridor"
+    },
+    "nmwbqcma94f": {
+      "floor": 1,
+      "lat": 14.08493172312463,
+      "lng": 100.60798805726797,
+      "type": "corridor"
+    },
+    "nmwbqegmd19": {
+      "floor": 1,
+      "lat": 14.085300294012598,
+      "lng": 100.60809735565492,
+      "type": "corridor"
+    },
+    "nmwbqf5g86d": {
+      "floor": 4,
+      "lat": 14.08515923538937,
+      "lng": 100.6080721544376,
+      "type": "stairs"
+    },
+    "nmwbqf5g8hz": {
+      "floor": 2,
+      "lat": 14.08515923538937,
+      "lng": 100.6080721544376,
+      "type": "stairs"
+    },
+    "nmwbqf5g8tz": {
+      "floor": 3,
+      "lat": 14.08515923538937,
+      "lng": 100.6080721544376,
+      "type": "stairs"
+    },
+    "nmwbqg8jq3u": {
+      "floor": 1,
+      "lat": 14.084930438056471,
+      "lng": 100.60840052604,
+      "type": "corridor"
+    },
+    "nmwbqhwr8qo": {
+      "floor": 1,
+      "lat": 14.08529790516509,
+      "lng": 100.60853181166249,
+      "type": "corridor"
+    },
+    "nmwbqicjvgu": {
+      "floor": 3,
+      "lat": 14.085131477975224,
+      "lng": 100.608552769303,
+      "type": "stairs"
+    },
+    "nmwbqicjvkv": {
+      "floor": 2,
+      "lat": 14.085131477975224,
+      "lng": 100.608552769303,
+      "type": "stairs"
+    },
+    "nmwbqicjvvq": {
+      "floor": 4,
+      "lat": 14.085131477975224,
+      "lng": 100.608552769303,
+      "type": "stairs"
+    },
+    "nmwbqoxrfqv": {
+      "floor": 1,
+      "lat": 14.085326880473959,
+      "lng": 100.6089062933686,
+      "type": "corridor"
+    },
+    "nmwbqozwlqp": {
+      "floor": 1,
+      "lat": 14.085327520940412,
+      "lng": 100.60895390723404,
+      "type": "corridor"
+    },
+    "nmwbqp4k5if": {
+      "floor": 1,
+      "lat": 14.085261774974455,
+      "lng": 100.60885221295558,
+      "type": "corridor"
+    },
+    "nmwbqvk0rjv": {
+      "floor": 3,
+      "lat": 14.0849405310084,
+      "lng": 100.60892056338037,
+      "type": "stairs"
+    },
+    "nmwbqvk0rxl": {
+      "floor": 2,
+      "lat": 14.0849405310084,
+      "lng": 100.60892056338037,
+      "type": "stairs"
+    },
+    "nmwbqvk0ssd": {
+      "floor": 1,
+      "lat": 14.084939730664976,
+      "lng": 100.60888158724231,
+      "type": "corridor"
+    },
+    "nmwbqwguawn": {
+      "floor": 1,
+      "lat": 14.084844399877433,
+      "lng": 100.60888366801949,
+      "type": "corridor"
+    },
+    "nmwbqxfvexi": {
+      "floor": 1,
+      "lat": 14.08479052616643,
+      "lng": 100.60892365821891,
+      "type": "corridor"
+    },
+    "nmwbqylo2d8": {
+      "floor": 2,
+      "lat": 14.08464221503678,
+      "lng": 100.60892065790597,
+      "type": "stairs"
+    },
+    "nmwbqylo2mh": {
+      "floor": 4,
+      "lat": 14.08464221503678,
+      "lng": 100.60892065790597,
+      "type": "stairs"
+    },
+    "nmwbqylo2tr": {
+      "floor": 3,
+      "lat": 14.08464221503678,
+      "lng": 100.60892065790597,
+      "type": "stairs"
+    },
+    "nmwbqz17e4w": {
+      "floor": 4,
+      "lat": 14.0846425829384,
+      "lng": 100.60892068975619,
+      "type": "stairs"
+    },
+    "nmwbqz17e8s": {
+      "floor": 2,
+      "lat": 14.0846425829384,
+      "lng": 100.60892068975619,
+      "type": "stairs"
+    },
+    "nmwbqz17emq": {
+      "floor": 3,
+      "lat": 14.0846425829384,
+      "lng": 100.60892068975619,
+      "type": "stairs"
+    },
+    "nmwbr6789o9": {
+      "floor": 1,
+      "lat": 14.084471550281755,
+      "lng": 100.60909666365785,
+      "type": "corridor"
+    },
+    "nmwbr6rgdq7": {
+      "floor": 1,
+      "lat": 14.084542962790385,
+      "lng": 100.60909662780753,
+      "type": "corridor"
+    },
+    "nmwbr73upp": {
+      "floor": 1,
+      "lat": 14.084570811023454,
+      "lng": 100.60909661382723,
+      "type": "corridor"
+    },
+    "nmwbr8krilw": {
+      "floor": 1,
+      "lat": 14.084534520223386,
+      "lng": 100.60902038811713,
+      "type": "corridor"
+    },
+    "nmwbr8sumi1": {
+      "floor": 1,
+      "lat": 14.084542341207344,
+      "lng": 100.60902027391202,
+      "type": "corridor"
+    },
+    "nmwbrau7uuv": {
+      "floor": 1,
+      "lat": 14.084699536283976,
+      "lng": 100.60909654920493,
+      "type": "corridor"
+    },
+    "nmwbrdlup0": {
+      "floor": 5,
+      "lat": 14.084878936375048,
+      "lng": 100.6085177494756,
+      "type": "elevator"
+    },
+    "nmwbrdlup9q": {
+      "floor": 6,
+      "lat": 14.084878936375048,
+      "lng": 100.6085177494756,
+      "type": "elevator"
+    },
+    "nmwbrdlupb7": {
+      "floor": 2,
+      "lat": 14.084878936375048,
+      "lng": 100.6085177494756,
+      "type": "elevator"
+    },
+    "nmwbrdlupdh": {
+      "floor": 4,
+      "lat": 14.084878936375048,
+      "lng": 100.6085177494756,
+      "type": "elevator"
+    },
+    "nmwbrdlupl3": {
+      "floor": 3,
+      "lat": 14.084878936375048,
+      "lng": 100.6085177494756,
+      "type": "elevator"
+    },
+    "nmwbrdlupmj": {
+      "floor": 1,
+      "lat": 14.084930072313085,
+      "lng": 100.60851791882166,
+      "type": "corridor"
+    },
+    "nmwbrevx17b": {
+      "floor": 6,
+      "lat": 14.084901774150168,
+      "lng": 100.60801716346128,
+      "type": "elevator"
+    },
+    "nmwbrevx1ct": {
+      "floor": 2,
+      "lat": 14.084901774150168,
+      "lng": 100.60801716346128,
+      "type": "elevator"
+    },
+    "nmwbrevx1f5": {
+      "floor": 4,
+      "lat": 14.084901774150168,
+      "lng": 100.60801716346128,
+      "type": "elevator"
+    },
+    "nmwbrevx1qx": {
+      "floor": 5,
+      "lat": 14.084901774150168,
+      "lng": 100.60801716346128,
+      "type": "elevator"
+    },
+    "nmwbrevx1vj": {
+      "floor": 3,
+      "lat": 14.084901774150168,
+      "lng": 100.60801716346128,
+      "type": "elevator"
+    },
+    "nmwbrevx2xf": {
+      "floor": 1,
+      "lat": 14.084931632134687,
+      "lng": 100.60801726234149,
+      "type": "corridor"
+    },
+    "nmwbrfakq4l": {
+      "floor": 5,
+      "lat": 14.08485987971271,
+      "lng": 100.60851691152607,
+      "type": "stairs"
+    },
+    "nmwbrfakq9d": {
+      "floor": 4,
+      "lat": 14.08485987971271,
+      "lng": 100.60851691152607,
+      "type": "stairs"
+    },
+    "nmwbrfakqj1": {
+      "floor": 2,
+      "lat": 14.08485987971271,
+      "lng": 100.60851691152607,
+      "type": "stairs"
+    },
+    "nmwbrfakqo9": {
+      "floor": 3,
+      "lat": 14.08485987971271,
+      "lng": 100.60851691152607,
+      "type": "stairs"
+    },
+    "nmwbrfakqqp": {
+      "floor": 6,
+      "lat": 14.08485987971271,
+      "lng": 100.60851691152607,
+      "type": "stairs"
+    },
+    "nmwbrffpz8p": {
+      "floor": 2,
+      "lat": 14.08487562990345,
+      "lng": 100.60801804401126,
+      "type": "stairs"
+    },
+    "nmwbrffpzat": {
+      "floor": 4,
+      "lat": 14.08487562990345,
+      "lng": 100.60801804401126,
+      "type": "stairs"
+    },
+    "nmwbrffpzhu": {
+      "floor": 5,
+      "lat": 14.08487562990345,
+      "lng": 100.60801804401126,
+      "type": "stairs"
+    },
+    "nmwbrffpzsd": {
+      "floor": 3,
+      "lat": 14.08487562990345,
+      "lng": 100.60801804401126,
+      "type": "stairs"
+    },
+    "nmwbrffpztd": {
+      "floor": 6,
+      "lat": 14.08487562990345,
+      "lng": 100.60801804401126,
+      "type": "stairs"
+    },
+    "nmx2xtc89ct": {
+      "floor": 1,
+      "lat": 14.085997829043166,
+      "lng": 100.60981622168356,
+      "num": 1,
+      "type": "gate"
+    },
+    "nmx2xtf7heu": {
+      "floor": 1,
+      "lat": 14.086042318238242,
+      "lng": 100.60886501684337,
+      "num": 2,
+      "type": "gate"
+    },
+    "nmx2xti4lmd": {
+      "floor": 1,
+      "lat": 14.086059010450896,
+      "lng": 100.6076229701859,
+      "num": 3,
+      "type": "gate"
+    },
+    "nmx2xtklshr": {
+      "floor": 1,
+      "lat": 14.0860233556958,
+      "lng": 100.60658663694181,
+      "num": 4,
+      "type": "gate"
+    },
+    "nmx2xu0yyv3": {
+      "floor": 1,
+      "lat": 14.085082200044887,
+      "lng": 100.60759952014574,
+      "placeId": "room_mx2s01zf8s",
+      "type": "door"
+    },
+    "nmx2yw26fa": {
+      "floor": 1,
+      "lat": 14.084657673540375,
+      "lng": 100.60769588984667,
+      "placeId": "room_mx2yw0nn9t",
+      "type": "door"
+    },
+    "nmx2yw3mcyo": {
+      "floor": 1,
+      "lat": 14.084749497032135,
+      "lng": 100.60769736257683,
+      "placeId": "room_mx2yw0nn9t",
+      "type": "door"
+    }
+  },
+  "edges": [
+    {
+      "from": "nmwa682lkxw",
+      "to": "nmwa68si0xc"
+    },
+    {
+      "from": "nmwa68si0zx",
+      "to": "nmwa68si03m"
+    },
+    {
+      "from": "nmwa68si0d2",
+      "to": "nmwa69bm8s7"
+    },
+    {
+      "from": "nmwa68si0d2",
+      "to": "nmwa69bm8su"
+    },
+    {
+      "from": "nmwa69bm8eo",
+      "to": "nmwa69bm8s7"
+    },
+    {
+      "from": "nmwa69bm8s7",
+      "to": "nmwa69n89p2"
+    },
+    {
+      "from": "nmwa6c47kr8",
+      "to": "nmwa682lk8h"
+    },
+    {
+      "from": "nmwa6c47kr8",
+      "to": "nmwa6c47k90"
+    },
+    {
+      "from": "nmwa6c47k90",
+      "to": "nmwa6c47kd0"
+    },
+    {
+      "from": "nmwa6carkv5",
+      "to": "nmwa682lk8h"
+    },
+    {
+      "from": "nmwa6carkzg",
+      "to": "nmwa6cmmon9"
+    },
+    {
+      "from": "nmwa6c47k90",
+      "to": "nmwa6cmmofn"
+    },
+    {
+      "from": "nmwa6cmmofn",
+      "to": "nmwa6cmmon9"
+    },
+    {
+      "from": "nmwa69n897o",
+      "to": "nmwa6d5kgru"
+    },
+    {
+      "from": "nmwa6c47kd0",
+      "to": "nmwa6d5kgde"
+    },
+    {
+      "from": "nmwa6d5kgde",
+      "to": "nmwa6d5kguu"
+    },
+    {
+      "from": "nmwa6d5kguu",
+      "to": "nmwa6d5kgru"
+    },
+    {
+      "from": "nmwa6d5kgru",
+      "to": "nmwa6dajsy4"
+    },
+    {
+      "from": "nmwa6dajsy4",
+      "to": "nmwa69bm8eo"
+    },
+    {
+      "from": "nmwa6dajsy4",
+      "to": "nmwa6dajsd"
+    },
+    {
+      "from": "nmwa69bm8eo",
+      "to": "nmwa6dna88m"
+    },
+    {
+      "from": "nmwa6c47kd0",
+      "to": "nmwa6e3c8wc"
+    },
+    {
+      "from": "nmwa6e3c8uv",
+      "to": "nmwa6dsj4pa"
+    },
+    {
+      "from": "nmwa6dna88m",
+      "to": "nmwa6e7d4f7"
+    },
+    {
+      "from": "nmwa69bm8su",
+      "to": "nmwa6edrkrs"
+    },
+    {
+      "from": "nmwa6edrkrs",
+      "to": "nmwa69bm8eo"
+    },
+    {
+      "from": "nmwa6e7d4f7",
+      "to": "nmwa6edrkak"
+    },
+    {
+      "from": "nmwa6edrkak",
+      "to": "nmwa6e3c8uv"
+    },
+    {
+      "from": "nmwa6evcg6l",
+      "to": "nmwa6dsj4pa"
+    },
+    {
+      "from": "nmwa6evcg6l",
+      "to": "nmwa6evcgl7"
+    },
+    {
+      "from": "nmwa6evcgl7",
+      "to": "nmwa6evcgpd"
+    },
+    {
+      "from": "nmwa6evcgpd",
+      "to": "nmwa6evcgen"
+    },
+    {
+      "from": "nmwa6evcgen",
+      "to": "nmwa69bm8su"
+    },
+    {
+      "from": "nmwa6fr7cs5",
+      "to": "nmwa6fg3c98"
+    },
+    {
+      "from": "nmwa6c47kxq",
+      "to": "nmwa6gu40j5"
+    },
+    {
+      "from": "nmwa6gu40j5",
+      "to": "nmwa6carkzg"
+    },
+    {
+      "from": "nmwa6gu409i",
+      "to": "nmwa6hejkoi"
+    },
+    {
+      "from": "nmwa6iozk4",
+      "to": "nmwa6iozkx3"
+    },
+    {
+      "from": "nmwa6iozkx3",
+      "to": "nmwa6iozkeu"
+    },
+    {
+      "from": "nmwa6iozkeu",
+      "to": "nmwa6iozkgx"
+    },
+    {
+      "from": "nmwa6iozkgx",
+      "to": "nmwa6iozkcg"
+    },
+    {
+      "from": "nmwa6iozkcg",
+      "to": "nmwa6iozksd"
+    },
+    {
+      "from": "nmwa6iozksd",
+      "to": "nmwa6iozk1y"
+    },
+    {
+      "from": "nmwa6iozk1y",
+      "to": "nmwa6iozk56"
+    },
+    {
+      "from": "nmwa6iozk56",
+      "to": "nmwa6iozkum"
+    },
+    {
+      "from": "nmwa6iozkum",
+      "to": "nmwa6iozkp5"
+    },
+    {
+      "from": "nmwa6iozkp5",
+      "to": "nmwa6iozk1j"
+    },
+    {
+      "from": "nmwa6iozk1j",
+      "to": "nmwa68si0zx"
+    },
+    {
+      "from": "nmwa6iozkbe",
+      "to": "nmwa6iozkn8"
+    },
+    {
+      "from": "nmwa6iozkn8",
+      "to": "nmwa6iozkg1"
+    },
+    {
+      "from": "nmwa6iozkg1",
+      "to": "nmwa6iozka7"
+    },
+    {
+      "from": "nmwa6iozka7",
+      "to": "nmwa6iozkr"
+    },
+    {
+      "from": "nmwa6iozkeu",
+      "to": "nmwa6j2lk8a"
+    },
+    {
+      "from": "nmwa6j2lk8a",
+      "to": "nmwa6j2lky"
+    },
+    {
+      "from": "nmwa6j2lky",
+      "to": "nmwa6j2lkfd"
+    },
+    {
+      "from": "nmwa6j2lkfd",
+      "to": "nmwa6j2lkea"
+    },
+    {
+      "from": "nmwa6j2lkea",
+      "to": "nmwa6iozk1j"
+    },
+    {
+      "from": "nmwa68si0xc",
+      "to": "nmwa6jis7vb"
+    },
+    {
+      "from": "nmwa68si01n",
+      "to": "nmwa6jis74p"
+    },
+    {
+      "from": "nmwa6jis74p",
+      "to": "nmwa6iozkbe"
+    },
+    {
+      "from": "nmwa6cmmon9",
+      "to": "nmwa6khq1nb"
+    },
+    {
+      "from": "nmwa6khq1pe",
+      "to": "nmwa6khq1tl"
+    },
+    {
+      "from": "nmwa6khq1tl",
+      "to": "nmwa6khq1nb"
+    },
+    {
+      "from": "nmwa6kr2oqm",
+      "to": "nmwa6kr2obe"
+    },
+    {
+      "from": "nmwa6kuy839",
+      "to": "nmwa6c47k37"
+    },
+    {
+      "from": "nmwa6kr2oqm",
+      "to": "nmwa6kuy839"
+    },
+    {
+      "from": "nmwa6khq1tl",
+      "to": "nmwa6l6bktc"
+    },
+    {
+      "from": "nmwa6l6bk7y",
+      "to": "nmwa6l6bkyk"
+    },
+    {
+      "from": "nmwa6l6bkyk",
+      "to": "nmwa6l6bktc"
+    },
+    {
+      "from": "nmwa6n5gpaa",
+      "to": "nmwa6n5gpe9"
+    },
+    {
+      "from": "nmwa68si01n",
+      "to": "nmwa6nce0rg"
+    },
+    {
+      "from": "nmwa6nce0rg",
+      "to": "nmwa68si0zx"
+    },
+    {
+      "from": "nmwa6n5gpe9",
+      "to": "nmwa6nishky"
+    },
+    {
+      "from": "nmwa6nishky",
+      "to": "nmwa6nce0rg"
+    },
+    {
+      "from": "nmwa6nishmi",
+      "to": "nmwa6npso8x"
+    },
+    {
+      "from": "nmwa6pg3464",
+      "to": "nmwa6c47kxq"
+    },
+    {
+      "from": "nmwa6pi0ogi",
+      "to": "nmwa6pg3464"
+    },
+    {
+      "from": "nmwa6g46w5r",
+      "to": "nmwa6pnbc95"
+    },
+    {
+      "from": "nmwa6pnbc95",
+      "to": "nmwa6dsj4bo"
+    },
+    {
+      "from": "nmwa6gu409i",
+      "to": "nmwa6pqm0f5"
+    },
+    {
+      "from": "nmwa6pqm0f5",
+      "to": "nmwa6pscgbf"
+    },
+    {
+      "from": "nmwa6pscgbf",
+      "to": "nmwa6pttsw5"
+    },
+    {
+      "from": "nmwa6pttsw5",
+      "to": "nmwa6gu40j5"
+    },
+    {
+      "from": "nmwa6e3c8wc",
+      "to": "nmwa6q28xtk"
+    },
+    {
+      "from": "nmwa6q28xtk",
+      "to": "nmwa6e7d4f7"
+    },
+    {
+      "from": "nmwa6e3c8wc",
+      "to": "nmwa6qbk3zo"
+    },
+    {
+      "from": "nmwa6qbk3zo",
+      "to": "nmwa6c47kxq"
+    },
+    {
+      "from": "nmwa6dsj4bo",
+      "to": "nmwa6qbk36j"
+    },
+    {
+      "from": "nmwa6qbk36j",
+      "to": "nmwa6evcg6l"
+    },
+    {
+      "from": "nmwa6qbk3zo",
+      "to": "nmwa6qbk36j"
+    },
+    {
+      "from": "nmwa6pjrtvp",
+      "to": "nmwa6qijtpw"
+    },
+    {
+      "from": "nmwa6qijtpw",
+      "to": "nmwa6pi0ogi"
+    },
+    {
+      "from": "nmwa6q28xtk",
+      "to": "nmwa6qijtpw"
+    },
+    {
+      "from": "nmwa6evcgen",
+      "to": "nmwa6qznse"
+    },
+    {
+      "from": "nmwa6qznse",
+      "to": "nmwa6g46w5r"
+    },
+    {
+      "from": "nmwa6qznse",
+      "to": "nmwa6qznsp4"
+    },
+    {
+      "from": "nmwa6qznsp4",
+      "to": "nmwa6qznsq6"
+    },
+    {
+      "from": "nmwa6qznsq6",
+      "to": "nmwa6qznsyr"
+    },
+    {
+      "from": "nmwa6qznsyr",
+      "to": "nmwa6fr7c1"
+    },
+    {
+      "from": "nmwa6jis7vb",
+      "to": "nmwa6ro4wfv"
+    },
+    {
+      "from": "nmwa6ro4wfv",
+      "to": "nmwa6jis74p"
+    },
+    {
+      "from": "nmwa6ro4wm2",
+      "to": "nmwa6ro4wul"
+    },
+    {
+      "from": "nmwa6ro4wul",
+      "to": "nmwa6ro4wpl"
+    },
+    {
+      "from": "nmwa6ro4wpl",
+      "to": "nmwa6ro4wyw"
+    },
+    {
+      "from": "nmwa6ro4wyw",
+      "to": "nmwa6ro4wfv"
+    },
+    {
+      "from": "nmwa6ro4wyw",
+      "to": "nmwa6rzm8rx"
+    },
+    {
+      "from": "nmwa6rzm8rx",
+      "to": "nmwa6rzm8gs"
+    },
+    {
+      "from": "nmwa6rzm8gs",
+      "to": "nmwa682lkzg"
+    },
+    {
+      "from": "nmwa6gu409i",
+      "to": "nmwa73dw7ly"
+    },
+    {
+      "from": "nmwa73dw7ly",
+      "to": "nmwa6h2xtz"
+    },
+    {
+      "from": "nmwa73dw7ly",
+      "to": "nmwa6c47k37"
+    },
+    {
+      "from": "nmwa6c47k37",
+      "to": "nmwa73dw7s9"
+    },
+    {
+      "from": "nmwa6khq1pe",
+      "to": "nmwa74oy0zo"
+    },
+    {
+      "from": "nmwa74oy0zo",
+      "to": "nmwa74oy05i"
+    },
+    {
+      "from": "nmwa74oy0zo",
+      "to": "nmwa74rw8yy"
+    },
+    {
+      "from": "nmwa6khq1nb",
+      "to": "nmwa74wlb5w"
+    },
+    {
+      "from": "nmwa74wlb5w",
+      "to": "nmwa6carkv5"
+    },
+    {
+      "from": "nmwa74oy0zo",
+      "to": "nmwa74wlb5w"
+    },
+    {
+      "from": "nmwa6kr2obe",
+      "to": "nmwa7544ne3"
+    },
+    {
+      "from": "nmwa6l6bktc",
+      "to": "nmwa7544n8n"
+    },
+    {
+      "from": "nmwa7544n8n",
+      "to": "nmwa6kr2oqm"
+    },
+    {
+      "from": "nmwa69n897o",
+      "to": "nmwa791eo1e"
+    },
+    {
+      "from": "nmwa791eo1e",
+      "to": "nmwa6c47kr8"
+    },
+    {
+      "from": "nmwa8mim89x",
+      "to": "nmwa68si03m"
+    },
+    {
+      "from": "nmwa6npso8x",
+      "to": "nmwa8z5kghy"
+    },
+    {
+      "from": "nmwa68si03m",
+      "to": "nmwa8za47ol"
+    },
+    {
+      "from": "nmwa8za47ol",
+      "to": "nmwa68si0d2"
+    },
+    {
+      "from": "nmwa94ibqsn",
+      "to": "nmwa6iozk1y"
+    },
+    {
+      "from": "nmwa69n89p2",
+      "to": "nmwa9zb7swb"
+    },
+    {
+      "from": "nmwa6n5gpaa",
+      "to": "nmwa9zz9yw1"
+    },
+    {
+      "from": "nmwa9zz9yw1",
+      "to": "nmwa9zb7swb"
+    },
+    {
+      "from": "nmwa9zz9zrc",
+      "to": "nmwa69bm8s7"
+    },
+    {
+      "from": "nmwa6n5gpe9",
+      "to": "nmwaa1h2ypn"
+    },
+    {
+      "from": "nmwaa1h2ypn",
+      "to": "nmwaa26bgqe"
+    },
+    {
+      "from": "nmwaa26bgqe",
+      "to": "nmwaa26bg6w"
+    },
+    {
+      "from": "nmwaa26bgqe",
+      "to": "nmwaa2xsept"
+    },
+    {
+      "from": "nmwaa2xsept",
+      "to": "nmwa6n5gp3f"
+    },
+    {
+      "from": "nmwa682lkqm",
+      "to": "nmwad9x5sup"
+    },
+    {
+      "from": "nmwad9x5sup",
+      "to": "nmwa6kr2obe"
+    },
+    {
+      "from": "nmwad9x5tm5",
+      "to": "nmwa682lkzg"
+    },
+    {
+      "from": "nmwa69n89p2",
+      "to": "nmwaddi92td"
+    },
+    {
+      "from": "nmwaddi8xd6",
+      "to": "nmwaddi92td"
+    },
+    {
+      "from": "nmwaucb6rsb",
+      "to": "nmwa6kuy839"
+    },
+    {
+      "from": "nmwaucd0dfy",
+      "to": "nmwaucb6rsb"
+    },
+    {
+      "from": "nmwaucelwvu",
+      "to": "nmwaucd0dfy"
+    },
+    {
+      "from": "nmwaucfkfl6",
+      "to": "nmwaucelwvu"
+    },
+    {
+      "from": "nmwa6carkzg",
+      "to": "nmwauckmq34"
+    },
+    {
+      "from": "nmwauckmq34",
+      "to": "nmwaucitlzc"
+    },
+    {
+      "from": "nmwaucitlzc",
+      "to": "nmwaucmtbue"
+    },
+    {
+      "from": "nmwaucmtbue",
+      "to": "nmwaucfkfl6"
+    },
+    {
+      "from": "nmwa6cmmon9",
+      "to": "nmwaucz99hh"
+    },
+    {
+      "from": "nmwa7544ne3",
+      "to": "nmwbmyuczls"
+    },
+    {
+      "from": "nmwa7544ne3",
+      "to": "nmwbmyzg8u7"
+    },
+    {
+      "from": "nmwbmyzg8u7",
+      "to": "nmwa74oy05i"
+    },
+    {
+      "from": "nmwbmyuczls",
+      "to": "nmwbmz1j5lh"
+    },
+    {
+      "from": "nmwbmz1j5lh",
+      "to": "nmwbmz2uj7s"
+    },
+    {
+      "from": "nmwbmz2uj7s",
+      "to": "nmwbmz4c2fa"
+    },
+    {
+      "from": "nmwbmz4c2fa",
+      "to": "nmwbmz5gbnr"
+    },
+    {
+      "from": "nmwbmz5gbnr",
+      "to": "nmwbmz6j6ql"
+    },
+    {
+      "from": "nmwbmz6j6ql",
+      "to": "nmwbmz8pm4u"
+    },
+    {
+      "from": "nmwbmz8pm4u",
+      "to": "nmwbmza9jj6"
+    },
+    {
+      "from": "nmwbmza9jj6",
+      "to": "nmwbmzbuy6r"
+    },
+    {
+      "from": "nmwbmzbuy6r",
+      "to": "nmwa7544n8n"
+    },
+    {
+      "from": "nmwad9x5sup",
+      "to": "nmwbmzvh77x"
+    },
+    {
+      "from": "nmwa74oy05i",
+      "to": "nmwbn00m8of"
+    },
+    {
+      "from": "nmwbn00m8of",
+      "to": "nmwa6carkv5"
+    },
+    {
+      "from": "nmwa6jis7vb",
+      "to": "nmwbn0he3yd"
+    },
+    {
+      "from": "nmwbn0he3yd",
+      "to": "nmwad9x5tm5"
+    },
+    {
+      "from": "nmwbmzvh77x",
+      "to": "nmwbn0koid7"
+    },
+    {
+      "from": "nmwbn0koid7",
+      "to": "nmwad9x5tm5"
+    },
+    {
+      "from": "nmwa6fr7cs5",
+      "to": "nmwbn3td5lq"
+    },
+    {
+      "from": "nmwbn3td5lq",
+      "to": "nmwa6fr7cib"
+    },
+    {
+      "from": "nmwbn3wxmyc",
+      "to": "nmwa6fr7cs5"
+    },
+    {
+      "from": "nmwa6g46w5r",
+      "to": "nmwbn3ybl1e"
+    },
+    {
+      "from": "nmwbn3ybl1e",
+      "to": "nmwbn43oh7e"
+    },
+    {
+      "from": "nmwbn43oh7e",
+      "to": "nmwbn3wxmyc"
+    },
+    {
+      "from": "nmwa6fr7cib",
+      "to": "nmwbn48yihc"
+    },
+    {
+      "from": "nmwbn48yihc",
+      "to": "nmwa6fr7c1"
+    },
+    {
+      "from": "nmwbowklubn",
+      "to": "nmwa9zz9zrc"
+    },
+    {
+      "from": "nmwbowklqxc",
+      "to": "pin:pin_1785735461446"
+    },
+    {
+      "from": "nmwa6edrkrs",
+      "to": "nmwbp2f4ffw"
+    },
+    {
+      "from": "nmwbp2f4ffw",
+      "to": "nmwa6edrkak"
+    },
+    {
+      "from": "nmwbqcma94f",
+      "to": "nmwa69n897o"
+    },
+    {
+      "from": "nmwa682lk8h",
+      "to": "nmwbqegmd19"
+    },
+    {
+      "from": "nmwbqf5g8hz",
+      "to": "nmwaddosrtq"
+    },
+    {
+      "from": "nmwbqf5g8tz",
+      "to": "nmwaddosrbu"
+    },
+    {
+      "from": "nmwbqf5g86d",
+      "to": "nmwaddosr8o"
+    },
+    {
+      "from": "nmwbqg8jq3u",
+      "to": "nmwaddostv7"
+    },
+    {
+      "from": "nmwbqegmd19",
+      "to": "nmwbqhwr8qo"
+    },
+    {
+      "from": "nmwbqhwr8qo",
+      "to": "nmwa682lkxw"
+    },
+    {
+      "from": "nmwbqicjvkv",
+      "to": "nmwaddi8x9c"
+    },
+    {
+      "from": "nmwbqicjvgu",
+      "to": "nmwaddi8xjz"
+    },
+    {
+      "from": "nmwbqicjvvq",
+      "to": "nmwaddi8xpt"
+    },
+    {
+      "from": "nmwa68si0xc",
+      "to": "nmwbqoxrfqv"
+    },
+    {
+      "from": "nmwbqoxrfqv",
+      "to": "nmwbqozwlqp"
+    },
+    {
+      "from": "nmwbqozwlqp",
+      "to": "nmwa68si01n"
+    },
+    {
+      "from": "nmwa9zb7swb",
+      "to": "nmwbqp4k5if"
+    },
+    {
+      "from": "nmwbqp4k5if",
+      "to": "nmwa682lkxw"
+    },
+    {
+      "from": "nmwa9zz9yw1",
+      "to": "nmwbqvk0ssd"
+    },
+    {
+      "from": "nmwbqvk0rjv",
+      "to": "pin:pin_1785735483877"
+    },
+    {
+      "from": "nmwbqvk0ssd",
+      "to": "nmwbqwguawn"
+    },
+    {
+      "from": "nmwbqwguawn",
+      "to": "nmwbowklubn"
+    },
+    {
+      "from": "nmwaa26bg6w",
+      "to": "nmwbqxfvexi"
+    },
+    {
+      "from": "nmwbqxfvexi",
+      "to": "pin:pin_1785735179654"
+    },
+    {
+      "from": "nmwbqylo2d8",
+      "to": "nmwbowklqg7"
+    },
+    {
+      "from": "nmwbqylo2tr",
+      "to": "nmwbowklqxc"
+    },
+    {
+      "from": "nmwbqz17e8s",
+      "to": "nmwbqylo2d8"
+    },
+    {
+      "from": "nmwbqz17emq",
+      "to": "nmwbqylo2tr"
+    },
+    {
+      "from": "nmwbqz17e4w",
+      "to": "nmwbqylo2mh"
+    },
+    {
+      "from": "nmwbr6789o9",
+      "to": "nmwa6nishmi"
+    },
+    {
+      "from": "nmwbr6rgdq7",
+      "to": "nmwbr6789o9"
+    },
+    {
+      "from": "nmwbr73upp",
+      "to": "nmwbr6rgdq7"
+    },
+    {
+      "from": "nmwa6n5gp3f",
+      "to": "nmwbr8sumi1"
+    },
+    {
+      "from": "nmwbr8sumi1",
+      "to": "nmwbr8krilw"
+    },
+    {
+      "from": "nmwaddi92td",
+      "to": "nmwbrdlupmj"
+    },
+    {
+      "from": "nmwbrdlupmj",
+      "to": "nmwbqg8jq3u"
+    },
+    {
+      "from": "nmwbrdlupb7",
+      "to": "nmwaddi8x9c"
+    },
+    {
+      "from": "nmwbrdlupl3",
+      "to": "nmwaddi8xjz"
+    },
+    {
+      "from": "nmwbrdlupdh",
+      "to": "nmwaddi8xpt"
+    },
+    {
+      "from": "nmwbrdlup0",
+      "to": "nmwaddi8x2s"
+    },
+    {
+      "from": "nmwbrdlup9q",
+      "to": "nmwaddi8xim"
+    },
+    {
+      "from": "nmwaddostv7",
+      "to": "nmwbrevx2xf"
+    },
+    {
+      "from": "nmwbrevx2xf",
+      "to": "nmwbqcma94f"
+    },
+    {
+      "from": "nmwbrevx1ct",
+      "to": "nmwaddosrtq"
+    },
+    {
+      "from": "nmwbrevx1vj",
+      "to": "nmwaddosrbu"
+    },
+    {
+      "from": "nmwbrevx1f5",
+      "to": "nmwaddosr8o"
+    },
+    {
+      "from": "nmwbrevx1qx",
+      "to": "nmwaddosruc"
+    },
+    {
+      "from": "nmwbrevx17b",
+      "to": "nmwaddosrlw"
+    },
+    {
+      "from": "nmwbrfakqj1",
+      "to": "nmwbrdlupb7"
+    },
+    {
+      "from": "nmwbrfakqo9",
+      "to": "nmwbrdlupl3"
+    },
+    {
+      "from": "nmwbrfakq9d",
+      "to": "nmwbrdlupdh"
+    },
+    {
+      "from": "nmwbrfakq4l",
+      "to": "nmwbrdlup0"
+    },
+    {
+      "from": "nmwbrfakqqp",
+      "to": "nmwbrdlup9q"
+    },
+    {
+      "from": "nmwbrffpz8p",
+      "to": "nmwbrevx1ct"
+    },
+    {
+      "from": "nmwbrffpzsd",
+      "to": "nmwbrevx1vj"
+    },
+    {
+      "from": "nmwbrffpzat",
+      "to": "nmwbrevx1f5"
+    },
+    {
+      "from": "nmwbrffpzhu",
+      "to": "nmwbrevx1qx"
+    },
+    {
+      "from": "nmwbrffpztd",
+      "to": "nmwbrevx17b"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "t_nmwaddi8x53",
+      "nodes": [
+        "nmwaddi8xd6",
+        "nmwaddi8x9c",
+        "nmwaddi8xjz",
+        "nmwaddi8xpt",
+        "nmwaddi8x2s",
+        "nmwaddi8xim"
+      ],
+      "type": "elevator"
+    },
+    {
+      "id": "t_nmwaddosrn8",
+      "nodes": [
+        "nmwaddosrtq",
+        "nmwaddosrbu",
+        "nmwaddosr8o",
+        "nmwaddosruc",
+        "nmwaddosrlw"
+      ],
+      "type": "elevator"
+    },
+    {
+      "id": "t_nmwbowklqz1",
+      "nodes": [
+        "nmwbowklqg7",
+        "nmwbowklqxc"
+      ],
+      "type": "staircase"
+    },
+    {
+      "id": "t_nmwbqf5g8kv",
+      "nodes": [
+        "nmwbqf5g8hz",
+        "nmwbqf5g8tz",
+        "nmwbqf5g86d"
+      ],
+      "type": "staircase"
+    },
+    {
+      "id": "t_nmwbqicjvv4",
+      "nodes": [
+        "nmwbqicjvkv",
+        "nmwbqicjvgu",
+        "nmwbqicjvvq"
+      ],
+      "type": "staircase"
+    },
+    {
+      "id": "t_nmwbqvk0rpz",
+      "nodes": [
+        "nmwbqvk0rxl",
+        "nmwbqvk0rjv"
+      ],
+      "type": "staircase"
+    },
+    {
+      "id": "t_nmwbqylo2y7",
+      "nodes": [
+        "nmwbqylo2d8",
+        "nmwbqylo2tr",
+        "nmwbqylo2mh"
+      ],
+      "type": "staircase"
+    },
+    {
+      "id": "t_nmwbqz17eg3",
+      "nodes": [
+        "nmwbqz17e8s",
+        "nmwbqz17emq",
+        "nmwbqz17e4w"
+      ],
+      "type": "staircase"
+    },
+    {
+      "id": "t_nmwbrdluprb",
+      "nodes": [
+        "nmwbrdlupb7",
+        "nmwbrdlupl3",
+        "nmwbrdlupdh",
+        "nmwbrdlup0",
+        "nmwbrdlup9q"
+      ],
+      "type": "elevator"
+    },
+    {
+      "id": "t_nmwbrevx1q2",
+      "nodes": [
+        "nmwbrevx1ct",
+        "nmwbrevx1vj",
+        "nmwbrevx1f5",
+        "nmwbrevx1qx",
+        "nmwbrevx17b"
+      ],
+      "type": "elevator"
+    },
+    {
+      "id": "t_nmwbrfakq3u",
+      "nodes": [
+        "nmwbrfakqj1",
+        "nmwbrfakqo9",
+        "nmwbrfakq9d",
+        "nmwbrfakq4l",
+        "nmwbrfakqqp"
+      ],
+      "type": "staircase"
+    },
+    {
+      "id": "t_nmwbrffpzs",
+      "nodes": [
+        "nmwbrffpz8p",
+        "nmwbrffpzsd",
+        "nmwbrffpzat",
+        "nmwbrffpzhu",
+        "nmwbrffpztd"
+      ],
+      "type": "staircase"
+    }
+  ],
+  "areas": [
+    {
+      "floor": 1,
+      "id": "amx2y1fm8el",
+      "poly": [
+        [
+          14.08559816172405,
+          100.60920475623033
+        ],
+        [
+          14.085614355881802,
+          100.61038526881725
+        ],
+        [
+          14.084046380463931,
+          100.61032339507295
+        ],
+        [
+          14.08405304868711,
+          100.6101308988948
+        ],
+        [
+          14.08392635276752,
+          100.61014072017207
+        ],
+        [
+          14.083933973592124,
+          100.60917529278981
+        ],
+        [
+          14.084250237127137,
+          100.60916547174605
+        ],
+        [
+          14.084371217295256,
+          100.60916547179136
+        ],
+        [
+          14.084381695924606,
+          100.60912127625448
+        ],
+        [
+          14.084492197449947,
+          100.60909083047085
+        ],
+        [
+          14.085058040544695,
+          100.60908493779584
+        ],
+        [
+          14.08505708797857,
+          100.60919886416798
+        ]
+      ]
+    }
+  ],
+  "autoFromPins": false,
+  "settings": {
+    "joinDistance": 0
+  },
+  "version": "4"
+}

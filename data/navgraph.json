@@ -1,3791 +1,5702 @@
 {
-  "version": "2.0",
-  "autoFromPins": true,
   "nodes": {
-    "nmwa682lk8h": {
+    "nmwyjdvrep8": {
       "floor": 1,
-      "lat": 14.085302791888566,
-      "lng": 100.60764307080962,
+      "lat": 14.085887647246665,
+      "lng": 100.60658075129123,
       "type": "corridor"
     },
-    "nmwa682lkqm": {
+    "nmwyjdvres9": {
       "floor": 1,
-      "lat": 14.085989109561908,
-      "lng": 100.6076321003764,
+      "lat": 14.085878868295978,
+      "lng": 100.6076195009843,
       "type": "corridor"
     },
-    "nmwa682lkxw": {
+    "nmwyjdvrevj": {
       "floor": 1,
-      "lat": 14.08529614153126,
-      "lng": 100.60885256102426,
+      "lat": 14.085415880488625,
+      "lng": 100.60659201733739,
       "type": "corridor"
     },
-    "nmwa682lkzg": {
+    "nmwyje5fc9b": {
       "floor": 1,
-      "lat": 14.086037555102351,
-      "lng": 100.60886443983117,
+      "lat": 14.085408985673638,
+      "lng": 100.60761806533947,
       "type": "corridor"
     },
-    "nmwa68si01n": {
+    "nmwyjen2k9w": {
       "floor": 1,
-      "lat": 14.085331617276012,
-      "lng": 100.60925843898758,
+      "lat": 14.08529499825795,
+      "lng": 100.60883447860618,
       "type": "corridor"
     },
-    "nmwa68si03m": {
+    "nmwyjen2kyi": {
       "floor": 1,
-      "lat": 14.08426740586323,
-      "lng": 100.60918020569915,
+      "lat": 14.08527697048261,
+      "lng": 100.60762397475946,
       "type": "corridor"
     },
-    "nmwa68si0d2": {
+    "nmwyjex48aq": {
       "floor": 1,
-      "lat": 14.084256055947748,
-      "lng": 100.60884202691068,
+      "lat": 14.085891279223105,
+      "lng": 100.60885014804069,
       "type": "corridor"
     },
-    "nmwa68si0xc": {
+    "nmwyjex48dq": {
       "floor": 1,
-      "lat": 14.085326164176555,
-      "lng": 100.60885304204217,
+      "lat": 14.085295172840162,
+      "lng": 100.60885222581868,
       "type": "corridor"
     },
-    "nmwa68si0zx": {
+    "nmwyjf72jim": {
       "floor": 1,
-      "lat": 14.084281025725332,
-      "lng": 100.6092913717888,
+      "lat": 14.085349336910738,
+      "lng": 100.60890799865905,
       "type": "corridor"
     },
-    "nmwa69bm8eo": {
+    "nmwyjf72jru": {
       "floor": 1,
-      "lat": 14.084576994813432,
-      "lng": 100.60759184889281,
+      "lat": 14.085357400811603,
+      "lng": 100.6092170491346,
       "type": "corridor"
     },
-    "nmwa69bm8s7": {
+    "nmwyjf72jvt": {
       "floor": 1,
-      "lat": 14.08457270120672,
-      "lng": 100.60884523393247,
+      "lat": 14.085910667330964,
+      "lng": 100.60890497918916,
       "type": "corridor"
     },
-    "nmwa69bm8su": {
+    "nmwyjfffk2g": {
       "floor": 1,
-      "lat": 14.084255162984505,
-      "lng": 100.60758303939122,
+      "lat": 14.085318603751192,
+      "lng": 100.6088521441483,
       "type": "corridor"
     },
-    "nmwa69n897o": {
+    "nmwyjfffk7w": {
       "floor": 1,
-      "lat": 14.084932927000153,
-      "lng": 100.60760164892366,
+      "lat": 14.085327509364319,
+      "lng": 100.60922476732918,
       "type": "corridor"
     },
-    "nmwa69n89p2": {
+    "nmwyjhe6ye5": {
       "floor": 1,
-      "lat": 14.084929041301436,
-      "lng": 100.6088488429884,
+      "lat": 14.084244829120806,
+      "lng": 100.6088416080724,
       "type": "corridor"
     },
-    "nmwa6c47k37": {
+    "nmwyjhllm41": {
       "floor": 1,
-      "lat": 14.085971241407833,
-      "lng": 100.60658150811025,
+      "lat": 14.084560037171626,
+      "lng": 100.60884479445706,
       "type": "corridor"
     },
-    "nmwa6c47k90": {
+    "nmwyjhllmfo": {
       "floor": 1,
-      "lat": 14.08522568426676,
-      "lng": 100.60706897108275,
+      "lat": 14.084570372723846,
+      "lng": 100.6075997696077,
       "type": "corridor"
     },
-    "nmwa6c47kd0": {
+    "nmwyji13cbm": {
       "floor": 1,
-      "lat": 14.085088354382847,
-      "lng": 100.60707572552423,
+      "lat": 14.084924340718393,
+      "lng": 100.60884847713974,
       "type": "corridor"
     },
-    "nmwa6c47kr8": {
+    "nmwyji13cd0": {
       "floor": 1,
-      "lat": 14.085216803562874,
-      "lng": 100.6076334408103,
+      "lat": 14.084923544847603,
+      "lng": 100.60761186784146,
       "type": "corridor"
     },
-    "nmwa6c47kxq": {
+    "nmwyji96yyi": {
       "floor": 1,
-      "lat": 14.085092392163872,
-      "lng": 100.60661192944804,
+      "lat": 14.0842451653306,
+      "lng": 100.60759087466425,
       "type": "corridor"
     },
-    "nmwa6carkv5": {
+    "nmwyjiha2v": {
       "floor": 1,
-      "lat": 14.085417167153489,
-      "lng": 100.60764124258013,
+      "lat": 14.084563546393127,
+      "lng": 100.60698520388172,
       "type": "corridor"
     },
-    "nmwa6carkzg": {
+    "nmwyjiw7lj0": {
       "floor": 1,
-      "lat": 14.085432452574668,
-      "lng": 100.60660015826807,
+      "lat": 14.085107919548008,
+      "lng": 100.60660754170135,
       "type": "corridor"
     },
-    "nmwa6cmmofn": {
+    "nmwyjiw7ls9": {
       "floor": 1,
-      "lat": 14.085216871264777,
-      "lng": 100.6067693223161,
+      "lat": 14.085089321981286,
+      "lng": 100.60615120012267,
       "type": "corridor"
     },
-    "nmwa6cmmon9": {
+    "nmwyjj35lse": {
       "floor": 1,
-      "lat": 14.08543006238694,
-      "lng": 100.6067629530591,
+      "lat": 14.085079861106692,
+      "lng": 100.60664047970766,
       "type": "corridor"
     },
-    "nmwa6d5kgde": {
+    "nmwyjjh0haf": {
       "floor": 1,
-      "lat": 14.084988083867358,
-      "lng": 100.60709136487253,
+      "lat": 14.084981370601355,
+      "lng": 100.60708754926412,
       "type": "corridor"
     },
-    "nmwa6d5kgru": {
+    "nmwyjjh0hd6": {
       "floor": 1,
-      "lat": 14.084863155745643,
-      "lng": 100.60759972788232,
+      "lat": 14.085085611428767,
+      "lng": 100.60708215634429,
       "type": "corridor"
     },
-    "nmwa6d5kguu": {
+    "nmwyjjh0hga": {
       "floor": 1,
-      "lat": 14.084862401056597,
-      "lng": 100.60721042660737,
+      "lat": 14.084848920311899,
+      "lng": 100.6072244956269,
       "type": "corridor"
     },
-    "nmwa6dajsd": {
+    "nmwyjjp6qdx": {
       "floor": 1,
-      "lat": 14.08472922992027,
-      "lng": 100.60721085574659,
+      "lat": 14.084844182120747,
+      "lng": 100.6076090292081,
       "type": "corridor"
     },
-    "nmwa6dajsy4": {
+    "nmwyjjxvu5n": {
       "floor": 1,
-      "lat": 14.084722170579221,
-      "lng": 100.60759584607833,
+      "lat": 14.084510386701282,
+      "lng": 100.6068147127782,
       "type": "corridor"
     },
-    "nmwa6dna88m": {
+    "nmwyjjxvuib": {
       "floor": 1,
-      "lat": 14.084591876511013,
-      "lng": 100.60699270746858,
+      "lat": 14.085081864853532,
+      "lng": 100.6067961528376,
       "type": "corridor"
     },
-    "nmwa6dsj4bo": {
+    "nmwyjk4m28z": {
       "floor": 1,
-      "lat": 14.08450297821922,
-      "lng": 100.6066581975964,
+      "lat": 14.085083677286695,
+      "lng": 100.60693696261349,
       "type": "corridor"
     },
-    "nmwa6dsj4pa": {
+    "nmwyjk4m2wm": {
       "floor": 1,
-      "lat": 14.084507801976471,
-      "lng": 100.60692391246909,
+      "lat": 14.08454680539586,
+      "lng": 100.60694387401094,
       "type": "corridor"
     },
-    "nmwa6e3c8uv": {
+    "nmwyjk8refc": {
       "floor": 1,
-      "lat": 14.084506357535204,
-      "lng": 100.60693921650108,
+      "lat": 14.084831424512108,
+      "lng": 100.60694020997884,
       "type": "corridor"
     },
-    "nmwa6e3c8wc": {
+    "nmwyjk8rexe": {
       "floor": 1,
-      "lat": 14.085089517450378,
-      "lng": 100.60694213082114,
+      "lat": 14.084813867602074,
+      "lng": 100.60680485660528,
       "type": "corridor"
     },
-    "nmwa6e7d4f7": {
+    "nmwyjkgbkwo": {
       "floor": 1,
-      "lat": 14.084593902413932,
-      "lng": 100.60693965400337,
+      "lat": 14.084808562669863,
+      "lng": 100.60664755053284,
       "type": "corridor"
     },
-    "nmwa6edrkak": {
+    "nmwyjkv3uta": {
       "floor": 1,
-      "lat": 14.08454371766081,
-      "lng": 100.60693940320692,
+      "lat": 14.08451071678354,
+      "lng": 100.60665244699999,
       "type": "corridor"
     },
-    "nmwa6edrkrs": {
+    "nmwyjlt63cm": {
       "floor": 1,
-      "lat": 14.08452216954153,
-      "lng": 100.60759034816083,
+      "lat": 14.084241126748154,
+      "lng": 100.6069049021491,
       "type": "corridor"
     },
-    "nmwa6evcg6l": {
+    "nmwyjlt63ny": {
       "floor": 1,
-      "lat": 14.084507349096581,
-      "lng": 100.6068989657489,
+      "lat": 14.08439751477134,
+      "lng": 100.60690052500615,
       "type": "corridor"
     },
-    "nmwa6evcgen": {
+    "nmwyjlt63qn": {
       "floor": 1,
-      "lat": 14.084232627145198,
-      "lng": 100.60690768165426,
+      "lat": 14.084512470038632,
+      "lng": 100.60690275494562,
       "type": "corridor"
     },
-    "nmwa6evcgl7": {
+    "nmwyjlt63ty": {
       "floor": 1,
-      "lat": 14.0844037221826,
-      "lng": 100.60689711611184,
+      "lat": 14.084378215963952,
+      "lng": 100.60690562677632,
       "type": "corridor"
     },
-    "nmwa6evcgpd": {
+    "nmwyjm4t5gy": {
       "floor": 1,
-      "lat": 14.084265268889865,
-      "lng": 100.60690487733115,
+      "lat": 14.084239803625252,
+      "lng": 100.60665256399568,
       "type": "corridor"
     },
-    "nmwa6fg3c98": {
+    "nmwyjmhg8ek": {
       "floor": 1,
-      "lat": 14.084219399185756,
-      "lng": 100.6062116741366,
+      "lat": 14.084228187641045,
+      "lng": 100.60620546822327,
       "type": "corridor"
     },
-    "nmwa6fr7c1": {
+    "nmwyjmy4qbu": {
       "floor": 1,
-      "lat": 14.083976785765543,
-      "lng": 100.60658552487837,
+      "lat": 14.08401507020541,
+      "lng": 100.60623907856103,
       "type": "corridor"
     },
-    "nmwa6fr7cib": {
+    "nmwyjmy4qh7": {
       "floor": 1,
-      "lat": 14.083970634084395,
-      "lng": 100.60625995181039,
+      "lat": 14.084094769293955,
+      "lng": 100.60623472165685,
       "type": "corridor"
     },
-    "nmwa6fr7cs5": {
+    "nmwyjmy4qmn": {
       "floor": 1,
-      "lat": 14.084220225481872,
-      "lng": 100.60625515085806,
+      "lat": 14.083984825658646,
+      "lng": 100.60663491829655,
       "type": "corridor"
     },
-    "nmwa6g46w5r": {
+    "nmwyjmy4qrx": {
       "floor": 1,
-      "lat": 14.084227834517135,
-      "lng": 100.6066555108507,
+      "lat": 14.083976373811595,
+      "lng": 100.60627080635942,
       "type": "corridor"
     },
-    "nmwa6gu409i": {
+    "nmwyjnckyhj": {
       "floor": 1,
-      "lat": 14.08509590704989,
-      "lng": 100.60612923795895,
+      "lat": 14.085349455643751,
+      "lng": 100.60676798794964,
       "type": "corridor"
     },
-    "nmwa6gu40j5": {
+    "nmwyjnckypm": {
       "floor": 1,
-      "lat": 14.08511368523371,
-      "lng": 100.60661119238912,
+      "lat": 14.0852035597283,
+      "lng": 100.60676844782233,
       "type": "corridor"
     },
-    "nmwa6h2xtz": {
+    "nmwyjngmwec": {
       "floor": 1,
-      "lat": 14.086004923454269,
-      "lng": 100.6061122624323,
+      "lat": 14.085203193316973,
+      "lng": 100.60660273893428,
       "type": "corridor"
     },
-    "nmwa6hejkoi": {
+    "nmwyjnoznjs": {
       "floor": 1,
-      "lat": 14.084399585418993,
-      "lng": 100.60613209918063,
+      "lat": 14.085229503419109,
+      "lng": 100.60762234873184,
       "type": "corridor"
     },
-    "nmwa6iozk1j": {
+    "nmwyjnoznx": {
       "floor": 1,
-      "lat": 14.084183321739133,
-      "lng": 100.60942495496931,
+      "lat": 14.0852473420898,
+      "lng": 100.6067683098177,
       "type": "corridor"
     },
-    "nmwa6iozk1y": {
+    "nmwyjqnyi7i": {
       "floor": 1,
-      "lat": 14.084122674651638,
-      "lng": 100.61009335008578,
+      "lat": 14.085867433109676,
+      "lng": 100.6089052117517,
       "type": "corridor"
     },
-    "nmwa6iozk4": {
+    "nmwyjqnyirf": {
       "floor": 1,
-      "lat": 14.085996445433977,
-      "lng": 100.60982212554586,
+      "lat": 14.085875402166778,
+      "lng": 100.60965436174797,
       "type": "corridor"
     },
-    "nmwa6iozk56": {
+    "nmwyjqzj5nt": {
       "floor": 1,
-      "lat": 14.084036071969265,
-      "lng": 100.60997352612344,
+      "lat": 14.085960597495657,
+      "lng": 100.60909511905038,
       "type": "corridor"
     },
-    "nmwa6iozka7": {
+    "nmwyjqzj5oz": {
       "floor": 1,
-      "lat": 14.085739184093015,
-      "lng": 100.60976877309787,
+      "lat": 14.085992305378781,
+      "lng": 100.60907122961265,
       "type": "corridor"
     },
-    "nmwa6iozkbe": {
+    "nmwyjqzj5ql": {
       "floor": 1,
-      "lat": 14.085523812561846,
-      "lng": 100.60929473853014,
+      "lat": 14.08599515093887,
+      "lng": 100.60889745102293,
       "type": "corridor"
     },
-    "nmwa6iozkcg": {
+    "nmwyjraeq7g": {
       "floor": 1,
-      "lat": 14.085233124039178,
-      "lng": 100.6101933585926,
+      "lat": 14.0842653314631,
+      "lng": 100.60925182484488,
       "type": "corridor"
     },
-    "nmwa6iozkeu": {
+    "nmwyjraeqp1": {
       "floor": 1,
-      "lat": 14.085480491907575,
-      "lng": 100.6099138200234,
+      "lat": 14.084265366060034,
+      "lng": 100.60884181567683,
       "type": "corridor"
     },
-    "nmwa6iozkg1": {
+    "nmwyjrshdeo": {
       "floor": 1,
-      "lat": 14.085609804864362,
-      "lng": 100.60967153481062,
+      "lat": 14.08438022852198,
+      "lng": 100.60913367730018,
       "type": "corridor"
     },
-    "nmwa6iozkgx": {
+    "nmwyjrshe4p": {
       "floor": 1,
-      "lat": 14.085388985281085,
-      "lng": 100.6100631422164,
+      "lat": 14.084408980690611,
+      "lng": 100.60913309604877,
       "type": "corridor"
     },
-    "nmwa6iozkn8": {
+    "nmwyjrshej5": {
       "floor": 1,
-      "lat": 14.08562055390098,
-      "lng": 100.60946651328908,
+      "lat": 14.0844095444846,
+      "lng": 100.60908601555042,
       "type": "corridor"
     },
-    "nmwa6iozkp5": {
+    "nmwyjs18x6t": {
       "floor": 1,
-      "lat": 14.084035521544678,
-      "lng": 100.60962443537221,
+      "lat": 14.084409273069493,
+      "lng": 100.60910868049321,
       "type": "corridor"
     },
-    "nmwa6iozkr": {
+    "nmwyjs18xwd": {
       "floor": 1,
-      "lat": 14.085991786145613,
-      "lng": 100.60981310204568,
+      "lat": 14.08488481948234,
+      "lng": 100.6090955662064,
       "type": "corridor"
     },
-    "nmwa6iozksd": {
+    "nmwyjs6rudv": {
       "floor": 1,
-      "lat": 14.084297347592212,
-      "lng": 100.61020417255332,
+      "lat": 14.084886510807706,
+      "lng": 100.60902639856232,
       "type": "corridor"
     },
-    "nmwa6iozkum": {
+    "nmwyjsdu9rr": {
       "floor": 1,
-      "lat": 14.084008648788554,
-      "lng": 100.60981560412478,
+      "lat": 14.084721091333265,
+      "lng": 100.60902244614766,
       "type": "corridor"
     },
-    "nmwa6iozkx3": {
+    "nmwyjsdu9uk": {
       "floor": 1,
-      "lat": 14.085587982331617,
-      "lng": 100.60987780271955,
+      "lat": 14.084721693417642,
+      "lng": 100.60910006478308,
       "type": "corridor"
     },
-    "nmwa6j2lk8a": {
+    "nmwyjso1ug1": {
       "floor": 1,
-      "lat": 14.085496358242892,
-      "lng": 100.60970834379975,
+      "lat": 14.085184547295086,
+      "lng": 100.60885110752383,
       "type": "corridor"
     },
-    "nmwa6j2lkea": {
+    "nmwyjso1uvd": {
       "floor": 1,
-      "lat": 14.08427039519674,
-      "lng": 100.6094196188617,
+      "lat": 14.085183454039537,
+      "lng": 100.6092229894225,
       "type": "corridor"
     },
-    "nmwa6j2lkfd": {
+    "nmwyjt1ghbx": {
       "floor": 1,
-      "lat": 14.085189441391691,
-      "lng": 100.60941684833011,
+      "lat": 14.085184061833276,
+      "lng": 100.60901624225328,
       "type": "corridor"
     },
-    "nmwa6j2lky": {
+    "nmwyjt1ghor": {
       "floor": 1,
-      "lat": 14.085388298866846,
-      "lng": 100.60950550628064,
+      "lat": 14.084637049161131,
+      "lng": 100.6090170182855,
       "type": "corridor"
     },
-    "nmwa6jis74p": {
+    "nmwyjt6c2z4": {
       "floor": 1,
-      "lat": 14.085359840888529,
-      "lng": 100.60926376952531,
+      "lat": 14.08472092270188,
+      "lng": 100.60901689929635,
       "type": "corridor"
     },
-    "nmwa6jis7vb": {
+    "nmwyjtaypjy": {
       "floor": 1,
-      "lat": 14.08535775850643,
-      "lng": 100.60885354824136,
+      "lat": 14.08488740370486,
+      "lng": 100.60901666311422,
       "type": "corridor"
     },
-    "nmwa6khq1nb": {
+    "nmx2pxnrhhl": {
       "floor": 1,
-      "lat": 14.085427315551167,
-      "lng": 100.606950039015,
-      "type": "corridor"
-    },
-    "nmwa6khq1pe": {
-      "floor": 1,
-      "lat": 14.085623182065675,
-      "lng": 100.60748302109289,
-      "type": "corridor"
-    },
-    "nmwa6khq1tl": {
-      "floor": 1,
-      "lat": 14.085632939999613,
-      "lng": 100.60694612381144,
-      "type": "corridor"
-    },
-    "nmwa6kr2obe": {
-      "floor": 1,
-      "lat": 14.085856116980388,
-      "lng": 100.60763422619407,
-      "type": "corridor"
-    },
-    "nmwa6kr2oqm": {
-      "floor": 1,
-      "lat": 14.085861392336582,
-      "lng": 100.60695002566348,
-      "type": "corridor"
-    },
-    "nmwa6kuy839": {
-      "floor": 1,
-      "lat": 14.085856447837724,
-      "lng": 100.60658548168593,
-      "type": "corridor"
-    },
-    "nmwa6l6bk7y": {
-      "floor": 1,
-      "lat": 14.08577511325359,
-      "lng": 100.6068175646634,
-      "type": "corridor"
-    },
-    "nmwa6l6bkcu": {
-      "floor": 1,
-      "lat": 14.085714114227585,
-      "lng": 100.60678037600701,
-      "name": "สวนธรณีวิทยาฯ",
-      "placeId": "place_1794324230395",
-      "type": "entrance"
-    },
-    "nmwa6l6bktc": {
-      "floor": 1,
-      "lat": 14.085795462876437,
-      "lng": 100.60694889962116,
-      "type": "corridor"
-    },
-    "nmwa6l6bkyk": {
-      "floor": 1,
-      "lat": 14.085796515387315,
-      "lng": 100.6069028180666,
-      "type": "corridor"
-    },
-    "nmwa6lcjtyq": {
-      "floor": 1,
-      "lat": 14.085522337718615,
-      "lng": 100.60676240983355,
-      "name": "สวนธรณีวิทยาฯ",
-      "placeId": "place_1794324230395",
-      "type": "entrance"
-    },
-    "nmwa6n5gp3f": {
-      "floor": 1,
-      "lat": 14.084607641708345,
-      "lng": 100.60901932036825,
-      "type": "corridor"
-    },
-    "nmwa6n5gpaa": {
-      "floor": 1,
-      "lat": 14.085199616839219,
-      "lng": 100.6089037991319,
-      "type": "corridor"
-    },
-    "nmwa6n5gpe9": {
-      "floor": 1,
-      "lat": 14.085202988287065,
-      "lng": 100.60901097550209,
-      "type": "corridor"
-    },
-    "nmwa6nce0rg": {
-      "floor": 1,
-      "lat": 14.085201648236607,
-      "lng": 100.60926251311567,
-      "type": "corridor"
-    },
-    "nmwa6nishky": {
-      "floor": 1,
-      "lat": 14.085202533743916,
-      "lng": 100.60909629669152,
-      "type": "corridor"
-    },
-    "nmwa6nishmi": {
-      "floor": 1,
-      "lat": 14.08444109853778,
-      "lng": 100.60909667894515,
-      "type": "corridor"
-    },
-    "nmwa6npso8x": {
-      "floor": 1,
-      "lat": 14.084443150244923,
-      "lng": 100.60913954948535,
-      "type": "corridor"
-    },
-    "nmwa6pg343x": {
-      "floor": 1,
-      "lat": 14.08505638866143,
-      "lng": 100.60661475567129,
-      "name": "โรงอาหาร",
-      "placeId": "place_1788152204998",
-      "type": "entrance"
-    },
-    "nmwa6pg3464": {
-      "floor": 1,
-      "lat": 14.08505638866143,
-      "lng": 100.60661475567129,
-      "type": "corridor"
-    },
-    "nmwa6pi0o1y": {
-      "floor": 1,
-      "lat": 14.08493144149481,
-      "lng": 100.60662456384446,
-      "name": "โรงอาหาร",
-      "placeId": "place_1788152204998",
-      "type": "entrance"
-    },
-    "nmwa6pi0ogi": {
-      "floor": 1,
-      "lat": 14.08493144149481,
-      "lng": 100.60662456384446,
-      "type": "corridor"
-    },
-    "nmwa6pjrtat": {
-      "floor": 1,
-      "lat": 14.08478318137826,
-      "lng": 100.60663620205074,
-      "name": "โรงอาหาร",
-      "placeId": "place_1788152204998",
-      "type": "entrance"
-    },
-    "nmwa6pjrtvp": {
-      "floor": 1,
-      "lat": 14.08478318137826,
-      "lng": 100.60663620205074,
-      "type": "corridor"
-    },
-    "nmwa6plrc1p": {
-      "floor": 1,
-      "lat": 14.08461014263998,
-      "lng": 100.60664978534324,
-      "type": "corridor"
-    },
-    "nmwa6plrcfy": {
-      "floor": 1,
-      "lat": 14.08461014263998,
-      "lng": 100.60664978534324,
-      "name": "โรงอาหาร",
-      "placeId": "place_1788152204998",
-      "type": "entrance"
-    },
-    "nmwa6pnbc95": {
-      "floor": 1,
-      "lat": 14.084435338630941,
-      "lng": 100.60665753710383,
-      "type": "corridor"
-    },
-    "nmwa6pnbcfp": {
-      "floor": 1,
-      "lat": 14.084435859620612,
-      "lng": 100.60660082532797,
-      "name": "โรงอาหาร",
-      "placeId": "place_1788152204998",
-      "type": "entrance"
-    },
-    "nmwa6ponkv8": {
-      "floor": 1,
-      "lat": 14.084425140835862,
-      "lng": 100.60643264276081,
-      "name": "โรงอาหาร",
-      "placeId": "place_1788152204998",
-      "type": "entrance"
+      "lat": 14.086019878665326,
+      "lng": 100.60979728351208,
+      "name": "ประตู 1",
+      "num": 1,
+      "type": "gate"
     },
-    "nmwa6pqm0a5": {
+    "nmx2pxux6pr": {
       "floor": 1,
-      "lat": 14.085101438646026,
-      "lng": 100.60627919575501,
-      "name": "โรงอาหาร",
-      "placeId": "place_1788152204998",
-      "type": "entrance"
+      "lat": 14.086011857213805,
+      "lng": 100.60886871997803,
+      "name": "ประตู 2",
+      "num": 2,
+      "type": "gate"
     },
-    "nmwa6pqm0f5": {
+    "nmx2py1x0yt": {
       "floor": 1,
-      "lat": 14.085101438646026,
-      "lng": 100.60627919575501,
-      "type": "corridor"
-    },
-    "nmwa6pscgbf": {
-      "floor": 1,
-      "lat": 14.085106680420516,
-      "lng": 100.60642129668408,
-      "type": "corridor"
-    },
-    "nmwa6pscgjh": {
-      "floor": 1,
-      "lat": 14.085076426010119,
-      "lng": 100.60642248295682,
-      "name": "โรงอาหาร",
-      "placeId": "place_1788152204998",
-      "type": "entrance"
-    },
-    "nmwa6pttssl": {
-      "floor": 1,
-      "lat": 14.085084403987892,
-      "lng": 100.6065606675723,
-      "name": "โรงอาหาร",
-      "placeId": "place_1788697747875",
-      "type": "entrance"
-    },
-    "nmwa6pttsw5": {
-      "floor": 1,
-      "lat": 14.085111781891731,
-      "lng": 100.60655959408707,
-      "type": "corridor"
-    },
-    "nmwa6q28xa1": {
-      "floor": 1,
-      "lat": 14.084826074085044,
-      "lng": 100.60679251146922,
-      "name": "สวนบัวลี",
-      "placeId": "place_1788154584548",
-      "type": "entrance"
-    },
-    "nmwa6q28xtk": {
-      "floor": 1,
-      "lat": 14.084825376857813,
-      "lng": 100.60694081078832,
-      "type": "corridor"
-    },
-    "nmwa6qbk36j": {
-      "floor": 1,
-      "lat": 14.084505811696507,
-      "lng": 100.60681427863814,
-      "type": "corridor"
-    },
-    "nmwa6qbk3zo": {
-      "floor": 1,
-      "lat": 14.085090741163397,
-      "lng": 100.60680157012878,
-      "type": "corridor"
-    },
-    "nmwa6qijtpw": {
-      "floor": 1,
-      "lat": 14.084811690436466,
-      "lng": 100.60663396413061,
-      "type": "corridor"
-    },
-    "nmwa6qznse": {
-      "floor": 1,
-      "lat": 14.084228951942265,
-      "lng": 100.6067143057309,
-      "type": "corridor"
-    },
-    "nmwa6qznsp4": {
-      "floor": 1,
-      "lat": 14.084186523587377,
-      "lng": 100.60673346124338,
-      "type": "corridor"
-    },
-    "nmwa6qznsq6": {
-      "floor": 1,
-      "lat": 14.084016636275706,
-      "lng": 100.60674013924972,
-      "type": "corridor"
-    },
-    "nmwa6qznsyr": {
-      "floor": 1,
-      "lat": 14.083986470345053,
-      "lng": 100.60671095230339,
-      "type": "corridor"
-    },
-    "nmwa6ro4wfv": {
-      "floor": 1,
-      "lat": 14.08535801383307,
-      "lng": 100.6089038466097,
-      "type": "corridor"
-    },
-    "nmwa6ro4wm2": {
-      "floor": 1,
-      "lat": 14.08587273105853,
-      "lng": 100.60965411533999,
-      "type": "corridor"
-    },
-    "nmwa6ro4wpl": {
-      "floor": 1,
-      "lat": 14.085867520003973,
-      "lng": 100.60916592746833,
-      "type": "corridor"
-    },
-    "nmwa6ro4wul": {
-      "floor": 1,
-      "lat": 14.085859703937913,
-      "lng": 100.60920729377318,
-      "type": "corridor"
-    },
-    "nmwa6ro4wyw": {
-      "floor": 1,
-      "lat": 14.085861254278399,
-      "lng": 100.6089149905597,
-      "type": "corridor"
-    },
-    "nmwa6rzm8gs": {
-      "floor": 1,
-      "lat": 14.08598762928436,
-      "lng": 100.60889270385417,
-      "type": "corridor"
-    },
-    "nmwa6rzm8rx": {
-      "floor": 1,
-      "lat": 14.085924109681883,
-      "lng": 100.60890980601368,
-      "type": "corridor"
-    },
-    "nmwa73dw7ly": {
-      "floor": 1,
-      "lat": 14.08597307721408,
-      "lng": 100.60611285714842,
-      "type": "corridor"
-    },
-    "nmwa73dw7s9": {
-      "floor": 1,
-      "lat": 14.08602313791026,
-      "lng": 100.60658576029607,
-      "type": "corridor"
-    },
-    "nmwa74oy05i": {
-      "floor": 1,
-      "lat": 14.085529860397443,
-      "lng": 100.60763944123688,
-      "type": "corridor"
+      "lat": 14.086030470434281,
+      "lng": 100.6076109672212,
+      "name": "ประตู 3",
+      "num": 3,
+      "type": "gate"
     },
-    "nmwa74oy0zo": {
+    "nmx2py94yz8": {
       "floor": 1,
-      "lat": 14.085528465349256,
-      "lng": 100.60755692346055,
-      "type": "corridor"
-    },
-    "nmwa74rw8yy": {
-      "floor": 1,
-      "lat": 14.085534591227955,
-      "lng": 100.6074793027118,
-      "type": "corridor"
+      "lat": 14.086019643241926,
+      "lng": 100.60658377181568,
+      "name": "ประตู 4",
+      "num": 4,
+      "type": "gate"
     },
-    "nmwa74wlb5w": {
+    "nmx5oepnpmx": {
       "floor": 1,
-      "lat": 14.08541922373542,
-      "lng": 100.60750116955506,
+      "lat": 14.08473174052618,
+      "lng": 100.60720450794776,
       "type": "corridor"
     },
-    "nmwa7544n8n": {
+    "nmx5oepnpqr": {
       "floor": 1,
-      "lat": 14.08583149610161,
-      "lng": 100.60694951505069,
+      "lat": 14.084725507404151,
+      "lng": 100.6076050838879,
       "type": "corridor"
     },
-    "nmwa7544ne3": {
+    "nmx5ofl45k0": {
       "floor": 1,
-      "lat": 14.085820655550503,
-      "lng": 100.60763479302669,
+      "lat": 14.085458229050607,
+      "lng": 100.60761821579406,
       "type": "corridor"
     },
-    "nmwa791eo1e": {
+    "nmx5ofl45rh": {
       "floor": 1,
-      "lat": 14.085083884884043,
-      "lng": 100.60761855498976,
+      "lat": 14.08546983148804,
+      "lng": 100.60885161703155,
       "type": "corridor"
-    },
-    "nmwa791eocz": {
-      "floor": 1,
-      "lat": 14.08508648837929,
-      "lng": 100.6075938443592,
-      "name": "ประตูเข้าอาคาร 7",
-      "type": "entrance"
-    },
-    "nmwa7984pyi": {
-      "floor": 1,
-      "lat": 14.08508328930806,
-      "lng": 100.60712034022964,
-      "name": "ประตูเข้าอาคาร 7",
-      "type": "entrance"
     },
-    "nmwa8mim89x": {
+    "nmxfnigoaxy": {
+      "lat": 14.084501606476714,
+      "lng": 100.60771468136575,
       "floor": 1,
-      "lat": 14.084378420917261,
-      "lng": 100.60919365801124,
-      "type": "corridor"
+      "type": "door",
+      "placeId": "room_mxfnhty3q6"
     },
-    "nmwa8z5kghy": {
+    "nmxmrsfegpn": {
+      "lat": 14.084492903484058,
+      "lng": 100.60681366915719,
       "floor": 1,
-      "lat": 14.084406058175766,
-      "lng": 100.60914014768115,
-      "type": "corridor"
+      "type": "door",
+      "placeId": "room_mx5o071gg"
     },
-    "nmwa8za4666": {
+    "nmxmrsw3wct": {
       "floor": 1,
-      "lat": 14.084299413143498,
-      "lng": 100.60889568066835,
-      "name": "สนามมวย",
-      "placeId": "place_1788702528160",
+      "lat": 14.08443070726014,
+      "lng": 100.60879973521298,
+      "placeId": "room_mxfmnpcg1w",
       "type": "door"
     },
-    "nmwa8za47ol": {
+    "nmxmse5as8b": {
+      "lat": 14.084864700130137,
+      "lng": 100.60767808612061,
       "floor": 1,
-      "lat": 14.084257906364815,
-      "lng": 100.6088971614007,
+      "type": "door",
+      "placeId": "room_mx2s60iur1"
+    },
+    "nmxmse7veir": {
+      "lat": 14.084771912204205,
+      "lng": 100.60767618094043,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mx2s60iur1"
+    },
+    "nmxmshgdnss": {
+      "lat": 14.084749105967639,
+      "lng": 100.60767736824968,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mx2s6l7din"
+    },
+    "nmxmshid1zd": {
+      "lat": 14.084662222569227,
+      "lng": 100.6076738427366,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mx2s6l7din"
+    },
+    "nmxoernd4n2": {
+      "lat": 14.084471601830836,
+      "lng": 100.6087080919253,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxfmm6hcuk"
+    },
+    "nmxoerpg3ib": {
+      "lat": 14.084386117507252,
+      "lng": 100.60870950240654,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxfmm6hcuk"
+    },
+    "nmxoete314": {
+      "lat": 14.084302775207153,
+      "lng": 100.60879368491737,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxfmnpcg1w"
+    },
+    "nmxofuji6gi": {
+      "lat": 14.085277529402626,
+      "lng": 100.60766150433909,
+      "floor": 1,
       "type": "corridor"
     },
-    "nmwa8zcxzqe": {
+    "nmxofuji7t2": {
+      "lat": 14.084923570705664,
+      "lng": 100.60765204561646,
       "floor": 1,
-      "lat": 14.084305591908404,
-      "lng": 100.60888897515247,
-      "name": "สนามมวย",
-      "placeId": "place_1788702528160",
-      "type": "door"
-    },
-    "nmwa94ibqsn": {
-      "floor": 1,
-      "lat": 14.084048571355709,
-      "lng": 100.61020763834205,
-      "name": "โรงเผาขยะ",
-      "type": "door"
-    },
-    "nmwa9xvo6sd": {
-      "floor": 1,
-      "lat": 14.085116019651153,
-      "lng": 100.6089167995869,
-      "name": "111",
-      "placeId": "place_1788696866154",
-      "type": "door"
-    },
-    "nmwa9y3rmc3": {
-      "floor": 1,
-      "lat": 14.084668276378707,
-      "lng": 100.6089205146962,
-      "name": "อาคาร 1",
-      "placeId": "place_1788696866154",
-      "type": "entrance"
-    },
-    "nmwa9y5dhm8": {
-      "floor": 1,
-      "lat": 14.084579358752123,
-      "lng": 100.6089291395632,
-      "name": "ห้องสภา",
-      "placeId": "place_1788696866154",
-      "type": "door"
-    },
-    "nmwa9zb7swb": {
-      "floor": 1,
-      "lat": 14.085201168013045,
-      "lng": 100.6088515991209,
       "type": "corridor"
     },
-    "nmwa9zz9yw1": {
+    "nmxofupeszu": {
+      "lat": 14.085279107069558,
+      "lng": 100.60776743931187,
       "floor": 1,
-      "lat": 14.085200445989038,
-      "lng": 100.6088758966306,
       "type": "corridor"
     },
-    "nmwa9zz9zrc": {
+    "nmxofut874i": {
+      "lat": 14.085228895251388,
+      "lng": 100.6077656731948,
       "floor": 1,
-      "lat": 14.084576215244757,
-      "lng": 100.60888952166317,
       "type": "corridor"
     },
-    "nmwaa1h2y52": {
+    "nmxofycc8tw": {
+      "lat": 14.0852796172909,
+      "lng": 100.60780169894086,
       "floor": 1,
-      "lat": 14.084913178380848,
-      "lng": 100.60909644195291,
-      "name": "อาคาร 1",
-      "placeId": "place_1788696866154",
-      "type": "entrance"
-    },
-    "nmwaa1h2ypn": {
-      "floor": 1,
-      "lat": 14.084915682700961,
-      "lng": 100.60901500261294,
       "type": "corridor"
     },
-    "nmwaa26bg6w": {
+    "nmxofycc8xb": {
+      "lat": 14.084923664072216,
+      "lng": 100.60779711683598,
       "floor": 1,
-      "lat": 14.08480492614049,
-      "lng": 100.60892524809641,
       "type": "corridor"
     },
-    "nmwaa26bgqe": {
+    "nmxr5a74h5x": {
+      "lat": 14.084413465031584,
+      "lng": 100.60906292484117,
       "floor": 1,
-      "lat": 14.084807631110667,
-      "lng": 100.60901651715268,
+      "type": "door",
+      "placeId": "building_mx5nn7cec4"
+    },
+    "nmxr5aa3mq3": {
+      "lat": 14.084397564965752,
+      "lng": 100.60906957418622,
+      "floor": 1,
+      "type": "door",
+      "placeId": "building_mx5noezaay"
+    },
+    "nmxr5acuxgv": {
+      "lat": 14.084321299599543,
+      "lng": 100.6088859789686,
+      "floor": 1,
+      "type": "door",
+      "placeId": "building_mx5nn7cec4"
+    },
+    "nmxr5hynn8q": {
+      "lat": 14.085414053449288,
+      "lng": 100.60686390716545,
+      "floor": 1,
       "type": "corridor"
     },
-    "nmwaa2xsept": {
+    "nmxr5hynn8m": {
+      "lat": 14.085455521175845,
+      "lng": 100.60686521886657,
       "floor": 1,
-      "lat": 14.084646290650822,
-      "lng": 100.60901877863296,
       "type": "corridor"
     },
-    "nmwaa2xsfla": {
+    "nmxr5hynn7e": {
+      "lat": 14.085455521144965,
+      "lng": 100.60697084200979,
       "floor": 1,
-      "lat": 14.084645789309409,
-      "lng": 100.60909657618684,
-      "name": "อาคาร 1",
-      "placeId": "place_1788696866154",
-      "type": "entrance"
-    },
-    "nmwad9x5sup": {
-      "floor": 1,
-      "lat": 14.08590412378648,
-      "lng": 100.6076334588301,
       "type": "corridor"
     },
-    "nmwad9x5tm5": {
+    "nmxr5hynnip": {
+      "lat": 14.085884283461986,
+      "lng": 100.60697876358526,
       "floor": 1,
-      "lat": 14.085930812770796,
-      "lng": 100.608862729623,
       "type": "corridor"
     },
-    "nmwaddi8x2s": {
+    "nmxr5lqq3vv": {
+      "lat": 14.085941347250468,
+      "lng": 100.60831606179659,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxr5lmsdc3"
+    },
+    "nmxr5ls7koz": {
+      "lat": 14.085942188651572,
+      "lng": 100.60823838031217,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxr5kxsxd8"
+    },
+    "nmxr5n820pp": {
+      "lat": 14.08593737057295,
+      "lng": 100.60816775314538,
+      "floor": 1,
+      "type": "corridor"
+    },
+    "nmxr5n820lc": {
+      "lat": 14.085936378459564,
+      "lng": 100.6083866425285,
+      "floor": 1,
+      "type": "corridor"
+    },
+    "nmxr5nfxmxc": {
+      "lat": 14.085937261702071,
+      "lng": 100.60819177326233,
+      "floor": 1,
+      "type": "corridor"
+    },
+    "nmxr5nfxmiv": {
+      "lat": 14.086001517951829,
+      "lng": 100.60818923491411,
+      "floor": 1,
+      "type": "corridor"
+    },
+    "nmxr5nfxno": {
+      "lat": 14.086002017688145,
+      "lng": 100.60836018503522,
+      "floor": 1,
+      "type": "corridor"
+    },
+    "nmxr5nfxnc0": {
+      "lat": 14.085936492491529,
+      "lng": 100.60836148372434,
+      "floor": 1,
+      "type": "corridor"
+    },
+    "nmxr5uxodjx": {
+      "lat": 14.08517378376827,
+      "lng": 100.60917564024709,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mx5nhmnbdu"
+    },
+    "nmxr60w66q8": {
+      "lat": 14.085078178652322,
+      "lng": 100.6091719075846,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxr60t1u9f"
+    },
+    "nmxsbmnqy5b": {
+      "lat": 14.084630575625217,
+      "lng": 100.60697911525001,
+      "floor": 1,
+      "type": "door",
+      "placeId": "building_mx5mnqu1u3"
+    },
+    "nmxsbmvcqdg": {
+      "lat": 14.084821801573387,
+      "lng": 100.60698882998672,
+      "floor": 1,
+      "type": "door",
+      "placeId": "building_mx5mnqu1u3"
+    },
+    "nmxsbmxwn81": {
+      "lat": 14.084636449144949,
+      "lng": 100.60710931296593,
+      "floor": 1,
+      "type": "door",
+      "placeId": "building_mx5mnqu1u3"
+    },
+    "nmxsbn01t3f": {
+      "lat": 14.084823533452758,
+      "lng": 100.60711760304244,
+      "floor": 1,
+      "type": "door",
+      "placeId": "building_mx5mnqu1u3"
+    },
+    "nmxsbrdedr6": {
+      "lat": 14.084206106244586,
+      "lng": 100.6062413524992,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mx5o3svoch"
+    },
+    "nmxsbrfbs6w": {
+      "lat": 14.084118215172873,
+      "lng": 100.6062372062655,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxsbq9q53u"
+    },
+    "nmxsczx6n1u": {
+      "lat": 14.085553959479535,
+      "lng": 100.60750334047555,
+      "floor": 2,
+      "type": "stairs"
+    },
+    "nmxsd0s9u6d": {
+      "lat": 14.08564186161959,
+      "lng": 100.60739677350242,
+      "floor": 2,
+      "type": "stairs"
+    },
+    "nmxsd0tz1tz": {
+      "lat": 14.08546236484748,
+      "lng": 100.60739213465465,
+      "floor": 2,
+      "type": "stairs"
+    },
+    "nmxsd0wlpi5": {
+      "lat": 14.085472765258515,
+      "lng": 100.60706508815383,
+      "floor": 2,
+      "type": "stairs"
+    },
+    "nmxsd0xul7h": {
+      "lat": 14.085653419824393,
+      "lng": 100.60706960988166,
+      "floor": 2,
+      "type": "stairs"
+    },
+    "nmxsjz954fb": {
+      "lat": 14.084916076341017,
+      "lng": 100.60700826284962,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxsjz4njd7"
+    },
+    "nmxskbad09c": {
+      "lat": 14.085091968870785,
+      "lng": 100.6075230197498,
+      "floor": 1,
+      "type": "stairs",
+      "box": {
+        "w": 3,
+        "d": 5,
+        "rot": 0
+      }
+    },
+    "nmxskbad0zh": {
+      "lat": 14.085091968870785,
+      "lng": 100.6075230197498,
+      "floor": 2,
+      "type": "stairs",
+      "box": {
+        "w": 3,
+        "d": 5,
+        "rot": 0
+      }
+    },
+    "nmxskbad0t5": {
+      "lat": 14.085091968870785,
+      "lng": 100.6075230197498,
+      "floor": 3,
+      "type": "stairs",
+      "box": {
+        "w": 3,
+        "d": 5,
+        "rot": 0
+      }
+    },
+    "nmxskbad022": {
+      "lat": 14.085091968870785,
+      "lng": 100.6075230197498,
+      "floor": 4,
+      "type": "stairs",
+      "box": {
+        "w": 3,
+        "d": 5,
+        "rot": 0
+      }
+    },
+    "nmxskbad0tz": {
+      "lat": 14.085091968870785,
+      "lng": 100.6075230197498,
       "floor": 5,
-      "lat": 14.084929967278454,
-      "lng": 100.60855163182374,
-      "type": "elevator"
+      "type": "stairs",
+      "box": {
+        "w": 3,
+        "d": 5,
+        "rot": 0
+      }
     },
-    "nmwaddi8x9c": {
-      "floor": 2,
-      "lat": 14.084929967278454,
-      "lng": 100.60855163182374,
-      "type": "elevator"
-    },
-    "nmwaddi8xd6": {
+    "nmxskbm9751": {
+      "lat": 14.085099800987464,
+      "lng": 100.60719017925743,
       "floor": 1,
-      "lat": 14.084929967278454,
-      "lng": 100.60855163182374,
-      "type": "elevator"
+      "type": "stairs",
+      "box": {
+        "w": 3,
+        "d": 5,
+        "rot": 0
+      }
     },
-    "nmwaddi8xim": {
-      "floor": 6,
-      "lat": 14.084929967278454,
-      "lng": 100.60855163182374,
-      "type": "elevator"
-    },
-    "nmwaddi8xjz": {
-      "floor": 3,
-      "lat": 14.084929967278454,
-      "lng": 100.60855163182374,
-      "type": "elevator"
-    },
-    "nmwaddi8xpt": {
-      "floor": 4,
-      "lat": 14.084929967278454,
-      "lng": 100.60855163182374,
-      "type": "elevator"
-    },
-    "nmwaddi92td": {
-      "floor": 1,
-      "lat": 14.084929967278454,
-      "lng": 100.60855163182374,
-      "type": "corridor"
-    },
-    "nmwaddosr8o": {
-      "floor": 4,
-      "lat": 14.084938934949534,
-      "lng": 100.60808980966374,
-      "type": "elevator"
-    },
-    "nmwaddosrbu": {
-      "floor": 3,
-      "lat": 14.084938934949534,
-      "lng": 100.60808980966374,
-      "type": "elevator"
-    },
-    "nmwaddosrlw": {
-      "floor": 6,
-      "lat": 14.084938934949534,
-      "lng": 100.60808980966374,
-      "type": "elevator"
-    },
-    "nmwaddosrtq": {
+    "nmxskbm97xh": {
+      "lat": 14.085099800987464,
+      "lng": 100.60719017925743,
       "floor": 2,
-      "lat": 14.084938934949534,
-      "lng": 100.60808980966374,
-      "type": "elevator"
+      "type": "stairs",
+      "box": {
+        "w": 3,
+        "d": 5,
+        "rot": 0
+      }
     },
-    "nmwaddosruc": {
+    "nmxskbm978o": {
+      "lat": 14.085099800987464,
+      "lng": 100.60719017925743,
+      "floor": 3,
+      "type": "stairs",
+      "box": {
+        "w": 3,
+        "d": 5,
+        "rot": 0
+      }
+    },
+    "nmxskbm97pl": {
+      "lat": 14.085099800987464,
+      "lng": 100.60719017925743,
+      "floor": 4,
+      "type": "stairs",
+      "box": {
+        "w": 3,
+        "d": 5,
+        "rot": 0
+      }
+    },
+    "nmxskbm97as": {
+      "lat": 14.085099800987464,
+      "lng": 100.60719017925743,
       "floor": 5,
-      "lat": 14.084938934949534,
-      "lng": 100.60808980966374,
-      "type": "elevator"
-    },
-    "nmwaddostv7": {
-      "floor": 1,
-      "lat": 14.084931406187367,
-      "lng": 100.60808978473086,
-      "type": "corridor"
-    },
-    "nmwauc5njrf": {
-      "floor": 1,
-      "lat": 14.085708300107555,
-      "lng": 100.60673923428732,
-      "name": "สวนธรณีวิทยาฯ",
-      "placeId": "place_1794324230395",
-      "type": "entrance"
-    },
-    "nmwauc6yxmj": {
-      "floor": 1,
-      "lat": 14.085713339064014,
-      "lng": 100.60670072777236,
-      "name": "สวนธรณีวิทยาฯ",
-      "placeId": "place_1794324230395",
-      "type": "entrance"
-    },
-    "nmwauc9yyih": {
-      "floor": 1,
-      "lat": 14.085719461731045,
-      "lng": 100.60666269464303,
-      "name": "สวนธรณีวิทยาฯ",
-      "placeId": "place_1794324230395",
-      "type": "entrance"
-    },
-    "nmwaucb6qd4": {
-      "floor": 1,
-      "lat": 14.08571316537919,
-      "lng": 100.6066214155129,
-      "name": "สวนธรณีวิทยาฯ",
-      "placeId": "place_1794324230395",
-      "type": "entrance"
-    },
-    "nmwaucb6rsb": {
-      "floor": 1,
-      "lat": 14.085712157849676,
-      "lng": 100.60659047627914,
-      "type": "corridor"
-    },
-    "nmwaucd0c64": {
-      "floor": 1,
-      "lat": 14.085688110060076,
-      "lng": 100.6066113646117,
-      "name": "สวนธรณีวิทยาฯ",
-      "placeId": "place_1794324230395",
-      "type": "entrance"
-    },
-    "nmwaucd0dfy": {
-      "floor": 1,
-      "lat": 14.085687457678754,
-      "lng": 100.60659133127474,
-      "type": "corridor"
-    },
-    "nmwaucelv1b": {
-      "floor": 1,
-      "lat": 14.08566131569394,
-      "lng": 100.60661461099141,
-      "name": "สวนธรณีวิทยาฯ",
-      "placeId": "place_1794324230395",
-      "type": "entrance"
-    },
-    "nmwaucelwvu": {
-      "floor": 1,
-      "lat": 14.085660587883371,
-      "lng": 100.60659226137183,
-      "type": "corridor"
-    },
-    "nmwaucfkfd8": {
-      "floor": 1,
-      "lat": 14.085630557186562,
-      "lng": 100.60661622821357,
-      "name": "สวนธรณีวิทยาฯ",
-      "placeId": "place_1794324230395",
-      "type": "entrance"
-    },
-    "nmwaucfkfl6": {
-      "floor": 1,
-      "lat": 14.08562981140364,
-      "lng": 100.60659332669867,
-      "type": "corridor"
-    },
-    "nmwauch45ag": {
-      "floor": 1,
-      "lat": 14.08560274437906,
-      "lng": 100.60661944989647,
-      "name": "สวนธรณีวิทยาฯ",
-      "placeId": "place_1794324230395",
-      "type": "entrance"
-    },
-    "nmwaucitkcc": {
-      "floor": 1,
-      "lat": 14.085571782771623,
-      "lng": 100.60661951558251,
-      "name": "สวนธรณีวิทยาฯ",
-      "placeId": "place_1794324230395",
-      "type": "entrance"
-    },
-    "nmwaucitlzc": {
-      "floor": 1,
-      "lat": 14.0855709962344,
-      "lng": 100.60659536258383,
-      "type": "corridor"
-    },
-    "nmwauckmq34": {
-      "floor": 1,
-      "lat": 14.085543742463647,
-      "lng": 100.60659630597222,
-      "type": "corridor"
-    },
-    "nmwauckmqm4": {
-      "floor": 1,
-      "lat": 14.085544469119256,
-      "lng": 100.60661862012529,
-      "name": "สวนธรณีวิทยาฯ",
-      "placeId": "place_1794324230395",
-      "type": "entrance"
-    },
-    "nmwaucmtb1a": {
-      "floor": 1,
-      "lat": 14.085602207761358,
-      "lng": 100.60659428219785,
-      "name": "สวนธรณีวิทยาฯ",
-      "placeId": "place_1794324230395",
-      "type": "entrance"
-    },
-    "nmwaucmtbue": {
-      "floor": 1,
-      "lat": 14.085602207761358,
-      "lng": 100.60659428219785,
-      "type": "corridor"
-    },
-    "nmwauctk5we": {
-      "floor": 1,
-      "lat": 14.085523104558035,
-      "lng": 100.6066223560648,
-      "name": "สวนธรณีวิทยาฯ",
-      "placeId": "place_1794324230395",
-      "type": "entrance"
-    },
-    "nmwaucz98tg": {
-      "floor": 1,
-      "lat": 14.085464055692245,
-      "lng": 100.60676275294027,
-      "name": "สวนธรณีวิทยาฯ",
-      "placeId": "place_1794324230395",
-      "type": "entrance"
-    },
-    "nmwaucz99hh": {
-      "floor": 1,
-      "lat": 14.085464055692245,
-      "lng": 100.60676275294027,
-      "type": "corridor"
-    },
-    "nmwaud3u3zb": {
-      "floor": 1,
-      "lat": 14.085457259843665,
-      "lng": 100.60679013323164,
-      "name": "สวนธรณีวิทยาฯ",
-      "placeId": "place_1794324230395",
-      "type": "entrance"
-    },
-    "nmwaud6r9i8": {
-      "floor": 1,
-      "lat": 14.085711864135888,
-      "lng": 100.60681445923558,
-      "name": "สวนธรณีวิทยาฯ",
-      "placeId": "place_1794324230395",
-      "type": "entrance"
-    },
-    "nmwaud7xvkw": {
-      "floor": 1,
-      "lat": 14.085713729745407,
-      "lng": 100.60684436960014,
-      "name": "สวนธรณีวิทยาฯ",
-      "placeId": "place_1794324230395",
-      "type": "entrance"
-    },
-    "nmwaudaolzx": {
-      "floor": 1,
-      "lat": 14.085680965537222,
-      "lng": 100.60685822479951,
-      "name": "สวนธรณีวิทยาฯ",
-      "placeId": "place_1794324230395",
-      "type": "entrance"
-    },
-    "nmwaudc85f3": {
-      "floor": 1,
-      "lat": 14.085652715741844,
-      "lng": 100.60685737411086,
-      "name": "สวนธรณีวิทยาฯ",
-      "placeId": "place_1794324230395",
-      "type": "entrance"
-    },
-    "nmwaudlqd80": {
-      "floor": 1,
-      "lat": 14.085456134356505,
-      "lng": 100.60673782673598,
-      "name": "สวนธรณีวิทยาฯ",
-      "placeId": "place_1794324230395",
-      "type": "entrance"
-    },
-    "nmwbmy4eao8": {
-      "floor": 1,
-      "lat": 14.08449194043331,
-      "lng": 100.60681456774762,
-      "name": "ร้านค้าสวัสดีการ",
-      "placeId": "place_1788697747872",
-      "type": "entrance"
-    },
-    "nmwbmyucy9t": {
-      "floor": 1,
-      "lat": 14.085785856749311,
-      "lng": 100.60758132055798,
-      "name": "อาคาร 5",
-      "placeId": "place_1794372043040",
-      "type": "entrance"
-    },
-    "nmwbmyuczls": {
-      "floor": 1,
-      "lat": 14.085821491963246,
-      "lng": 100.60758191977085,
-      "type": "corridor"
-    },
-    "nmwbmyxkzku": {
-      "floor": 1,
-      "lat": 14.085777138220834,
-      "lng": 100.6075943951904,
-      "name": "อาคาร 5",
-      "placeId": "place_1794372043040",
-      "type": "entrance"
-    },
-    "nmwbmyzg8js": {
-      "floor": 1,
-      "lat": 14.085777534501148,
-      "lng": 100.60762293450404,
-      "name": "อาคาร 5",
-      "placeId": "place_1794372043040",
-      "type": "entrance"
-    },
-    "nmwbmyzg8u7": {
-      "floor": 1,
-      "lat": 14.08577772314571,
-      "lng": 100.60763547927898,
-      "type": "corridor"
-    },
-    "nmwbmz1j5cg": {
-      "floor": 1,
-      "lat": 14.085802141475469,
-      "lng": 100.60753696234747,
-      "name": "อาคาร 5",
-      "placeId": "place_1794372043040",
-      "type": "entrance"
-    },
-    "nmwbmz1j5lh": {
-      "floor": 1,
-      "lat": 14.085822197818787,
-      "lng": 100.60753729959869,
-      "type": "corridor"
-    },
-    "nmwbmz2uirm": {
-      "floor": 1,
-      "lat": 14.085805908988348,
-      "lng": 100.60746094980976,
-      "name": "อาคาร 5",
-      "placeId": "place_1794372043040",
-      "type": "entrance"
-    },
-    "nmwbmz2uj7s": {
-      "floor": 1,
-      "lat": 14.085823400958649,
-      "lng": 100.60746124394056,
-      "type": "corridor"
-    },
-    "nmwbmz4c2fa": {
-      "floor": 1,
-      "lat": 14.085824944947404,
-      "lng": 100.6073636417542,
-      "type": "corridor"
-    },
-    "nmwbmz4c2ur": {
-      "floor": 1,
-      "lat": 14.085811893000809,
-      "lng": 100.60736342228324,
-      "name": "อาคาร 5",
-      "placeId": "place_1794372043040",
-      "type": "entrance"
-    },
-    "nmwbmz5gas3": {
-      "floor": 1,
-      "lat": 14.085807991902072,
-      "lng": 100.60729099033955,
-      "name": "อาคาร 5",
-      "placeId": "place_1794372043040",
-      "type": "entrance"
-    },
-    "nmwbmz5gbnr": {
-      "floor": 1,
-      "lat": 14.085826089420856,
-      "lng": 100.60729129465277,
-      "type": "corridor"
-    },
-    "nmwbmz6j6nw": {
-      "floor": 1,
-      "lat": 14.085813152978929,
-      "lng": 100.60719128745552,
-      "name": "อาคาร 5",
-      "placeId": "place_1794372043040",
-      "type": "entrance"
-    },
-    "nmwbmz6j6ql": {
-      "floor": 1,
-      "lat": 14.085827667594035,
-      "lng": 100.60719153152154,
-      "type": "corridor"
-    },
-    "nmwbmz8pm4u": {
-      "floor": 1,
-      "lat": 14.085828817771706,
-      "lng": 100.60711882383191,
-      "type": "corridor"
-    },
-    "nmwbmz8pm6g": {
-      "floor": 1,
-      "lat": 14.085813152957542,
-      "lng": 100.60711856042508,
-      "name": "อาคาร 5",
-      "placeId": "place_1794372043040",
-      "type": "entrance"
-    },
-    "nmwbmza9jj6": {
-      "floor": 1,
-      "lat": 14.085829936908691,
-      "lng": 100.6070480783577,
-      "type": "corridor"
-    },
-    "nmwbmza9jsm": {
-      "floor": 1,
-      "lat": 14.085817109287674,
-      "lng": 100.60704786265882,
-      "name": "อาคาร 5",
-      "placeId": "place_1794372043040",
-      "type": "entrance"
-    },
-    "nmwbmzbuy6r": {
-      "floor": 1,
-      "lat": 14.085830702434627,
-      "lng": 100.6069996861626,
-      "type": "corridor"
-    },
-    "nmwbmzbuysv": {
-      "floor": 1,
-      "lat": 14.085812057303457,
-      "lng": 100.60699937264116,
-      "name": "อาคาร 5",
-      "placeId": "place_1794372043040",
-      "type": "entrance"
-    },
-    "nmwbmzd47ld": {
-      "floor": 1,
-      "lat": 14.085789842601613,
-      "lng": 100.60698725268418,
-      "name": "อาคาร 5",
-      "placeId": "place_1794372043040",
-      "type": "entrance"
-    },
-    "nmwbmzeo0t0": {
-      "floor": 1,
-      "lat": 14.085794208451446,
-      "lng": 100.60697208751048,
-      "name": "อาคาร 5",
-      "placeId": "place_1794372043040",
-      "type": "entrance"
-    },
-    "nmwbmzvh6zb": {
-      "floor": 1,
-      "lat": 14.085890140714824,
-      "lng": 100.60766994946209,
-      "name": "TK โดม",
-      "placeId": "place_1794371927740",
-      "type": "entrance"
-    },
-    "nmwbmzvh77x": {
-      "floor": 1,
-      "lat": 14.085904908643522,
-      "lng": 100.60766960864484,
-      "type": "corridor"
-    },
-    "nmwbn00m8jg": {
-      "floor": 1,
-      "lat": 14.085480650009728,
-      "lng": 100.6076782556027,
-      "name": "TK โดม",
-      "placeId": "place_1794371927740",
-      "type": "entrance"
-    },
-    "nmwbn00m8of": {
-      "floor": 1,
-      "lat": 14.0854800782956,
-      "lng": 100.60764023697804,
-      "type": "corridor"
-    },
-    "nmwbn01zm9a": {
-      "floor": 1,
-      "lat": 14.085476190616205,
-      "lng": 100.60771938783819,
-      "name": "TK โดม",
-      "placeId": "place_1794371927740",
-      "type": "entrance"
-    },
-    "nmwbn033s2s": {
-      "floor": 1,
-      "lat": 14.085472279802872,
-      "lng": 100.60779754466074,
-      "name": "TK โดม",
-      "placeId": "place_1794371927740",
-      "type": "entrance"
-    },
-    "nmwbn044x8h": {
-      "floor": 1,
-      "lat": 14.085467770875141,
-      "lng": 100.60785202056582,
-      "name": "TK โดม",
-      "placeId": "place_1794371927740",
-      "type": "entrance"
-    },
-    "nmwbn058xlv": {
-      "floor": 1,
-      "lat": 14.085470703975062,
-      "lng": 100.60792479899231,
-      "name": "TK โดม",
-      "placeId": "place_1794371927740",
-      "type": "entrance"
-    },
-    "nmwbn06d4h1": {
-      "floor": 1,
-      "lat": 14.085469709414099,
-      "lng": 100.60801372971105,
-      "name": "TK โดม",
-      "placeId": "place_1794371927740",
-      "type": "entrance"
-    },
-    "nmwbn07yhc3": {
-      "floor": 1,
-      "lat": 14.085466285627447,
-      "lng": 100.60816307480445,
-      "name": "TK โดม",
-      "placeId": "place_1794371927740",
-      "type": "entrance"
-    },
-    "nmwbn09vtqp": {
-      "floor": 1,
-      "lat": 14.085468352925588,
-      "lng": 100.60829339672176,
-      "name": "TK โดม",
-      "placeId": "place_1794371927740",
-      "type": "entrance"
-    },
-    "nmwbn0c1tx9": {
-      "floor": 1,
-      "lat": 14.08546884177187,
-      "lng": 100.60842795786596,
-      "name": "TK โดม",
-      "placeId": "place_1794371927740",
-      "type": "entrance"
-    },
-    "nmwbn0dc4b7": {
-      "floor": 1,
-      "lat": 14.085470308327913,
-      "lng": 100.60854608087152,
-      "name": "TK โดม",
-      "placeId": "place_1794371927740",
-      "type": "entrance"
-    },
-    "nmwbn0eo26u": {
-      "floor": 1,
-      "lat": 14.085459957163877,
-      "lng": 100.60861905320837,
-      "name": "TK โดม",
-      "placeId": "place_1794371927740",
-      "type": "entrance"
-    },
-    "nmwbn0frurm": {
-      "floor": 1,
-      "lat": 14.08546470504858,
-      "lng": 100.6087377777348,
-      "name": "TK โดม",
-      "placeId": "place_1794371927740",
-      "type": "entrance"
-    },
-    "nmwbn0he2sy": {
-      "floor": 1,
-      "lat": 14.085471017696733,
-      "lng": 100.6088230203087,
-      "name": "TK โดม",
-      "placeId": "place_1794371927740",
-      "type": "entrance"
-    },
-    "nmwbn0he3yd": {
-      "floor": 1,
-      "lat": 14.085470530318306,
-      "lng": 100.60885535505287,
-      "type": "corridor"
-    },
-    "nmwbn0kohve": {
-      "floor": 1,
-      "lat": 14.085896650397416,
-      "lng": 100.60882044336768,
-      "name": "TK โดม",
-      "placeId": "place_1794371927740",
-      "type": "entrance"
-    },
-    "nmwbn0koid7": {
-      "floor": 1,
-      "lat": 14.085929878035149,
-      "lng": 100.60881967653351,
-      "type": "corridor"
-    },
-    "nmwbn3td4l9": {
-      "floor": 1,
-      "lat": 14.084167801998973,
-      "lng": 100.60630867433201,
-      "name": "อาคาร 9",
-      "placeId": "place_1794323777988",
-      "type": "entrance"
-    },
-    "nmwbn3td5lq": {
-      "floor": 1,
-      "lat": 14.08416685200751,
-      "lng": 100.60625617751006,
-      "type": "corridor"
-    },
-    "nmwbn3wxlfr": {
-      "floor": 1,
-      "lat": 14.084181332438135,
-      "lng": 100.60636796090887,
-      "name": "อาคาร 9",
-      "placeId": "place_1794323777988",
-      "type": "entrance"
-    },
-    "nmwbn3wxmyc": {
-      "floor": 1,
-      "lat": 14.084222353741517,
-      "lng": 100.60636713220475,
-      "type": "corridor"
-    },
-    "nmwbn3ybl1e": {
-      "floor": 1,
-      "lat": 14.08422485561612,
-      "lng": 100.60649877182301,
-      "type": "corridor"
-    },
-    "nmwbn3ybl4g": {
-      "floor": 1,
-      "lat": 14.084176161740672,
-      "lng": 100.6064997555269,
-      "name": "อาคาร 9",
-      "placeId": "place_1794323777988",
-      "type": "entrance"
-    },
-    "nmwbn3zogru": {
-      "floor": 1,
-      "lat": 14.084176161741382,
-      "lng": 100.60655135633675,
-      "name": "อาคาร 9",
-      "placeId": "place_1794323777988",
-      "type": "entrance"
-    },
-    "nmwbn40rsds": {
-      "floor": 1,
-      "lat": 14.084173906673215,
-      "lng": 100.60664661955394,
-      "name": "อาคาร 9",
-      "placeId": "place_1794323777988",
-      "type": "entrance"
-    },
-    "nmwbn4200je": {
-      "floor": 1,
-      "lat": 14.084169939565044,
-      "lng": 100.6066856054565,
-      "name": "อาคาร 9",
-      "placeId": "place_1794323777988",
-      "type": "entrance"
-    },
-    "nmwbn43oh7e": {
-      "floor": 1,
-      "lat": 14.084223508818459,
-      "lng": 100.60642790818753,
-      "type": "corridor"
-    },
-    "nmwbn43ohqx": {
-      "floor": 1,
-      "lat": 14.084184033785178,
-      "lng": 100.6064287056542,
-      "name": "อาคาร 9",
-      "placeId": "place_1794323777988",
-      "type": "entrance"
-    },
-    "nmwbn48yihc": {
-      "floor": 1,
-      "lat": 14.083971412760155,
-      "lng": 100.6063011626355,
-      "type": "corridor"
-    },
-    "nmwbn48yiux": {
-      "floor": 1,
-      "lat": 14.083987842410181,
-      "lng": 100.6063008326584,
-      "name": "อาคาร 9",
-      "placeId": "place_1794323777988",
-      "type": "entrance"
-    },
-    "nmwbowklqg7": {
-      "floor": 2,
-      "lat": 14.084624337133548,
-      "lng": 100.60890822598395,
-      "type": "stairs"
-    },
-    "nmwbowklqxc": {
-      "floor": 3,
-      "lat": 14.084624337133548,
-      "lng": 100.60890822598395,
-      "type": "stairs"
-    },
-    "nmwbowklubn": {
-      "floor": 1,
-      "lat": 14.084623931669062,
-      "lng": 100.60888848016074,
-      "type": "corridor"
-    },
-    "nmwbp2f4dvv": {
-      "floor": 1,
-      "lat": 14.084549738702833,
-      "lng": 100.60732142513734,
-      "name": "813",
-      "placeId": "place_1794372256198",
+      "type": "stairs",
+      "box": {
+        "w": 3,
+        "d": 5,
+        "rot": 0
+      }
+    },
+    "nmxskhpg8bx": {
+      "floor": 1,
+      "lat": 14.085032216625995,
+      "lng": 100.60750346390772,
+      "placeId": "room_mxskhiq1t7",
       "type": "door"
     },
-    "nmwbp2f4ffw": {
+    "nmxsklok1h2": {
       "floor": 1,
-      "lat": 14.084531093371938,
-      "lng": 100.60732076907148,
-      "type": "corridor"
-    },
-    "nmwbqcma84l": {
-      "floor": 1,
-      "lat": 14.084993945859622,
-      "lng": 100.60798826333001,
-      "name": "อาคาร 2",
-      "placeId": "place_1794372467709",
-      "type": "entrance"
-    },
-    "nmwbqcma94f": {
-      "floor": 1,
-      "lat": 14.08493172312463,
-      "lng": 100.60798805726797,
-      "type": "corridor"
-    },
-    "nmwbqegm9xs": {
-      "floor": 1,
-      "lat": 14.085212321158451,
-      "lng": 100.60809684148518,
-      "name": "อาคาร 2",
-      "placeId": "place_1794372467709",
-      "type": "entrance"
-    },
-    "nmwbqegmd19": {
-      "floor": 1,
-      "lat": 14.085300294012598,
-      "lng": 100.60809735565492,
-      "type": "corridor"
-    },
-    "nmwbqf5g86d": {
-      "floor": 4,
-      "lat": 14.08515923538937,
-      "lng": 100.6080721544376,
-      "type": "stairs"
-    },
-    "nmwbqf5g8dc": {
-      "floor": 1,
-      "lat": 14.08515923538937,
-      "lng": 100.6080721544376,
-      "type": "stairs"
-    },
-    "nmwbqf5g8hz": {
-      "floor": 2,
-      "lat": 14.08515923538937,
-      "lng": 100.6080721544376,
-      "type": "stairs"
-    },
-    "nmwbqf5g8tz": {
-      "floor": 3,
-      "lat": 14.08515923538937,
-      "lng": 100.6080721544376,
-      "type": "stairs"
-    },
-    "nmwbqg8jq3u": {
-      "floor": 1,
-      "lat": 14.084930438056471,
-      "lng": 100.60840052604,
-      "type": "corridor"
-    },
-    "nmwbqg8jquh": {
-      "floor": 1,
-      "lat": 14.084997684328911,
-      "lng": 100.6084007487384,
-      "name": "อาคาร 2",
-      "placeId": "place_1794372467709",
-      "type": "entrance"
-    },
-    "nmwbqhwr8bw": {
-      "floor": 1,
-      "lat": 14.085177013021237,
-      "lng": 100.60853110509134,
-      "name": "อาคาร 2",
-      "placeId": "place_1794372467709",
-      "type": "entrance"
-    },
-    "nmwbqhwr8qo": {
-      "floor": 1,
-      "lat": 14.08529790516509,
-      "lng": 100.60853181166249,
-      "type": "corridor"
-    },
-    "nmwbqicjvbl": {
-      "floor": 1,
-      "lat": 14.085131477975224,
-      "lng": 100.608552769303,
-      "type": "stairs"
-    },
-    "nmwbqicjvgu": {
-      "floor": 3,
-      "lat": 14.085131477975224,
-      "lng": 100.608552769303,
-      "type": "stairs"
-    },
-    "nmwbqicjvkv": {
-      "floor": 2,
-      "lat": 14.085131477975224,
-      "lng": 100.608552769303,
-      "type": "stairs"
-    },
-    "nmwbqicjvvq": {
-      "floor": 4,
-      "lat": 14.085131477975224,
-      "lng": 100.608552769303,
-      "type": "stairs"
-    },
-    "nmwbqouwd5v": {
-      "floor": 1,
-      "lat": 14.085215665695074,
-      "lng": 100.60890098686389,
-      "name": "ห้อง กิจการนักเรียน(ปกครอง)",
-      "placeId": "place_1794373176050",
-      "type": "entrance"
-    },
-    "nmwbqoxrf8q": {
-      "floor": 1,
-      "lat": 14.085296813392887,
-      "lng": 100.60890672327065,
-      "name": "ห้อง กิจการนักเรียน(ปกครอง)",
-      "placeId": "place_1794373176050",
-      "type": "entrance"
-    },
-    "nmwbqoxrfqv": {
-      "floor": 1,
-      "lat": 14.085326880473959,
-      "lng": 100.6089062933686,
-      "type": "corridor"
-    },
-    "nmwbqozwl9m": {
-      "floor": 1,
-      "lat": 14.08530492333523,
-      "lng": 100.60895423033679,
-      "name": "ห้อง กิจการนักเรียน(ปกครอง)",
-      "placeId": "place_1794373176050",
-      "type": "entrance"
-    },
-    "nmwbqozwlqp": {
-      "floor": 1,
-      "lat": 14.085327520940412,
-      "lng": 100.60895390723404,
-      "type": "corridor"
-    },
-    "nmwbqp1tzqm": {
-      "floor": 1,
-      "lat": 14.085259339030884,
-      "lng": 100.60889846042954,
-      "name": "ห้อง กิจการนักเรียน(ปกครอง)",
-      "placeId": "place_1794373176050",
-      "type": "entrance"
-    },
-    "nmwbqp4k3wb": {
-      "floor": 1,
-      "lat": 14.085261616213401,
-      "lng": 100.60886887506092,
-      "name": "ห้อง กิจการนักเรียน(ปกครอง)",
-      "placeId": "place_1794373176050",
-      "type": "entrance"
-    },
-    "nmwbqp4k5if": {
-      "floor": 1,
-      "lat": 14.085261774974455,
-      "lng": 100.60885221295558,
-      "type": "corridor"
-    },
-    "nmwbqq2zvrp": {
-      "floor": 1,
-      "lat": 14.085266917435945,
-      "lng": 100.60897146974713,
-      "name": "ประตูห้องปกครอง",
-      "placeId": "place_1794373176050",
+      "lat": 14.084996163671946,
+      "lng": 100.60752377053244,
+      "placeId": "room_mxskllwuz9",
       "type": "door"
     },
-    "nmwbqux4yz5": {
-      "lat": 14.085015726003732,
-      "lng": 100.60891584734833,
+    "nmxsknggkk6": {
+      "lat": 14.084998010039048,
+      "lng": 100.60718810900607,
       "floor": 1,
       "type": "door",
-      "name": "112",
-      "placeId": "place_1788696866154"
+      "placeId": "room_mxskndt74p"
     },
-    "nmwbqvk0rms": {
-      "lat": 14.0849405310084,
-      "lng": 100.60892056338037,
-      "floor": 1,
-      "type": "stairs"
-    },
-    "nmwbqvk0rxl": {
-      "lat": 14.0849405310084,
-      "lng": 100.60892056338037,
-      "floor": 2,
-      "type": "stairs"
-    },
-    "nmwbqvk0rjv": {
-      "lat": 14.0849405310084,
-      "lng": 100.60892056338037,
+    "nmxsl1750ty": {
+      "lat": 14.085077634249094,
+      "lng": 100.60723318700178,
       "floor": 3,
-      "type": "stairs"
-    },
-    "nmwbqvk0ssd": {
-      "lat": 14.084939730664976,
-      "lng": 100.60888158724231,
-      "floor": 1,
-      "type": "corridor"
-    },
-    "nmwbqwguaoo": {
-      "lat": 14.084845158688779,
-      "lng": 100.60892062149145,
-      "floor": 1,
       "type": "door",
-      "name": "ห้องเรียน Innovation Learning & Robot",
-      "placeId": "place_1788696866154"
+      "placeId": "room_mxsl155fmz"
     },
-    "nmwbqwguawn": {
-      "lat": 14.084844399877433,
-      "lng": 100.60888366801949,
-      "floor": 1,
-      "type": "corridor"
-    },
-    "nmwbqxfvdqe": {
-      "lat": 14.08479052616643,
-      "lng": 100.60892365821891,
-      "floor": 1,
-      "type": "door",
-      "name": "113",
-      "placeId": "place_1788696866154"
-    },
-    "nmwbqxfvexi": {
-      "lat": 14.08479052616643,
-      "lng": 100.60892365821891,
-      "floor": 1,
-      "type": "corridor"
-    },
-    "nmwbqy1hxun": {
-      "lat": 14.084684878641013,
-      "lng": 100.60892182839973,
-      "floor": 1,
-      "type": "door",
-      "name": "114",
-      "placeId": "place_1788696866154"
-    },
-    "nmwbqylo2d8": {
-      "lat": 14.08464221503678,
-      "lng": 100.60892065790597,
-      "floor": 2,
-      "type": "stairs"
-    },
-    "nmwbqylo2tr": {
-      "lat": 14.08464221503678,
-      "lng": 100.60892065790597,
+    "nmxsl18bo7x": {
+      "lat": 14.085077634249094,
+      "lng": 100.6072713839581,
       "floor": 3,
-      "type": "stairs"
+      "type": "door",
+      "placeId": "room_mxsl155fmz"
     },
-    "nmwbqylo2mh": {
-      "lat": 14.08464221503678,
-      "lng": 100.60892065790597,
+    "nmxsl1evp7s": {
+      "lat": 14.085077928657872,
+      "lng": 100.60730532813375,
+      "floor": 3,
+      "type": "door",
+      "placeId": "room_mxsl1dhtxm"
+    },
+    "nmxsl1gtw1r": {
+      "lat": 14.085077928657872,
+      "lng": 100.60734453020393,
+      "floor": 3,
+      "type": "door",
+      "placeId": "room_mxsl1dhtxm"
+    },
+    "nmxsl1nja7v": {
+      "lat": 14.085077278594019,
+      "lng": 100.60737444236258,
+      "floor": 3,
+      "type": "door",
+      "placeId": "room_mxsl1ls6pp"
+    },
+    "nmxsl1ozy8z": {
+      "lat": 14.085077278594019,
+      "lng": 100.60741531988327,
+      "floor": 3,
+      "type": "door",
+      "placeId": "room_mxsl1ls6pp"
+    },
+    "nmxsl1x3uxh": {
+      "lat": 14.085077603495085,
+      "lng": 100.60748936826388,
+      "floor": 3,
+      "type": "door",
+      "placeId": "room_mxsl1vmnpg"
+    },
+    "nmxsl1yd9hs": {
+      "lat": 14.085077603495085,
+      "lng": 100.60745251163564,
+      "floor": 3,
+      "type": "door",
+      "placeId": "room_mxsl1vmnpg"
+    },
+    "nmxsl3ph3lc": {
+      "lat": 14.084998814983217,
+      "lng": 100.60723259624814,
+      "floor": 3,
+      "type": "door",
+      "placeId": "room_mxsl3mzrxn"
+    },
+    "nmxsl3ratpd": {
+      "lat": 14.084998814983217,
+      "lng": 100.60726794601533,
+      "floor": 3,
+      "type": "door",
+      "placeId": "room_mxsl3mzrxn"
+    },
+    "nmxsl3z735a": {
+      "lat": 14.084999427334546,
+      "lng": 100.60730465472437,
+      "floor": 3,
+      "type": "door",
+      "placeId": "room_mxsl3x80ok"
+    },
+    "nmxsl40fbhw": {
+      "lat": 14.084999427334546,
+      "lng": 100.60734036955273,
+      "floor": 3,
+      "type": "door",
+      "placeId": "room_mxsl3x80ok"
+    },
+    "nmxsl47unbh": {
+      "lat": 14.084999101223284,
+      "lng": 100.60741345316194,
+      "floor": 3,
+      "type": "door",
+      "placeId": "room_mxsl45s865"
+    },
+    "nmxsl496ff0": {
+      "lat": 14.084999101223284,
+      "lng": 100.6073727399828,
+      "floor": 3,
+      "type": "door",
+      "placeId": "room_mxsl45s865"
+    },
+    "nmxsl4h15i7": {
+      "lat": 14.084999143038525,
+      "lng": 100.60744766151123,
+      "floor": 3,
+      "type": "door",
+      "placeId": "room_mxsl4ep4nv"
+    },
+    "nmxsl4ipxld": {
+      "lat": 14.084999143038525,
+      "lng": 100.60748837478286,
+      "floor": 3,
+      "type": "door",
+      "placeId": "room_mxsl4ep4nv"
+    },
+    "nmxsl5ox58j": {
+      "lat": 14.08507734320809,
+      "lng": 100.60718776919867,
+      "floor": 3,
+      "type": "corridor"
+    },
+    "nmxsl5ox5o6": {
+      "lat": 14.085001735056125,
+      "lng": 100.6071893213329,
+      "floor": 3,
+      "type": "corridor"
+    },
+    "nmxsl60rhna": {
+      "lat": 14.085039825046193,
+      "lng": 100.60718853939635,
+      "floor": 3,
+      "type": "corridor"
+    },
+    "nmxsl60risb": {
+      "lat": 14.085041480461442,
+      "lng": 100.60752108781293,
+      "floor": 3,
+      "type": "corridor"
+    },
+    "nmxsl60riup": {
+      "lat": 14.08506951109141,
+      "lng": 100.60752175421828,
+      "floor": 3,
+      "type": "corridor"
+    },
+    "nmxsl60rihq": {
+      "lat": 14.085000703179531,
+      "lng": 100.60752042133873,
+      "floor": 3,
+      "type": "corridor"
+    },
+    "nmxsl82exed": {
+      "lat": 14.084998264059651,
+      "lng": 100.60719032241138,
+      "floor": 3,
+      "type": "door",
+      "placeId": "room_mxsl7zsmt9"
+    },
+    "nmxsl9wwjii": {
+      "lat": 14.084998861610332,
+      "lng": 100.60752086358609,
+      "floor": 3,
+      "type": "door",
+      "placeId": "room_mxsl9uny7f"
+    },
+    "nmxsms5fuln": {
+      "lat": 14.08465166704707,
+      "lng": 100.60891431266316,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxsmrmvx7s"
+    },
+    "nmxwm55ihkm": {
+      "lat": 14.085240825727281,
+      "lng": 100.60708028525951,
+      "floor": 1,
+      "type": "corridor"
+    },
+    "nmxwm6ocq4w": {
+      "lat": 14.085156731011253,
+      "lng": 100.60678993121769,
+      "floor": 1,
+      "type": "corridor"
+    },
+    "nmxwm6ocqsz": {
+      "lat": 14.085117401216607,
+      "lng": 100.60679277219788,
+      "floor": 1,
+      "type": "corridor"
+    },
+    "nmxwm6ocq6o": {
+      "lat": 14.085113404175127,
+      "lng": 100.60708182130696,
+      "floor": 1,
+      "type": "corridor"
+    },
+    "nmxwm6wqmse": {
+      "lat": 14.085112767564596,
+      "lng": 100.6066279783962,
+      "floor": 1,
+      "type": "corridor"
+    },
+    "nmxwm7vsxxz": {
+      "lat": 14.085414705893498,
+      "lng": 100.60676681404831,
+      "floor": 1,
+      "type": "corridor"
+    },
+    "nmxwmpw9q80": {
+      "lat": 14.085414944725102,
+      "lng": 100.60673127245808,
+      "floor": 1,
+      "type": "corridor"
+    },
+    "nmxwmpw9qdg": {
+      "lat": 14.085451936234204,
+      "lng": 100.60673016335834,
+      "floor": 1,
+      "type": "corridor"
+    },
+    "nmxwmqwlfqg": {
+      "lat": 14.085809986814034,
+      "lng": 100.60697739092147,
+      "floor": 1,
+      "type": "corridor"
+    },
+    "nmxwmqwlgft": {
+      "lat": 14.085804600333049,
+      "lng": 100.60691215419752,
+      "floor": 1,
+      "type": "corridor"
+    },
+    "nmxwmqwlg86": {
+      "lat": 14.085775175250106,
+      "lng": 100.60686471618266,
+      "floor": 1,
+      "type": "corridor"
+    },
+    "nmxwmqwlgug": {
+      "lat": 14.085753139633185,
+      "lng": 100.60683042493561,
+      "floor": 1,
+      "type": "corridor"
+    },
+    "nmxwms4pw1r": {
+      "lat": 14.085655417313955,
+      "lng": 100.60697453518087,
+      "floor": 1,
+      "type": "corridor"
+    },
+    "nmxwms4pwp9": {
+      "lat": 14.085637554964805,
+      "lng": 100.60751488731631,
+      "floor": 1,
+      "type": "corridor"
+    },
+    "nmxwmtel49u": {
+      "lat": 14.085470420937568,
+      "lng": 100.60697111729012,
+      "floor": 1,
+      "type": "corridor"
+    },
+    "nmxwmtel44j": {
+      "lat": 14.085452310909432,
+      "lng": 100.6074989344649,
+      "floor": 1,
+      "type": "corridor"
+    },
+    "nmxwmvwio8q": {
+      "lat": 14.08554300877761,
+      "lng": 100.60750344501383,
+      "floor": 1,
+      "type": "door",
+      "placeId": "building_mx5mh5uuw1"
+    },
+    "nmxwnsbymix": {
+      "lat": 14.085536679161018,
+      "lng": 100.60696148062499,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxwns83lw0"
+    },
+    "nmxwnt4r2b8": {
+      "lat": 14.085558513684479,
+      "lng": 100.60696220344575,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxwnt1yu2y"
+    },
+    "nmxwnvaf01m": {
+      "lat": 14.08558699781481,
+      "lng": 100.60696314639834,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxwnv93991"
+    },
+    "nmxwnw9t6qr": {
+      "lat": 14.085503254122838,
+      "lng": 100.60696037410615,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxwnw6tjvh"
+    },
+    "nmxwps2q4jk": {
+      "lat": 14.08506951109141,
+      "lng": 100.60752907444612,
+      "floor": 2,
+      "type": "stairend",
+      "stair": "nmxskbad0zh",
+      "dir": "down"
+    },
+    "nmxwps7jxm6": {
+      "lat": 14.08506951109141,
+      "lng": 100.60751637179754,
+      "floor": 2,
+      "type": "stairend",
+      "stair": "nmxskbad0zh",
+      "dir": "up"
+    },
+    "nmxwpsiz8xm": {
+      "lat": 14.08506951109141,
+      "lng": 100.60752929899701,
+      "floor": 3,
+      "type": "stairend",
+      "stair": "nmxskbad0t5",
+      "dir": "down"
+    },
+    "nmxwpslzi62": {
+      "lat": 14.08506951109141,
+      "lng": 100.60751550477397,
+      "floor": 3,
+      "type": "stairend",
+      "stair": "nmxskbad0t5",
+      "dir": "up"
+    },
+    "nmxwq4blnsk": {
+      "lat": 14.08506951109141,
+      "lng": 100.60752872781802,
       "floor": 4,
-      "type": "stairs"
+      "type": "stairend",
+      "stair": "nmxskbad022",
+      "dir": "down"
     },
-    "nmwbqz17ezr": {
-      "lat": 14.0846425829384,
-      "lng": 100.60892068975619,
-      "floor": 1,
-      "type": "stairs"
-    },
-    "nmwbqz17e8s": {
-      "lat": 14.0846425829384,
-      "lng": 100.60892068975619,
-      "floor": 2,
-      "type": "stairs"
-    },
-    "nmwbqz17emq": {
-      "lat": 14.0846425829384,
-      "lng": 100.60892068975619,
-      "floor": 3,
-      "type": "stairs"
-    },
-    "nmwbqz17e4w": {
-      "lat": 14.0846425829384,
-      "lng": 100.60892068975619,
+    "nmxwq4d1q8z": {
+      "lat": 14.08506951109141,
+      "lng": 100.60751646626107,
       "floor": 4,
-      "type": "stairs"
+      "type": "stairend",
+      "stair": "nmxskbad022",
+      "dir": "up"
     },
-    "nmwbqzjieqc": {
-      "lat": 14.084623286963094,
-      "lng": 100.6089227585187,
-      "floor": 1,
-      "type": "door",
-      "name": "ห้องเสมารักษ์",
-      "placeId": "place_1788696866154"
-    },
-    "nmwbr3pjbal": {
-      "lat": 14.08438355743614,
-      "lng": 100.60914101269151,
-      "floor": 1,
-      "type": "door",
-      "name": "โรงยิม",
-      "placeId": "place_1794285035987"
-    },
-    "nmwbr4k1u24": {
-      "lat": 14.084403741659429,
-      "lng": 100.60911468041792,
-      "floor": 1,
-      "type": "door",
-      "name": "สนามมวย",
-      "placeId": "place_1788702528160"
-    },
-    "nmwbr6785sb": {
-      "lat": 14.08447156226623,
-      "lng": 100.60912203906702,
-      "floor": 1,
-      "type": "door",
-      "name": "ห้องพละ 2",
-      "placeId": "place_1788696866154"
-    },
-    "nmwbr6789o9": {
-      "lat": 14.084471550281755,
-      "lng": 100.60909666365785,
-      "floor": 1,
-      "type": "corridor"
-    },
-    "nmwbr6rgdq7": {
-      "lat": 14.084542962790385,
-      "lng": 100.60909662780753,
-      "floor": 1,
-      "type": "corridor"
-    },
-    "nmwbr73uo8s": {
-      "lat": 14.084570819803233,
-      "lng": 100.60911520375038,
-      "floor": 1,
-      "type": "door",
-      "name": "ห้องพละ 3",
-      "placeId": "place_1788696866154"
-    },
-    "nmwbr73upp": {
-      "lat": 14.084570811023454,
-      "lng": 100.60909661382723,
-      "floor": 1,
-      "type": "corridor"
-    },
-    "nmwbr8krilw": {
-      "lat": 14.084534520223386,
-      "lng": 100.60902038811713,
-      "floor": 1,
-      "type": "corridor"
-    },
-    "nmwbr8sumi1": {
-      "lat": 14.084542341207344,
-      "lng": 100.60902027391202,
-      "floor": 1,
-      "type": "corridor"
-    },
-    "nmwbr9awcbr": {
-      "lat": 14.08454422943015,
-      "lng": 100.60903947544466,
-      "floor": 1,
-      "type": "door",
-      "name": "ห้องพละ 1",
-      "placeId": "place_1788696866154"
-    },
-    "nmwbr9wl7l3": {
-      "lat": 14.084523789977624,
-      "lng": 100.60902078830685,
-      "floor": 1,
-      "type": "door",
-      "name": "ห้องสภา 2",
-      "placeId": "place_1788696866154"
-    },
-    "nmwbraj9fqm": {
-      "lat": 14.084808086840937,
-      "lng": 100.60902926737123,
-      "floor": 1,
-      "type": "door",
-      "name": "ห้องวิหค",
-      "placeId": "place_1788696866154"
-    },
-    "nmwbrau7unv": {
-      "lat": 14.08469953249687,
-      "lng": 100.60908853053218,
-      "floor": 1,
-      "type": "door",
-      "name": "ห้องวิหค",
-      "placeId": "place_1788696866154"
-    },
-    "nmwbrau7uuv": {
-      "lat": 14.084699536283976,
-      "lng": 100.60909654920493,
-      "floor": 1,
-      "type": "corridor"
-    },
-    "nmwbrdlupyv": {
-      "lat": 14.084878936375048,
-      "lng": 100.6085177494756,
-      "floor": 1,
-      "type": "elevator"
-    },
-    "nmwbrdlupb7": {
-      "lat": 14.084878936375048,
-      "lng": 100.6085177494756,
-      "floor": 2,
-      "type": "elevator"
-    },
-    "nmwbrdlupl3": {
-      "lat": 14.084878936375048,
-      "lng": 100.6085177494756,
-      "floor": 3,
-      "type": "elevator"
-    },
-    "nmwbrdlupdh": {
-      "lat": 14.084878936375048,
-      "lng": 100.6085177494756,
+    "nmxwq4kg1jk": {
+      "lat": 14.08507734320809,
+      "lng": 100.60718383622975,
       "floor": 4,
-      "type": "elevator"
+      "type": "stairend",
+      "stair": "nmxskbm97pl",
+      "dir": "down"
     },
-    "nmwbrdlup0": {
-      "lat": 14.084878936375048,
-      "lng": 100.6085177494756,
+    "nmxwq4mdj7w": {
+      "lat": 14.08507734320809,
+      "lng": 100.6071966725363,
+      "floor": 4,
+      "type": "stairend",
+      "stair": "nmxskbm97pl",
+      "dir": "up"
+    },
+    "nmxwq55dk8n": {
+      "lat": 14.08507734320809,
+      "lng": 100.60718360517808,
       "floor": 5,
-      "type": "elevator"
+      "type": "stairend",
+      "stair": "nmxskbm97as",
+      "dir": "down"
     },
-    "nmwbrdlup9q": {
-      "lat": 14.084878936375048,
-      "lng": 100.6085177494756,
-      "floor": 6,
-      "type": "elevator"
-    },
-    "nmwbrdlupmj": {
-      "lat": 14.084930072313085,
-      "lng": 100.60851791882166,
-      "floor": 1,
-      "type": "corridor"
-    },
-    "nmwbrevx182": {
-      "lat": 14.084901774150168,
-      "lng": 100.60801716346128,
-      "floor": 1,
-      "type": "elevator"
-    },
-    "nmwbrevx1ct": {
-      "lat": 14.084901774150168,
-      "lng": 100.60801716346128,
-      "floor": 2,
-      "type": "elevator"
-    },
-    "nmwbrevx1vj": {
-      "lat": 14.084901774150168,
-      "lng": 100.60801716346128,
-      "floor": 3,
-      "type": "elevator"
-    },
-    "nmwbrevx1f5": {
-      "lat": 14.084901774150168,
-      "lng": 100.60801716346128,
-      "floor": 4,
-      "type": "elevator"
-    },
-    "nmwbrevx1qx": {
-      "lat": 14.084901774150168,
-      "lng": 100.60801716346128,
+    "nmxwq5a6q98": {
+      "lat": 14.08506951109141,
+      "lng": 100.60752604667778,
       "floor": 5,
-      "type": "elevator"
+      "type": "stairend",
+      "stair": "nmxskbad0tz",
+      "dir": "down"
     },
-    "nmwbrevx17b": {
-      "lat": 14.084901774150168,
-      "lng": 100.60801716346128,
-      "floor": 6,
-      "type": "elevator"
-    },
-    "nmwbrevx2xf": {
-      "lat": 14.084931632134687,
-      "lng": 100.60801726234149,
+    "nmxwr222429": {
+      "lat": 14.08506951109141,
+      "lng": 100.60751616034474,
       "floor": 1,
-      "type": "corridor"
+      "type": "stairend",
+      "stair": "nmxskbad09c",
+      "dir": "up"
     },
-    "nmwbrfakqys": {
-      "lat": 14.08485987971271,
-      "lng": 100.60851691152607,
+    "nmxwr26ew9d": {
+      "lat": 14.08507734320809,
+      "lng": 100.60719651974767,
       "floor": 1,
-      "type": "stairs"
+      "type": "stairend",
+      "stair": "nmxskbm9751",
+      "dir": "up"
     },
-    "nmwbrfakqj1": {
-      "lat": 14.08485987971271,
-      "lng": 100.60851691152607,
-      "floor": 2,
-      "type": "stairs"
-    },
-    "nmwbrfakqo9": {
-      "lat": 14.08485987971271,
-      "lng": 100.60851691152607,
-      "floor": 3,
-      "type": "stairs"
-    },
-    "nmwbrfakq9d": {
-      "lat": 14.08485987971271,
-      "lng": 100.60851691152607,
-      "floor": 4,
-      "type": "stairs"
-    },
-    "nmwbrfakq4l": {
-      "lat": 14.08485987971271,
-      "lng": 100.60851691152607,
-      "floor": 5,
-      "type": "stairs"
-    },
-    "nmwbrfakqqp": {
-      "lat": 14.08485987971271,
-      "lng": 100.60851691152607,
-      "floor": 6,
-      "type": "stairs"
-    },
-    "nmwbrffpzdu": {
-      "lat": 14.08487562990345,
-      "lng": 100.60801804401126,
-      "floor": 1,
-      "type": "stairs"
-    },
-    "nmwbrffpz8p": {
-      "lat": 14.08487562990345,
-      "lng": 100.60801804401126,
-      "floor": 2,
-      "type": "stairs"
-    },
-    "nmwbrffpzsd": {
-      "lat": 14.08487562990345,
-      "lng": 100.60801804401126,
-      "floor": 3,
-      "type": "stairs"
-    },
-    "nmwbrffpzat": {
-      "lat": 14.08487562990345,
-      "lng": 100.60801804401126,
-      "floor": 4,
-      "type": "stairs"
-    },
-    "nmwbrffpzhu": {
-      "lat": 14.08487562990345,
-      "lng": 100.60801804401126,
-      "floor": 5,
-      "type": "stairs"
-    },
-    "nmwbrffpztd": {
-      "lat": 14.08487562990345,
-      "lng": 100.60801804401126,
-      "floor": 6,
-      "type": "stairs"
-    },
-    "nmwbrhs431i": {
-      "lat": 14.08508335795436,
-      "lng": 100.60754395271579,
+    "nmxwt3odovp": {
+      "lat": 14.084254735440156,
+      "lng": 100.60694785308254,
       "floor": 1,
       "type": "door",
-      "name": "ห้องสมุดเฉลิมพระเกียรติกาญจนาภิเษก",
-      "placeId": "place_1794372972955"
+      "placeId": "room_mxwsezj8i8"
+    },
+    "nmxwt3qtsz6": {
+      "lat": 14.084254735440156,
+      "lng": 100.60698106266312,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxwsezj8i8"
+    },
+    "nmxwt3sk8z7": {
+      "lat": 14.084254649839894,
+      "lng": 100.60701849543187,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxwsf3r1d5"
+    },
+    "nmxwt3txqw3": {
+      "lat": 14.084254649839894,
+      "lng": 100.60705727190026,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxwsf3r1d5"
+    },
+    "nmxwt3vypa5": {
+      "lat": 14.084254649798554,
+      "lng": 100.6070897136484,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxwsf8kuv7"
+    },
+    "nmxwt3xhfa8": {
+      "lat": 14.084254649798554,
+      "lng": 100.60713482494322,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxwsf8kuv7"
+    },
+    "nmxwt3zb7xs": {
+      "lat": 14.084254873269488,
+      "lng": 100.6071666907801,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxwsfbsevi"
+    },
+    "nmxwt43aynh": {
+      "lat": 14.084254873269488,
+      "lng": 100.60720681141538,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxwsfbsevi"
+    },
+    "nmxwt464hkf": {
+      "lat": 14.084254641245183,
+      "lng": 100.60724117273298,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxwsfkt948"
+    },
+    "nmxwt47i8qi": {
+      "lat": 14.084254641245183,
+      "lng": 100.60728052508097,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxwsfkt948"
+    },
+    "nmxwt48sy75": {
+      "lat": 14.084254567641965,
+      "lng": 100.60731181503962,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxwsfqkx2"
+    },
+    "nmxwt4acbk2": {
+      "lat": 14.084254567641965,
+      "lng": 100.6073548131883,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxwsfqkx2"
+    },
+    "nmxwt4bjp2o": {
+      "lat": 14.084254301554099,
+      "lng": 100.60738379956138,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxwsfvar2k"
+    },
+    "nmxwt4cooeo": {
+      "lat": 14.084254301554099,
+      "lng": 100.60743006261879,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxwsfvar2k"
+    },
+    "nmxwt4e0vri": {
+      "lat": 14.08425430151229,
+      "lng": 100.60745616952732,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxwsg3v55p"
+    },
+    "nmxwt4fhmqq": {
+      "lat": 14.08425430151229,
+      "lng": 100.60749993703433,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxwsg3v55p"
+    },
+    "nmxwt6w4a4v": {
+      "lat": 14.084268823338334,
+      "lng": 100.60700160335274,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxwsezj8i8"
+    },
+    "nmxwt6yal7k": {
+      "lat": 14.084269127466584,
+      "lng": 100.60707404653418,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxwsf8kuv7"
+    },
+    "nmxwt702jwt": {
+      "lat": 14.084270354085504,
+      "lng": 100.60714756155717,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxwsfbsevi"
+    },
+    "nmxwt71zwg8": {
+      "lat": 14.084270968136408,
+      "lng": 100.60722185214496,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxwsfkt948"
+    },
+    "nmxwt73m5op": {
+      "lat": 14.08427158218187,
+      "lng": 100.60729594434707,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxwsfkt948"
+    },
+    "nmxwt75ihsy": {
+      "lat": 14.084270968096945,
+      "lng": 100.60736959834655,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxwsfvar2k"
+    },
+    "nmxwt77mcyb": {
+      "lat": 14.08427126301936,
+      "lng": 100.60744369054858,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxwsfvar2k"
+    },
+    "nmxwttg5z1x": {
+      "lat": 14.08443201769947,
+      "lng": 100.60702815252779,
+      "floor": 3,
+      "type": "stairs",
+      "box": {
+        "w": 5,
+        "d": 8,
+        "rot": 0
+      }
+    },
+    "nmxwttg5zc7": {
+      "lat": 14.08443201769947,
+      "lng": 100.60702815252779,
+      "floor": 4,
+      "type": "stairs",
+      "box": {
+        "w": 5,
+        "d": 8,
+        "rot": 0
+      }
+    },
+    "nmxwttg5za7": {
+      "lat": 14.08443201769947,
+      "lng": 100.60702815252779,
+      "floor": 5,
+      "type": "stairs",
+      "box": {
+        "w": 5,
+        "d": 8,
+        "rot": 0
+      }
+    },
+    "nmxwttm4g55": {
+      "lat": 14.084417178954283,
+      "lng": 100.60742114213201,
+      "floor": 3,
+      "type": "stairs",
+      "box": {
+        "w": 5,
+        "d": 7,
+        "rot": 0
+      }
+    },
+    "nmxwttm4gde": {
+      "lat": 14.084417178954283,
+      "lng": 100.60742114213201,
+      "floor": 4,
+      "type": "stairs",
+      "box": {
+        "w": 5,
+        "d": 7,
+        "rot": 0
+      }
+    },
+    "nmxwttm4gz9": {
+      "lat": 14.084417178954283,
+      "lng": 100.60742114213201,
+      "floor": 5,
+      "type": "stairs",
+      "box": {
+        "w": 5,
+        "d": 7,
+        "rot": 0
+      }
+    },
+    "nmxwtxl2wmq": {
+      "lat": 14.084429796055844,
+      "lng": 100.60702704380702,
+      "floor": 2,
+      "type": "stairs",
+      "box": {
+        "w": 5,
+        "d": 10,
+        "rot": 0
+      }
+    },
+    "nmxwtxl2wt9": {
+      "lat": 14.084429796055844,
+      "lng": 100.60702704380702,
+      "floor": 3,
+      "type": "stairs",
+      "box": {
+        "w": 5,
+        "d": 10,
+        "rot": 0
+      }
+    },
+    "nmxwtxl2wab": {
+      "lat": 14.084429796055844,
+      "lng": 100.60702704380702,
+      "floor": 4,
+      "type": "stairs",
+      "box": {
+        "w": 5,
+        "d": 10,
+        "rot": 0
+      }
+    },
+    "nmxwtxl2w56": {
+      "lat": 14.084429796055844,
+      "lng": 100.60702704380702,
+      "floor": 5,
+      "type": "stairs",
+      "box": {
+        "w": 5,
+        "d": 10,
+        "rot": 0
+      }
+    },
+    "nmxwtxxfsqr": {
+      "lat": 14.084430739164418,
+      "lng": 100.60742179806954,
+      "floor": 2,
+      "type": "stairs",
+      "box": {
+        "w": 5,
+        "d": 10,
+        "rot": 0
+      }
+    },
+    "nmxwtxxfs79": {
+      "lat": 14.084430739164418,
+      "lng": 100.60742179806954,
+      "floor": 3,
+      "type": "stairs",
+      "box": {
+        "w": 5,
+        "d": 10,
+        "rot": 0
+      }
+    },
+    "nmxwtxxfsy6": {
+      "lat": 14.084430739164418,
+      "lng": 100.60742179806954,
+      "floor": 4,
+      "type": "stairs",
+      "box": {
+        "w": 5,
+        "d": 10,
+        "rot": 0
+      }
+    },
+    "nmxwtxxfs9p": {
+      "lat": 14.084430739164418,
+      "lng": 100.60742179806954,
+      "floor": 5,
+      "type": "stairs",
+      "box": {
+        "w": 5,
+        "d": 10,
+        "rot": 0
+      }
+    },
+    "nmxwv9rbw46": {
+      "lat": 14.084482390802492,
+      "lng": 100.6070031129543,
+      "floor": 2,
+      "type": "door",
+      "placeId": "room_mxwto5g025"
+    },
+    "nmxwv9u4dok": {
+      "lat": 14.084476328173938,
+      "lng": 100.6070684785252,
+      "floor": 2,
+      "type": "door",
+      "placeId": "room_mxwtznh7ty"
+    },
+    "nmxwv9vv4ts": {
+      "lat": 14.084476328173938,
+      "lng": 100.60711369252067,
+      "floor": 2,
+      "type": "door",
+      "placeId": "room_mxwtznh7ty"
+    },
+    "nmxwva28pho": {
+      "lat": 14.084485465313065,
+      "lng": 100.60744471081152,
+      "floor": 2,
+      "type": "door",
+      "placeId": "room_mxwtoh0s1w"
+    },
+    "nmxwvo9557f": {
+      "lat": 14.085233400734028,
+      "lng": 100.60665775222883,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxms9sssq5"
+    },
+    "nmxwvob14dp": {
+      "lat": 14.085232497798806,
+      "lng": 100.6067418154849,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxms9sssq5"
+    },
+    "nmxwvodnsc": {
+      "lat": 14.08535163320686,
+      "lng": 100.60674788895727,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxmscaqgmv"
+    },
+    "nmxwvofw28q": {
+      "lat": 14.08535182019824,
+      "lng": 100.60666545087375,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxmscaqgmv"
+    },
+    "nmxwwyqoyyz": {
+      "lat": 14.084998814983217,
+      "lng": 100.60723259624814,
+      "floor": 4,
+      "type": "door",
+      "placeId": "room_mxwwyqoyx1"
+    },
+    "nmxwwyqoy64": {
+      "lat": 14.084998814983217,
+      "lng": 100.60726794601533,
+      "floor": 4,
+      "type": "door",
+      "placeId": "room_mxwwyqoyx1"
+    },
+    "nmxwwyvy1gf": {
+      "lat": 14.084999427334546,
+      "lng": 100.60730465472437,
+      "floor": 4,
+      "type": "door",
+      "placeId": "room_mxwwyvy1kv"
+    },
+    "nmxwwyvy12b": {
+      "lat": 14.084999427334546,
+      "lng": 100.60734036955273,
+      "floor": 4,
+      "type": "door",
+      "placeId": "room_mxwwyvy1kv"
+    },
+    "nmxwwyzdgcw": {
+      "lat": 14.084999101223284,
+      "lng": 100.60741345316194,
+      "floor": 4,
+      "type": "door",
+      "placeId": "room_mxwwyzdfr7"
+    },
+    "nmxwwyzdgl6": {
+      "lat": 14.084999101223284,
+      "lng": 100.6073727399828,
+      "floor": 4,
+      "type": "door",
+      "placeId": "room_mxwwyzdfr7"
+    },
+    "nmxwwz29xb": {
+      "lat": 14.084999143038525,
+      "lng": 100.60744766151123,
+      "floor": 4,
+      "type": "door",
+      "placeId": "room_mxwwz29x4t"
+    },
+    "nmxwwz29xfq": {
+      "lat": 14.084999143038525,
+      "lng": 100.60748837478286,
+      "floor": 4,
+      "type": "door",
+      "placeId": "room_mxwwz29x4t"
+    },
+    "nmxwwz5jmnd": {
+      "lat": 14.084998861610332,
+      "lng": 100.60752086358609,
+      "floor": 4,
+      "type": "door",
+      "placeId": "room_mxwwz5jm3h"
+    },
+    "nmxwwzaqobw": {
+      "lat": 14.084998264059651,
+      "lng": 100.60719032241138,
+      "floor": 4,
+      "type": "door",
+      "placeId": "room_mxwwzaqon4"
+    },
+    "nmxwwzft7xi": {
+      "lat": 14.085077634249094,
+      "lng": 100.60723318700178,
+      "floor": 4,
+      "type": "door",
+      "placeId": "room_mxwwzft7qf"
+    },
+    "nmxwwzft746": {
+      "lat": 14.085077634249094,
+      "lng": 100.6072713839581,
+      "floor": 4,
+      "type": "door",
+      "placeId": "room_mxwwzft7qf"
+    },
+    "nmxwwzjwwnz": {
+      "floor": 4,
+      "lat": 14.085077863366081,
+      "lng": 100.60730532781719,
+      "placeId": "room_mxwy5t57jl",
+      "type": "door"
+    },
+    "nmxwwzjwwe4": {
+      "floor": 4,
+      "lat": 14.085077684638868,
+      "lng": 100.60734452902085,
+      "placeId": "room_mxwwzjww7m",
+      "type": "door"
+    },
+    "nmxwwzrs9x7": {
+      "floor": 4,
+      "lat": 14.085077548177342,
+      "lng": 100.60737444366963,
+      "placeId": "room_mxwwzjww7m",
+      "type": "door"
+    },
+    "nmxwwzrs9b": {
+      "floor": 4,
+      "lat": 14.085077361710653,
+      "lng": 100.60741532028625,
+      "placeId": "room_mxwwzjww7m",
+      "type": "door"
+    },
+    "nmxwwzv1nk9": {
+      "lat": 14.085077603495085,
+      "lng": 100.60748936826388,
+      "floor": 4,
+      "type": "door",
+      "placeId": "room_mxwwzv1n8t"
+    },
+    "nmxwwzv1ncv": {
+      "lat": 14.085077603495085,
+      "lng": 100.60745251163564,
+      "floor": 4,
+      "type": "door",
+      "placeId": "room_mxwwzv1n8t"
+    },
+    "nmxwx1fzigi": {
+      "lat": 14.085041399302174,
+      "lng": 100.60718678439886,
+      "floor": 4,
+      "type": "corridor"
+    },
+    "nmxwx1fzitb": {
+      "lat": 14.085040277154889,
+      "lng": 100.60752591931066,
+      "floor": 4,
+      "type": "corridor"
+    },
+    "nmxwx89ndno": {
+      "lat": 14.084684323274303,
+      "lng": 100.60764036271569,
+      "floor": 1,
+      "type": "corridor"
+    },
+    "nmxwx89nd3p": {
+      "lat": 14.08485889520881,
+      "lng": 100.60764555748784,
+      "floor": 1,
+      "type": "corridor"
+    },
+    "nmxwx8mgv3x": {
+      "lat": 14.084897730202623,
+      "lng": 100.60761094450736,
+      "floor": 1,
+      "type": "corridor"
+    },
+    "nmxwx8roiet": {
+      "lat": 14.084668874956531,
+      "lng": 100.60763990301697,
+      "floor": 1,
+      "type": "corridor"
+    },
+    "nmxwx8roif": {
+      "lat": 14.084632651000943,
+      "lng": 100.60760190300698,
+      "floor": 1,
+      "type": "corridor"
+    },
+    "nmxwxal74xq": {
+      "lat": 14.085032216625995,
+      "lng": 100.60750346390772,
+      "floor": 2,
+      "type": "door",
+      "placeId": "room_mxwxal74bn"
+    },
+    "nmxwxaycb82": {
+      "lat": 14.084996163671946,
+      "lng": 100.60752377053244,
+      "floor": 2,
+      "type": "door",
+      "placeId": "room_mxwxaycbc8"
+    },
+    "nmxwxb3mgqn": {
+      "lat": 14.084998010039048,
+      "lng": 100.60718810900607,
+      "floor": 2,
+      "type": "door",
+      "placeId": "room_mxwxb3mghe"
+    },
+    "nmxwxils396": {
+      "lat": 14.08522781483219,
+      "lng": 100.60773741371906,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxof0hhcqm"
+    },
+    "nmxwxinh6l6": {
+      "lat": 14.085209790945465,
+      "lng": 100.60776446067268,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxof0hhcqm"
+    },
+    "nmxwxjl95gg": {
+      "lat": 14.085191814647857,
+      "lng": 100.60774998426636,
+      "floor": 1,
+      "type": "door"
+    },
+    "nmxwxjmve71": {
+      "lat": 14.085210345773723,
+      "lng": 100.60771956121515,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mxof0hhcqm"
+    },
+    "nmxwxxitpsu": {
+      "lat": 14.08504051899317,
+      "lng": 100.60745283104036,
+      "floor": 4,
+      "type": "corridor"
+    },
+    "nmxwxxno3mi": {
+      "lat": 14.085040397273401,
+      "lng": 100.60748961714107,
+      "floor": 4,
+      "type": "corridor"
+    },
+    "nmxwxxvijf0": {
+      "lat": 14.085040642957038,
+      "lng": 100.6074153667288,
+      "floor": 4,
+      "type": "corridor"
+    },
+    "nmxwxy0ps2v": {
+      "lat": 14.085040779623887,
+      "lng": 100.60737406332775,
+      "floor": 4,
+      "type": "corridor"
+    },
+    "nmxwxy4yl7v": {
+      "lat": 14.0850408874326,
+      "lng": 100.60734148142072,
+      "floor": 4,
+      "type": "corridor"
+    },
+    "nmxwxyack9a": {
+      "lat": 14.085041009444401,
+      "lng": 100.60730460706215,
+      "floor": 4,
+      "type": "corridor"
+    },
+    "nmxwxyewi8k": {
+      "lat": 14.085041118507338,
+      "lng": 100.60727164610407,
+      "floor": 4,
+      "type": "corridor"
+    },
+    "nmxwxyjgpqk": {
+      "lat": 14.08504124908119,
+      "lng": 100.60723218412586,
+      "floor": 4,
+      "type": "corridor"
+    },
+    "nmxwylmq8qv": {
+      "lat": 14.085289524226814,
+      "lng": 100.6089708172711,
+      "floor": 1,
+      "type": "door",
+      "placeId": "building_mxwyhnqggb"
+    },
+    "nmxwyoopcjk": {
+      "lat": 14.08465166704707,
+      "lng": 100.60891431266316,
+      "floor": 2,
+      "type": "door",
+      "placeId": "room_mxwyoopbzc"
+    },
+    "nmxwysvngme": {
+      "lat": 14.084916076341017,
+      "lng": 100.60700826284962,
+      "floor": 2,
+      "type": "door",
+      "placeId": "room_mxwysvnf72"
+    },
+    "nmxwz0u5gj0": {
+      "lat": 14.085051768896122,
+      "lng": 100.60750378463212,
+      "floor": 5,
+      "type": "door",
+      "placeId": "room_mxwz0s54ed"
+    },
+    "nmxwz3a4mbo": {
+      "lat": 14.085059464888126,
+      "lng": 100.60754382494991,
+      "floor": 5,
+      "type": "door",
+      "placeId": "room_mxwz3819i5"
+    },
+    "nmxwz3b804x": {
+      "lat": 14.08502623248644,
+      "lng": 100.60752369753806,
+      "floor": 5,
+      "type": "door",
+      "placeId": "room_mxwz3pdyii"
+    },
+    "nmxx04t28r6": {
+      "lat": 14.084611297737267,
+      "lng": 100.60721789624353,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mx5ocr8rhq"
+    },
+    "nmxx04tbyes": {
+      "lat": 14.084611297737267,
+      "lng": 100.60721789624353,
+      "floor": 1,
+      "type": "door",
+      "placeId": "room_mx5ocr8rhq"
+    },
+    "nmxx0ihyb55": {
+      "lat": 14.084570019942566,
+      "lng": 100.60764226578506,
+      "floor": 1,
+      "type": "corridor"
     }
   },
   "edges": [
     {
-      "from": "nmwa682lkxw",
-      "to": "nmwa68si0xc"
+      "from": "nmwyjdvrep8",
+      "to": "nmwyjdvrevj"
     },
     {
-      "from": "nmwa68si0zx",
-      "to": "nmwa68si03m"
+      "from": "nmwyje5fc9b",
+      "to": "nmwyjen2kyi"
     },
     {
-      "from": "nmwa68si0d2",
-      "to": "nmwa69bm8s7"
+      "from": "nmwyjex48dq",
+      "to": "nmwyjen2k9w"
     },
     {
-      "from": "nmwa68si0d2",
-      "to": "nmwa69bm8su"
+      "from": "nmwyjf72jim",
+      "to": "nmwyjf72jru"
     },
     {
-      "from": "nmwa69bm8eo",
-      "to": "nmwa69bm8s7"
+      "from": "nmwyjfffk2g",
+      "to": "nmwyjex48dq"
     },
     {
-      "from": "nmwa69bm8s7",
-      "to": "nmwa69n89p2"
+      "from": "nmwyjfffk2g",
+      "to": "nmwyjfffk7w"
     },
     {
-      "from": "nmwa6c47kr8",
-      "to": "nmwa682lk8h"
+      "from": "nmwyji13cbm",
+      "to": "nmwyjhllm41"
     },
     {
-      "from": "nmwa6c47kr8",
-      "to": "nmwa6c47k90"
+      "from": "nmwyjhe6ye5",
+      "to": "nmwyji96yyi"
     },
     {
-      "from": "nmwa6c47k90",
-      "to": "nmwa6c47kd0"
+      "from": "nmwyji96yyi",
+      "to": "nmwyjhllmfo"
     },
     {
-      "from": "nmwa6carkv5",
-      "to": "nmwa682lk8h"
+      "from": "nmwyjhllmfo",
+      "to": "nmwyjiha2v"
     },
     {
-      "from": "nmwa6carkzg",
-      "to": "nmwa6cmmon9"
+      "from": "nmwyjiw7ls9",
+      "to": "nmwyjiw7lj0"
     },
     {
-      "from": "nmwa6c47k90",
-      "to": "nmwa6cmmofn"
+      "from": "nmwyjjh0hga",
+      "to": "nmwyjjh0haf"
     },
     {
-      "from": "nmwa6cmmofn",
-      "to": "nmwa6cmmon9"
+      "from": "nmwyjjh0haf",
+      "to": "nmwyjjh0hd6"
     },
     {
-      "from": "nmwa69n897o",
-      "to": "nmwa6d5kgru"
+      "from": "nmwyjjp6qdx",
+      "to": "nmwyjjh0hga"
     },
     {
-      "from": "nmwa6c47kd0",
-      "to": "nmwa6d5kgde"
+      "from": "nmwyjj35lse",
+      "to": "nmwyjjxvuib"
     },
     {
-      "from": "nmwa6d5kgde",
-      "to": "nmwa6d5kguu"
+      "from": "nmwyjjxvuib",
+      "to": "nmwyjk4m28z"
     },
     {
-      "from": "nmwa6d5kguu",
-      "to": "nmwa6d5kgru"
+      "from": "nmwyjk4m2wm",
+      "to": "nmwyjk8refc"
     },
     {
-      "from": "nmwa6d5kgru",
-      "to": "nmwa6dajsy4"
+      "from": "nmwyjk8refc",
+      "to": "nmwyjk4m28z"
     },
     {
-      "from": "nmwa6dajsy4",
-      "to": "nmwa69bm8eo"
+      "from": "nmwyjjxvuib",
+      "to": "nmwyjk8rexe"
     },
     {
-      "from": "nmwa6dajsy4",
-      "to": "nmwa6dajsd"
+      "from": "nmwyjk8rexe",
+      "to": "nmwyjjxvu5n"
     },
     {
-      "from": "nmwa69bm8eo",
-      "to": "nmwa6dna88m"
+      "from": "nmwyjk8refc",
+      "to": "nmwyjk8rexe"
     },
     {
-      "from": "nmwa6c47kd0",
-      "to": "nmwa6e3c8wc"
+      "from": "nmwyjk8rexe",
+      "to": "nmwyjkgbkwo"
     },
     {
-      "from": "nmwa6e3c8uv",
-      "to": "nmwa6dsj4pa"
+      "from": "nmwyjkgbkwo",
+      "to": "nmwyjj35lse"
     },
     {
-      "from": "nmwa6dna88m",
-      "to": "nmwa6e7d4f7"
+      "from": "nmwyjj35lse",
+      "to": "nmwyjiw7lj0"
     },
     {
-      "from": "nmwa69bm8su",
-      "to": "nmwa6edrkrs"
+      "from": "nmwyjkgbkwo",
+      "to": "nmwyjkv3uta"
     },
     {
-      "from": "nmwa6edrkrs",
-      "to": "nmwa69bm8eo"
+      "from": "nmwyjjxvu5n",
+      "to": "nmwyjkv3uta"
     },
     {
-      "from": "nmwa6e7d4f7",
-      "to": "nmwa6edrkak"
+      "from": "nmwyjk4m2wm",
+      "to": "nmwyjiha2v"
     },
     {
-      "from": "nmwa6edrkak",
-      "to": "nmwa6e3c8uv"
+      "from": "nmwyjlt63qn",
+      "to": "nmwyjlt63ny"
     },
     {
-      "from": "nmwa6evcg6l",
-      "to": "nmwa6dsj4pa"
+      "from": "nmwyjlt63ny",
+      "to": "nmwyjlt63ty"
     },
     {
-      "from": "nmwa6evcg6l",
-      "to": "nmwa6evcgl7"
+      "from": "nmwyjlt63ty",
+      "to": "nmwyjlt63cm"
     },
     {
-      "from": "nmwa6evcgl7",
-      "to": "nmwa6evcgpd"
+      "from": "nmwyjlt63cm",
+      "to": "nmwyji96yyi"
     },
     {
-      "from": "nmwa6evcgpd",
-      "to": "nmwa6evcgen"
+      "from": "nmwyjlt63cm",
+      "to": "nmwyjm4t5gy"
     },
     {
-      "from": "nmwa6evcgen",
-      "to": "nmwa69bm8su"
+      "from": "nmwyjm4t5gy",
+      "to": "nmwyjkv3uta"
     },
     {
-      "from": "nmwa6fr7cs5",
-      "to": "nmwa6fg3c98"
+      "from": "nmwyjm4t5gy",
+      "to": "nmwyjmhg8ek"
     },
     {
-      "from": "nmwa6c47kxq",
-      "to": "nmwa6gu40j5"
+      "from": "nmwyjmy4qh7",
+      "to": "nmwyjmy4qbu"
     },
     {
-      "from": "nmwa6gu40j5",
-      "to": "nmwa6carkzg"
+      "from": "nmwyjmy4qbu",
+      "to": "nmwyjmy4qrx"
     },
     {
-      "from": "nmwa6gu409i",
-      "to": "nmwa6hejkoi"
+      "from": "nmwyjmy4qrx",
+      "to": "nmwyjmy4qmn"
     },
     {
-      "from": "nmwa6iozk4",
-      "to": "nmwa6iozkx3"
+      "from": "nmwyjiw7lj0",
+      "to": "nmwyjngmwec"
     },
     {
-      "from": "nmwa6iozkx3",
-      "to": "nmwa6iozkeu"
+      "from": "nmwyjngmwec",
+      "to": "nmwyjdvrevj"
     },
     {
-      "from": "nmwa6iozkeu",
-      "to": "nmwa6iozkgx"
+      "from": "nmwyjnckypm",
+      "to": "nmwyjngmwec"
     },
     {
-      "from": "nmwa6iozkgx",
-      "to": "nmwa6iozkcg"
+      "from": "nmwyji13cd0",
+      "to": "nmwyjnoznjs"
     },
     {
-      "from": "nmwa6iozkcg",
-      "to": "nmwa6iozksd"
+      "from": "nmwyjnoznjs",
+      "to": "nmwyjen2kyi"
     },
     {
-      "from": "nmwa6iozksd",
-      "to": "nmwa6iozk1y"
+      "from": "nmwyjnckyhj",
+      "to": "nmwyjnoznx"
     },
     {
-      "from": "nmwa6iozk1y",
-      "to": "nmwa6iozk56"
+      "from": "nmwyjnoznx",
+      "to": "nmwyjnckypm"
     },
     {
-      "from": "nmwa6iozk56",
-      "to": "nmwa6iozkum"
+      "from": "nmwyjf72jvt",
+      "to": "nmwyjqnyi7i"
     },
     {
-      "from": "nmwa6iozkum",
-      "to": "nmwa6iozkp5"
+      "from": "nmwyjqnyi7i",
+      "to": "nmwyjf72jim"
     },
     {
-      "from": "nmwa6iozkp5",
-      "to": "nmwa6iozk1j"
+      "from": "nmwyjqnyirf",
+      "to": "nmwyjqnyi7i"
     },
     {
-      "from": "nmwa6iozk1j",
-      "to": "nmwa68si0zx"
+      "from": "nmwyjqzj5nt",
+      "to": "nmwyjqzj5oz"
     },
     {
-      "from": "nmwa6iozkbe",
-      "to": "nmwa6iozkn8"
+      "from": "nmwyjqzj5oz",
+      "to": "nmwyjqzj5ql"
     },
     {
-      "from": "nmwa6iozkn8",
-      "to": "nmwa6iozkg1"
+      "from": "nmwyjhllm41",
+      "to": "nmwyjraeqp1"
     },
     {
-      "from": "nmwa6iozkg1",
-      "to": "nmwa6iozka7"
+      "from": "nmwyjraeqp1",
+      "to": "nmwyjhe6ye5"
     },
     {
-      "from": "nmwa6iozka7",
-      "to": "nmwa6iozkr"
+      "from": "nmwyjraeqp1",
+      "to": "nmwyjraeq7g"
     },
     {
-      "from": "nmwa6iozkeu",
-      "to": "nmwa6j2lk8a"
+      "from": "nmwyjrshdeo",
+      "to": "nmwyjrshe4p"
     },
     {
-      "from": "nmwa6j2lk8a",
-      "to": "nmwa6j2lky"
+      "from": "nmwyjrshe4p",
+      "to": "nmwyjs18x6t"
     },
     {
-      "from": "nmwa6j2lky",
-      "to": "nmwa6j2lkfd"
+      "from": "nmwyjs18x6t",
+      "to": "nmwyjrshej5"
     },
     {
-      "from": "nmwa6j2lkfd",
-      "to": "nmwa6j2lkea"
+      "from": "nmwyjs18xwd",
+      "to": "nmwyjs6rudv"
     },
     {
-      "from": "nmwa6j2lkea",
-      "to": "nmwa6iozk1j"
+      "from": "nmwyjs18x6t",
+      "to": "nmwyjsdu9uk"
     },
     {
-      "from": "nmwa68si0xc",
-      "to": "nmwa6jis7vb"
+      "from": "nmwyjsdu9uk",
+      "to": "nmwyjs18xwd"
     },
     {
-      "from": "nmwa68si01n",
-      "to": "nmwa6jis74p"
+      "from": "nmwyjsdu9uk",
+      "to": "nmwyjsdu9rr"
     },
     {
-      "from": "nmwa6jis74p",
-      "to": "nmwa6iozkbe"
+      "from": "nmwyjex48dq",
+      "to": "nmwyjso1ug1"
     },
     {
-      "from": "nmwa6cmmon9",
-      "to": "nmwa6khq1nb"
+      "from": "nmwyjso1ug1",
+      "to": "nmwyji13cbm"
     },
     {
-      "from": "nmwa6khq1pe",
-      "to": "nmwa6khq1tl"
+      "from": "nmwyjso1ug1",
+      "to": "nmwyjt1ghbx"
     },
     {
-      "from": "nmwa6khq1tl",
-      "to": "nmwa6khq1nb"
+      "from": "nmwyjt1ghbx",
+      "to": "nmwyjso1uvd"
     },
     {
-      "from": "nmwa6kr2oqm",
-      "to": "nmwa6kr2obe"
+      "from": "nmwyjt6c2z4",
+      "to": "nmwyjt1ghor"
     },
     {
-      "from": "nmwa6kuy839",
-      "to": "nmwa6c47k37"
+      "from": "nmwyjt6c2z4",
+      "to": "nmwyjsdu9rr"
     },
     {
-      "from": "nmwa6kr2oqm",
-      "to": "nmwa6kuy839"
+      "from": "nmwyjt1ghbx",
+      "to": "nmwyjtaypjy"
     },
     {
-      "from": "nmwa6khq1tl",
-      "to": "nmwa6l6bktc"
+      "from": "nmwyjtaypjy",
+      "to": "nmwyjt6c2z4"
     },
     {
-      "from": "nmwa6l6bkcu",
-      "to": "nmwa6l6bk7y"
+      "from": "nmwyjs6rudv",
+      "to": "nmwyjtaypjy"
     },
     {
-      "from": "nmwa6l6bk7y",
-      "to": "nmwa6l6bkyk"
+      "from": "nmx5oepnpqr",
+      "to": "nmwyjjp6qdx"
     },
     {
-      "from": "nmwa6l6bkyk",
-      "to": "nmwa6l6bktc"
+      "from": "nmx5oepnpqr",
+      "to": "nmx5oepnpmx"
     },
     {
-      "from": "nmwa6n5gpaa",
-      "to": "nmwa6n5gpe9"
+      "from": "nmwyje5fc9b",
+      "to": "nmx5ofl45k0"
     },
     {
-      "from": "nmwa68si01n",
-      "to": "nmwa6nce0rg"
+      "from": "nmx5ofl45k0",
+      "to": "nmwyjdvres9"
     },
     {
-      "from": "nmwa6nce0rg",
-      "to": "nmwa68si0zx"
+      "from": "nmwyjex48aq",
+      "to": "nmx5ofl45rh"
     },
     {
-      "from": "nmwa6n5gpe9",
-      "to": "nmwa6nishky"
+      "from": "nmx5ofl45rh",
+      "to": "nmwyjfffk2g"
     },
     {
-      "from": "nmwa6nishky",
-      "to": "nmwa6nce0rg"
+      "from": "nmx5ofl45k0",
+      "to": "nmx5ofl45rh"
     },
     {
-      "from": "nmwa6nishmi",
-      "to": "nmwa6npso8x"
+      "from": "nmwyjen2kyi",
+      "to": "nmxofuji6gi"
     },
     {
-      "from": "nmwa6pg3464",
-      "to": "nmwa6c47kxq"
+      "from": "nmwyji13cd0",
+      "to": "nmxofuji7t2"
     },
     {
-      "from": "nmwa6pg343x",
-      "to": "nmwa6pg3464"
+      "from": "nmxofuji6gi",
+      "to": "nmxofuji7t2"
     },
     {
-      "from": "nmwa6pi0ogi",
-      "to": "nmwa6pg3464"
+      "from": "nmxofuji6gi",
+      "to": "nmxofupeszu"
     },
     {
-      "from": "nmwa6pi0o1y",
-      "to": "nmwa6pi0ogi"
+      "from": "nmxofut874i",
+      "to": "nmxofupeszu"
     },
     {
-      "from": "nmwa6pjrtat",
-      "to": "nmwa6pjrtvp"
+      "from": "nmxofupeszu",
+      "to": "nmxofycc8tw"
     },
     {
-      "from": "nmwa6dsj4bo",
-      "to": "nmwa6plrc1p"
+      "from": "nmxofycc8tw",
+      "to": "nmwyjen2k9w"
     },
     {
-      "from": "nmwa6plrc1p",
-      "to": "nmwa6pjrtvp"
+      "from": "nmxofuji7t2",
+      "to": "nmxofycc8xb"
     },
     {
-      "from": "nmwa6plrcfy",
-      "to": "nmwa6plrc1p"
+      "from": "nmxofycc8xb",
+      "to": "nmwyji13cbm"
     },
     {
-      "from": "nmwa6g46w5r",
-      "to": "nmwa6pnbc95"
+      "from": "nmxofycc8tw",
+      "to": "nmxofycc8xb"
     },
     {
-      "from": "nmwa6pnbc95",
-      "to": "nmwa6dsj4bo"
+      "from": "nmxr5hynn8q",
+      "to": "nmwyje5fc9b"
     },
     {
-      "from": "nmwa6pnbcfp",
-      "to": "nmwa6pnbc95"
+      "from": "nmwyjdvres9",
+      "to": "nmxr5hynnip"
     },
     {
-      "from": "nmwa6ponkv8",
-      "to": "nmwa6pnbcfp"
+      "from": "nmxr5hynnip",
+      "to": "nmwyjdvrep8"
     },
     {
-      "from": "nmwa6gu409i",
-      "to": "nmwa6pqm0f5"
+      "from": "nmxr5hynn8q",
+      "to": "nmxr5hynn8m"
     },
     {
-      "from": "nmwa6pqm0a5",
-      "to": "nmwa6pqm0f5"
+      "from": "nmxr5hynn8m",
+      "to": "nmxr5hynn7e"
     },
     {
-      "from": "nmwa6pqm0f5",
-      "to": "nmwa6pscgbf"
+      "from": "nmxr5n820pp",
+      "to": "nmxr5nfxmxc"
     },
     {
-      "from": "nmwa6pscgjh",
-      "to": "nmwa6pscgbf"
+      "from": "nmxr5nfxmxc",
+      "to": "nmxr5n820lc"
     },
     {
-      "from": "nmwa6pscgbf",
-      "to": "nmwa6pttsw5"
+      "from": "nmxr5nfxmxc",
+      "to": "nmxr5nfxmiv"
     },
     {
-      "from": "nmwa6pttsw5",
-      "to": "nmwa6gu40j5"
+      "from": "nmxr5nfxmiv",
+      "to": "nmxr5nfxno"
     },
     {
-      "from": "nmwa6pttssl",
-      "to": "nmwa6pttsw5"
+      "from": "nmxr5nfxno",
+      "to": "nmxr5nfxnc0"
     },
     {
-      "from": "nmwa6e3c8wc",
-      "to": "nmwa6q28xtk"
+      "from": "nmxsl5ox58j",
+      "to": "nmxsl60rhna"
     },
     {
-      "from": "nmwa6q28xtk",
-      "to": "nmwa6e7d4f7"
+      "from": "nmxsl60rhna",
+      "to": "nmxsl5ox5o6"
     },
     {
-      "from": "nmwa6q28xa1",
-      "to": "nmwa6q28xtk"
+      "from": "nmxsl60rhna",
+      "to": "nmxsl60risb"
     },
     {
-      "from": "nmwa6e3c8wc",
-      "to": "nmwa6qbk3zo"
+      "from": "nmxsl60risb",
+      "to": "nmxsl60riup"
     },
     {
-      "from": "nmwa6qbk3zo",
-      "to": "nmwa6c47kxq"
+      "from": "nmxsl60riup",
+      "to": "nmxsl60rihq"
     },
     {
-      "from": "nmwa6dsj4bo",
-      "to": "nmwa6qbk36j"
+      "from": "nmwyjjh0hd6",
+      "to": "nmwyjk4m28z"
     },
     {
-      "from": "nmwa6qbk36j",
-      "to": "nmwa6evcg6l"
+      "from": "nmwyjnoznx",
+      "to": "nmxwm55ihkm"
     },
     {
-      "from": "nmwa6qbk3zo",
-      "to": "nmwa6qbk36j"
+      "from": "nmxwm55ihkm",
+      "to": "nmwyjnoznjs"
     },
     {
-      "from": "nmwa6pjrtvp",
-      "to": "nmwa6qijtpw"
+      "from": "nmwyjjh0hd6",
+      "to": "nmxwm6ocq6o"
     },
     {
-      "from": "nmwa6qijtpw",
-      "to": "nmwa6pi0ogi"
+      "from": "nmxwm6ocq6o",
+      "to": "nmxwm55ihkm"
     },
     {
-      "from": "nmwa6q28xtk",
-      "to": "nmwa6qijtpw"
+      "from": "nmwyjnckypm",
+      "to": "nmxwm6ocq4w"
     },
     {
-      "from": "nmwa6evcgen",
-      "to": "nmwa6qznse"
+      "from": "nmxwm6ocq4w",
+      "to": "nmxwm6ocqsz"
     },
     {
-      "from": "nmwa6qznse",
-      "to": "nmwa6g46w5r"
+      "from": "nmxwm6ocqsz",
+      "to": "nmxwm6ocq6o"
     },
     {
-      "from": "nmwa6qznse",
-      "to": "nmwa6qznsp4"
+      "from": "nmxwm6ocqsz",
+      "to": "nmxwm6wqmse"
     },
     {
-      "from": "nmwa6qznsp4",
-      "to": "nmwa6qznsq6"
+      "from": "nmxwm6wqmse",
+      "to": "nmwyjiw7lj0"
     },
     {
-      "from": "nmwa6qznsq6",
-      "to": "nmwa6qznsyr"
+      "from": "nmxwm7vsxxz",
+      "to": "nmxr5hynn8q"
     },
     {
-      "from": "nmwa6qznsyr",
-      "to": "nmwa6fr7c1"
+      "from": "nmxwm7vsxxz",
+      "to": "nmwyjnckyhj"
     },
     {
-      "from": "nmwa6jis7vb",
-      "to": "nmwa6ro4wfv"
+      "from": "nmwyjdvrevj",
+      "to": "nmxwmpw9q80"
     },
     {
-      "from": "nmwa6ro4wfv",
-      "to": "nmwa6jis74p"
+      "from": "nmxwmpw9q80",
+      "to": "nmxwm7vsxxz"
     },
     {
-      "from": "nmwa6ro4wm2",
-      "to": "nmwa6ro4wul"
+      "from": "nmxwmpw9q80",
+      "to": "nmxwmpw9qdg"
     },
     {
-      "from": "nmwa6ro4wul",
-      "to": "nmwa6ro4wpl"
+      "from": "nmxwmqwlfqg",
+      "to": "nmxr5hynnip"
     },
     {
-      "from": "nmwa6ro4wpl",
-      "to": "nmwa6ro4wyw"
+      "from": "nmxwmqwlfqg",
+      "to": "nmxwmqwlgft"
     },
     {
-      "from": "nmwa6ro4wyw",
-      "to": "nmwa6ro4wfv"
+      "from": "nmxwmqwlgft",
+      "to": "nmxwmqwlg86"
     },
     {
-      "from": "nmwa6ro4wyw",
-      "to": "nmwa6rzm8rx"
+      "from": "nmxwmqwlg86",
+      "to": "nmxwmqwlgug"
     },
     {
-      "from": "nmwa6rzm8rx",
-      "to": "nmwa6rzm8gs"
+      "from": "nmxwms4pw1r",
+      "to": "nmxwmqwlfqg"
     },
     {
-      "from": "nmwa6rzm8gs",
-      "to": "nmwa682lkzg"
+      "from": "nmxwms4pw1r",
+      "to": "nmxwms4pwp9"
     },
     {
-      "from": "nmwa6gu409i",
-      "to": "nmwa73dw7ly"
+      "from": "nmxr5hynn7e",
+      "to": "nmxwmtel49u"
     },
     {
-      "from": "nmwa73dw7ly",
-      "to": "nmwa6h2xtz"
+      "from": "nmxwmtel49u",
+      "to": "nmxwms4pw1r"
     },
     {
-      "from": "nmwa73dw7ly",
-      "to": "nmwa6c47k37"
+      "from": "nmxwmtel49u",
+      "to": "nmxwmtel44j"
     },
     {
-      "from": "nmwa6c47k37",
-      "to": "nmwa73dw7s9"
+      "from": "nmwyjlt63qn",
+      "to": "nmwyjk4m2wm"
     },
     {
-      "from": "nmwa6khq1pe",
-      "to": "nmwa74oy0zo"
+      "from": "nmwyjjxvu5n",
+      "to": "nmwyjlt63qn"
     },
     {
-      "from": "nmwa74oy0zo",
-      "to": "nmwa74oy05i"
+      "from": "nmx2pxux6pr",
+      "to": "nmwyjqzj5ql"
     },
     {
-      "from": "nmwa74oy0zo",
-      "to": "nmwa74rw8yy"
+      "from": "nmx2pxux6pr",
+      "to": "nmwyjex48aq"
     },
     {
-      "from": "nmwa6khq1nb",
-      "to": "nmwa74wlb5w"
+      "from": "nmwyjf72jvt",
+      "to": "nmwyjqzj5ql"
     },
     {
-      "from": "nmwa74wlb5w",
-      "to": "nmwa6carkv5"
+      "from": "nmxwq4kg1jk",
+      "to": "nmxwx1fzigi"
     },
     {
-      "from": "nmwa74oy0zo",
-      "to": "nmwa74wlb5w"
+      "from": "nmxwx1fzigi",
+      "to": "nmxwwzaqobw"
     },
     {
-      "from": "nmwa6kr2obe",
-      "to": "nmwa7544ne3"
+      "from": "nmxwx1fzitb",
+      "to": "nmxwq4blnsk"
     },
     {
-      "from": "nmwa6l6bktc",
-      "to": "nmwa7544n8n"
+      "from": "nmxwx1fzitb",
+      "to": "nmxwwz5jmnd"
     },
     {
-      "from": "nmwa7544n8n",
-      "to": "nmwa6kr2oqm"
+      "from": "nmxwx89ndno",
+      "to": "nmxwx89nd3p"
     },
     {
-      "from": "nmwa69n897o",
-      "to": "nmwa791eo1e"
+      "from": "nmwyjjp6qdx",
+      "to": "nmxwx8mgv3x"
     },
     {
-      "from": "nmwa791eo1e",
-      "to": "nmwa6c47kr8"
+      "from": "nmxwx8mgv3x",
+      "to": "nmwyji13cd0"
     },
     {
-      "from": "nmwa791eocz",
-      "to": "nmwa791eo1e"
+      "from": "nmxwx8mgv3x",
+      "to": "nmxwx89nd3p"
     },
     {
-      "from": "nmwa7984pyi",
-      "to": "nmwa6c47kd0"
+      "from": "nmwyjhllmfo",
+      "to": "nmxwx8roif"
     },
     {
-      "from": "nmwa8mim89x",
-      "to": "nmwa68si03m"
+      "from": "nmxwx8roif",
+      "to": "nmx5oepnpqr"
     },
     {
-      "from": "nmwa6npso8x",
-      "to": "nmwa8z5kghy"
+      "from": "nmxwx89ndno",
+      "to": "nmxwx8roiet"
     },
     {
-      "from": "nmwa68si03m",
-      "to": "nmwa8za47ol"
+      "from": "nmxwx8roiet",
+      "to": "nmxwx8roif"
     },
     {
-      "from": "nmwa8za47ol",
-      "to": "nmwa68si0d2"
+      "from": "nmxofut874i",
+      "to": "nmxwxinh6l6"
     },
     {
-      "from": "nmwa8za4666",
-      "to": "nmwa8za47ol"
+      "from": "nmxofut874i",
+      "to": "nmxwxils396"
     },
     {
-      "from": "nmwa8zcxzqe",
-      "to": "nmwa8za4666"
+      "from": "nmxwwzv1ncv",
+      "to": "nmxwxxitpsu"
     },
     {
-      "from": "nmwa94ibqsn",
-      "to": "nmwa6iozk1y"
+      "from": "nmxwxxitpsu",
+      "to": "nmxwxxno3mi"
     },
     {
-      "from": "nmwa9xvo6sd",
-      "to": "pin:pin_1785735126018"
+      "from": "nmxwxxno3mi",
+      "to": "nmxwx1fzitb"
     },
     {
-      "from": "nmwa9y3rmc3",
-      "to": "stair:pin:pin_1785735473956:F1"
+      "from": "nmxwwzv1nk9",
+      "to": "nmxwxxno3mi"
     },
     {
-      "from": "nmwa69n89p2",
-      "to": "nmwa9zb7swb"
+      "from": "nmxwxxno3mi",
+      "to": "nmxwwz29xfq"
     },
     {
-      "from": "nmwa6n5gpaa",
-      "to": "nmwa9zz9yw1"
+      "from": "nmxwwz29xb",
+      "to": "nmxwxxitpsu"
     },
     {
-      "from": "nmwa9zz9yw1",
-      "to": "nmwa9zb7swb"
+      "from": "nmxwxxvijf0",
+      "to": "nmxwxxitpsu"
     },
     {
-      "from": "nmwa9y5dhm8",
-      "to": "nmwa9zz9zrc"
+      "from": "nmxwwzrs9b",
+      "to": "nmxwxxvijf0"
     },
     {
-      "from": "nmwa9zz9zrc",
-      "to": "nmwa69bm8s7"
+      "from": "nmxwxxvijf0",
+      "to": "nmxwwyzdgcw"
     },
     {
-      "from": "nmwa9zz9zrc",
-      "to": "nmwa8zcxzqe"
+      "from": "nmxwxy0ps2v",
+      "to": "nmxwxxvijf0"
     },
     {
-      "from": "nmwa6n5gpe9",
-      "to": "nmwaa1h2ypn"
+      "from": "nmxwwyzdgl6",
+      "to": "nmxwxy0ps2v"
     },
     {
-      "from": "nmwa6nishky",
-      "to": "nmwaa1h2y52"
+      "from": "nmxwxy0ps2v",
+      "to": "nmxwwzrs9x7"
     },
     {
-      "from": "nmwaa1h2ypn",
-      "to": "nmwaa1h2y52"
+      "from": "nmxwxy4yl7v",
+      "to": "nmxwxy0ps2v"
     },
     {
-      "from": "nmwaa1h2ypn",
-      "to": "nmwaa26bgqe"
+      "from": "nmxwwzjwwe4",
+      "to": "nmxwxy4yl7v"
     },
     {
-      "from": "nmwaa26bgqe",
-      "to": "nmwaa26bg6w"
+      "from": "nmxwxy4yl7v",
+      "to": "nmxwwyvy12b"
     },
     {
-      "from": "nmwaa26bgqe",
-      "to": "nmwaa2xsept"
+      "from": "nmxwxyack9a",
+      "to": "nmxwxy4yl7v"
     },
     {
-      "from": "nmwaa2xsept",
-      "to": "nmwa6n5gp3f"
+      "from": "nmxwwyvy1gf",
+      "to": "nmxwxyack9a"
     },
     {
-      "from": "nmwaa2xsept",
-      "to": "nmwaa2xsfla"
+      "from": "nmxwxyack9a",
+      "to": "nmxwwzjwwnz"
     },
     {
-      "from": "nmwa682lkqm",
-      "to": "nmwad9x5sup"
+      "from": "nmxwxyewi8k",
+      "to": "nmxwxyack9a"
     },
     {
-      "from": "nmwad9x5sup",
-      "to": "nmwa6kr2obe"
+      "from": "nmxwwzft746",
+      "to": "nmxwxyewi8k"
     },
     {
-      "from": "nmwad9x5tm5",
-      "to": "nmwa682lkzg"
+      "from": "nmxwxyewi8k",
+      "to": "nmxwwyqoy64"
     },
     {
-      "from": "nmwa69n89p2",
-      "to": "nmwaddi92td"
+      "from": "nmxwx1fzigi",
+      "to": "nmxwxyjgpqk"
     },
     {
-      "from": "nmwaddi8xd6",
-      "to": "nmwaddi92td"
+      "from": "nmxwxyjgpqk",
+      "to": "nmxwxyewi8k"
     },
     {
-      "from": "nmwauc5njrf",
-      "to": "nmwa6l6bkcu"
+      "from": "nmxwwyqoyyz",
+      "to": "nmxwxyjgpqk"
     },
     {
-      "from": "nmwauc6yxmj",
-      "to": "nmwauc5njrf"
+      "from": "nmxwxyjgpqk",
+      "to": "nmxwwzft7xi"
     },
     {
-      "from": "nmwauc9yyih",
-      "to": "nmwauc6yxmj"
+      "from": "nmwyjrshej5",
+      "to": "nmxr5aa3mq3"
     },
     {
-      "from": "nmwaucb6rsb",
-      "to": "nmwa6kuy839"
+      "from": "nmxr5a74h5x",
+      "to": "nmwyjrshej5"
     },
     {
-      "from": "nmwaucb6qd4",
-      "to": "nmwaucb6rsb"
+      "from": "nmxwx89nd3p",
+      "to": "nmxofuji7t2"
     },
     {
-      "from": "nmwaucd0dfy",
-      "to": "nmwaucb6rsb"
+      "from": "nmwyjhllm41",
+      "to": "nmxx0ihyb55"
     },
     {
-      "from": "nmwaucd0c64",
-      "to": "nmwaucd0dfy"
+      "from": "nmxx0ihyb55",
+      "to": "nmwyjhllmfo"
     },
     {
-      "from": "nmwaucelwvu",
-      "to": "nmwaucd0dfy"
-    },
-    {
-      "from": "nmwaucelv1b",
-      "to": "nmwaucelwvu"
-    },
-    {
-      "from": "nmwaucfkfl6",
-      "to": "nmwaucelwvu"
-    },
-    {
-      "from": "nmwaucfkfd8",
-      "to": "nmwaucfkfl6"
-    },
-    {
-      "from": "nmwauch45ag",
-      "to": "nmwaucfkfd8"
-    },
-    {
-      "from": "nmwaucitkcc",
-      "to": "nmwaucitlzc"
-    },
-    {
-      "from": "nmwa6carkzg",
-      "to": "nmwauckmq34"
-    },
-    {
-      "from": "nmwauckmq34",
-      "to": "nmwaucitlzc"
-    },
-    {
-      "from": "nmwauckmqm4",
-      "to": "nmwauckmq34"
-    },
-    {
-      "from": "nmwaucitlzc",
-      "to": "nmwaucmtbue"
-    },
-    {
-      "from": "nmwaucmtbue",
-      "to": "nmwaucfkfl6"
-    },
-    {
-      "from": "nmwaucmtb1a",
-      "to": "nmwaucmtbue"
-    },
-    {
-      "from": "nmwauctk5we",
-      "to": "nmwauckmqm4"
-    },
-    {
-      "from": "nmwa6cmmon9",
-      "to": "nmwaucz99hh"
-    },
-    {
-      "from": "nmwaucz99hh",
-      "to": "nmwa6lcjtyq"
-    },
-    {
-      "from": "nmwaucz98tg",
-      "to": "nmwaucz99hh"
-    },
-    {
-      "from": "nmwaud3u3zb",
-      "to": "nmwaucz98tg"
-    },
-    {
-      "from": "nmwaud6r9i8",
-      "to": "nmwa6l6bkcu"
-    },
-    {
-      "from": "nmwaud7xvkw",
-      "to": "nmwaud6r9i8"
-    },
-    {
-      "from": "nmwaudaolzx",
-      "to": "nmwaud7xvkw"
-    },
-    {
-      "from": "nmwaudc85f3",
-      "to": "nmwaudaolzx"
-    },
-    {
-      "from": "nmwaudlqd80",
-      "to": "nmwaucz98tg"
-    },
-    {
-      "from": "nmwbmy4eao8",
-      "to": "nmwa6qbk36j"
-    },
-    {
-      "from": "nmwa7544ne3",
-      "to": "nmwbmyuczls"
-    },
-    {
-      "from": "nmwbmyucy9t",
-      "to": "nmwbmyuczls"
-    },
-    {
-      "from": "nmwbmyxkzku",
-      "to": "nmwbmyucy9t"
-    },
-    {
-      "from": "nmwa7544ne3",
-      "to": "nmwbmyzg8u7"
-    },
-    {
-      "from": "nmwbmyzg8u7",
-      "to": "nmwa74oy05i"
-    },
-    {
-      "from": "nmwbmyzg8js",
-      "to": "nmwbmyzg8u7"
-    },
-    {
-      "from": "nmwbmyuczls",
-      "to": "nmwbmz1j5lh"
-    },
-    {
-      "from": "nmwbmz1j5cg",
-      "to": "nmwbmz1j5lh"
-    },
-    {
-      "from": "nmwbmz1j5lh",
-      "to": "nmwbmz2uj7s"
-    },
-    {
-      "from": "nmwbmz2uirm",
-      "to": "nmwbmz2uj7s"
-    },
-    {
-      "from": "nmwbmz2uj7s",
-      "to": "nmwbmz4c2fa"
-    },
-    {
-      "from": "nmwbmz4c2ur",
-      "to": "nmwbmz4c2fa"
-    },
-    {
-      "from": "nmwbmz4c2fa",
-      "to": "nmwbmz5gbnr"
-    },
-    {
-      "from": "nmwbmz5gas3",
-      "to": "nmwbmz5gbnr"
-    },
-    {
-      "from": "nmwbmz5gbnr",
-      "to": "nmwbmz6j6ql"
-    },
-    {
-      "from": "nmwbmz6j6nw",
-      "to": "nmwbmz6j6ql"
-    },
-    {
-      "from": "nmwbmz6j6ql",
-      "to": "nmwbmz8pm4u"
-    },
-    {
-      "from": "nmwbmz8pm6g",
-      "to": "nmwbmz8pm4u"
-    },
-    {
-      "from": "nmwbmz8pm4u",
-      "to": "nmwbmza9jj6"
-    },
-    {
-      "from": "nmwbmza9jsm",
-      "to": "nmwbmza9jj6"
-    },
-    {
-      "from": "nmwbmza9jj6",
-      "to": "nmwbmzbuy6r"
-    },
-    {
-      "from": "nmwbmzbuy6r",
-      "to": "nmwa7544n8n"
-    },
-    {
-      "from": "nmwbmzbuysv",
-      "to": "nmwbmzbuy6r"
-    },
-    {
-      "from": "nmwbmzd47ld",
-      "to": "nmwbmzbuysv"
-    },
-    {
-      "from": "nmwbmzeo0t0",
-      "to": "nmwbmzd47ld"
-    },
-    {
-      "from": "nmwad9x5sup",
-      "to": "nmwbmzvh77x"
-    },
-    {
-      "from": "nmwbmzvh6zb",
-      "to": "nmwbmzvh77x"
-    },
-    {
-      "from": "nmwa74oy05i",
-      "to": "nmwbn00m8of"
-    },
-    {
-      "from": "nmwbn00m8of",
-      "to": "nmwa6carkv5"
-    },
-    {
-      "from": "nmwbn00m8jg",
-      "to": "nmwbn00m8of"
-    },
-    {
-      "from": "nmwbn01zm9a",
-      "to": "nmwbn00m8jg"
-    },
-    {
-      "from": "nmwbn033s2s",
-      "to": "nmwbn01zm9a"
-    },
-    {
-      "from": "nmwbn044x8h",
-      "to": "nmwbn033s2s"
-    },
-    {
-      "from": "nmwbn058xlv",
-      "to": "nmwbn044x8h"
-    },
-    {
-      "from": "nmwbn06d4h1",
-      "to": "nmwbn058xlv"
-    },
-    {
-      "from": "nmwbn07yhc3",
-      "to": "nmwbn06d4h1"
-    },
-    {
-      "from": "nmwbn09vtqp",
-      "to": "nmwbn07yhc3"
-    },
-    {
-      "from": "nmwbn0c1tx9",
-      "to": "nmwbn09vtqp"
-    },
-    {
-      "from": "nmwbn0dc4b7",
-      "to": "nmwbn0c1tx9"
-    },
-    {
-      "from": "nmwbn0eo26u",
-      "to": "nmwbn0dc4b7"
-    },
-    {
-      "from": "nmwbn0frurm",
-      "to": "nmwbn0eo26u"
-    },
-    {
-      "from": "nmwa6jis7vb",
-      "to": "nmwbn0he3yd"
-    },
-    {
-      "from": "nmwbn0he3yd",
-      "to": "nmwad9x5tm5"
-    },
-    {
-      "from": "nmwbn0he2sy",
-      "to": "nmwbn0he3yd"
-    },
-    {
-      "from": "nmwbmzvh77x",
-      "to": "nmwbn0koid7"
-    },
-    {
-      "from": "nmwbn0koid7",
-      "to": "nmwad9x5tm5"
-    },
-    {
-      "from": "nmwbn0kohve",
-      "to": "nmwbn0koid7"
-    },
-    {
-      "from": "nmwa6fr7cs5",
-      "to": "nmwbn3td5lq"
-    },
-    {
-      "from": "nmwbn3td5lq",
-      "to": "nmwa6fr7cib"
-    },
-    {
-      "from": "nmwbn3td4l9",
-      "to": "nmwbn3td5lq"
-    },
-    {
-      "from": "nmwbn3wxmyc",
-      "to": "nmwa6fr7cs5"
-    },
-    {
-      "from": "nmwbn3wxlfr",
-      "to": "nmwbn3wxmyc"
-    },
-    {
-      "from": "nmwa6g46w5r",
-      "to": "nmwbn3ybl1e"
-    },
-    {
-      "from": "nmwbn3ybl4g",
-      "to": "nmwbn3ybl1e"
-    },
-    {
-      "from": "nmwbn3zogru",
-      "to": "nmwbn3ybl4g"
-    },
-    {
-      "from": "nmwbn40rsds",
-      "to": "nmwa6g46w5r"
-    },
-    {
-      "from": "nmwbn4200je",
-      "to": "nmwbn40rsds"
-    },
-    {
-      "from": "nmwbn3ybl1e",
-      "to": "nmwbn43oh7e"
-    },
-    {
-      "from": "nmwbn43oh7e",
-      "to": "nmwbn3wxmyc"
-    },
-    {
-      "from": "nmwbn43ohqx",
-      "to": "nmwbn43oh7e"
-    },
-    {
-      "from": "nmwa6fr7cib",
-      "to": "nmwbn48yihc"
-    },
-    {
-      "from": "nmwbn48yihc",
-      "to": "nmwa6fr7c1"
-    },
-    {
-      "from": "nmwbn48yiux",
-      "to": "nmwbn48yihc"
-    },
-    {
-      "from": "nmwbowklubn",
-      "to": "nmwa9zz9zrc"
-    },
-    {
-      "from": "nmwbowklqxc",
-      "to": "pin:pin_1785735461446"
-    },
-    {
-      "from": "nmwa6edrkrs",
-      "to": "nmwbp2f4ffw"
-    },
-    {
-      "from": "nmwbp2f4ffw",
-      "to": "nmwa6edrkak"
-    },
-    {
-      "from": "nmwbp2f4dvv",
-      "to": "nmwbp2f4ffw"
-    },
-    {
-      "from": "nmwbqcma94f",
-      "to": "nmwa69n897o"
-    },
-    {
-      "from": "nmwbqcma84l",
-      "to": "nmwbqcma94f"
-    },
-    {
-      "from": "nmwa682lk8h",
-      "to": "nmwbqegmd19"
-    },
-    {
-      "from": "nmwbqegm9xs",
-      "to": "nmwbqegmd19"
-    },
-    {
-      "from": "nmwbqf5g8dc",
-      "to": "nmwbqegm9xs"
-    },
-    {
-      "from": "nmwbqf5g8hz",
-      "to": "nmwaddosrtq"
-    },
-    {
-      "from": "nmwbqf5g8tz",
-      "to": "nmwaddosrbu"
-    },
-    {
-      "from": "nmwbqf5g86d",
-      "to": "nmwaddosr8o"
-    },
-    {
-      "from": "nmwbqg8jq3u",
-      "to": "nmwaddostv7"
-    },
-    {
-      "from": "nmwbqg8jquh",
-      "to": "nmwbqg8jq3u"
-    },
-    {
-      "from": "nmwbqegmd19",
-      "to": "nmwbqhwr8qo"
-    },
-    {
-      "from": "nmwbqhwr8qo",
-      "to": "nmwa682lkxw"
-    },
-    {
-      "from": "nmwbqhwr8bw",
-      "to": "nmwbqhwr8qo"
-    },
-    {
-      "from": "nmwbqicjvbl",
-      "to": "nmwbqhwr8bw"
-    },
-    {
-      "from": "nmwbqicjvkv",
-      "to": "nmwaddi8x9c"
-    },
-    {
-      "from": "nmwbqicjvgu",
-      "to": "nmwaddi8xjz"
-    },
-    {
-      "from": "nmwbqicjvvq",
-      "to": "nmwaddi8xpt"
-    },
-    {
-      "from": "nmwbqouwd5v",
-      "to": "nmwa6n5gpaa"
-    },
-    {
-      "from": "nmwa68si0xc",
-      "to": "nmwbqoxrfqv"
-    },
-    {
-      "from": "nmwbqoxrf8q",
-      "to": "nmwbqoxrfqv"
-    },
-    {
-      "from": "nmwbqoxrfqv",
-      "to": "nmwbqozwlqp"
-    },
-    {
-      "from": "nmwbqozwlqp",
-      "to": "nmwa68si01n"
-    },
-    {
-      "from": "nmwbqozwl9m",
-      "to": "nmwbqozwlqp"
-    },
-    {
-      "from": "nmwbqp1tzqm",
-      "to": "nmwbqoxrf8q"
-    },
-    {
-      "from": "nmwa9zb7swb",
-      "to": "nmwbqp4k5if"
-    },
-    {
-      "from": "nmwbqp4k5if",
-      "to": "nmwa682lkxw"
-    },
-    {
-      "from": "nmwbqp4k3wb",
-      "to": "nmwbqp4k5if"
-    },
-    {
-      "from": "nmwbqq2zvrp",
-      "to": "nmwbqozwl9m"
-    },
-    {
-      "from": "nmwbqux4yz5",
-      "to": "stair:pin:pin_1785735483877:F1"
-    },
-    {
-      "from": "nmwa9zz9yw1",
-      "to": "nmwbqvk0ssd"
-    },
-    {
-      "from": "nmwbqvk0rms",
-      "to": "nmwbqvk0ssd"
-    },
-    {
-      "from": "nmwbqvk0rjv",
-      "to": "pin:pin_1785735483877"
-    },
-    {
-      "from": "nmwbqvk0ssd",
-      "to": "nmwbqwguawn"
-    },
-    {
-      "from": "nmwbqwguawn",
-      "to": "nmwbowklubn"
-    },
-    {
-      "from": "nmwbqwguaoo",
-      "to": "nmwbqwguawn"
-    },
-    {
-      "from": "nmwaa26bg6w",
-      "to": "nmwbqxfvexi"
-    },
-    {
-      "from": "nmwbqxfvexi",
-      "to": "pin:pin_1785735179654"
-    },
-    {
-      "from": "nmwbqxfvdqe",
-      "to": "nmwbqxfvexi"
-    },
-    {
-      "from": "nmwbqy1hxun",
-      "to": "pin:pin_1785735189160"
-    },
-    {
-      "from": "nmwbqylo2d8",
-      "to": "nmwbowklqg7"
-    },
-    {
-      "from": "nmwbqylo2tr",
-      "to": "nmwbowklqxc"
-    },
-    {
-      "from": "nmwbqz17ezr",
-      "to": "nmwa9y3rmc3"
-    },
-    {
-      "from": "nmwbqz17e8s",
-      "to": "nmwbqylo2d8"
-    },
-    {
-      "from": "nmwbqz17emq",
-      "to": "nmwbqylo2tr"
-    },
-    {
-      "from": "nmwbqz17e4w",
-      "to": "nmwbqylo2mh"
-    },
-    {
-      "from": "nmwbqzjieqc",
-      "to": "nmwbqz17ezr"
-    },
-    {
-      "from": "nmwbr3pjbal",
-      "to": "nmwa8z5kghy"
-    },
-    {
-      "from": "nmwa8mim89x",
-      "to": "nmwbr3pjbal"
-    },
-    {
-      "from": "nmwbr4k1u24",
-      "to": "nmwa8z5kghy"
-    },
-    {
-      "from": "nmwbr6789o9",
-      "to": "nmwa6nishmi"
-    },
-    {
-      "from": "nmwbr6785sb",
-      "to": "nmwbr6789o9"
-    },
-    {
-      "from": "nmwbr6rgdq7",
-      "to": "nmwbr6789o9"
-    },
-    {
-      "from": "nmwaa2xsfla",
-      "to": "nmwbr73upp"
-    },
-    {
-      "from": "nmwbr73upp",
-      "to": "nmwbr6rgdq7"
-    },
-    {
-      "from": "nmwbr73uo8s",
-      "to": "nmwbr73upp"
-    },
-    {
-      "from": "nmwa6n5gp3f",
-      "to": "nmwbr8sumi1"
-    },
-    {
-      "from": "nmwbr8sumi1",
-      "to": "nmwbr8krilw"
-    },
-    {
-      "from": "nmwbr9awcbr",
-      "to": "nmwbr8sumi1"
-    },
-    {
-      "from": "nmwbr9wl7l3",
-      "to": "nmwbr8krilw"
-    },
-    {
-      "from": "nmwbraj9fqm",
-      "to": "nmwaa26bgqe"
-    },
-    {
-      "from": "nmwaa1h2y52",
-      "to": "nmwbrau7uuv"
-    },
-    {
-      "from": "nmwbrau7uuv",
-      "to": "nmwaa2xsfla"
-    },
-    {
-      "from": "nmwbrau7unv",
-      "to": "nmwbrau7uuv"
-    },
-    {
-      "from": "nmwaddi92td",
-      "to": "nmwbrdlupmj"
-    },
-    {
-      "from": "nmwbrdlupmj",
-      "to": "nmwbqg8jq3u"
-    },
-    {
-      "from": "nmwbrdlupyv",
-      "to": "nmwbrdlupmj"
-    },
-    {
-      "from": "nmwbrdlupb7",
-      "to": "nmwaddi8x9c"
-    },
-    {
-      "from": "nmwbrdlupl3",
-      "to": "nmwaddi8xjz"
-    },
-    {
-      "from": "nmwbrdlupdh",
-      "to": "nmwaddi8xpt"
-    },
-    {
-      "from": "nmwbrdlup0",
-      "to": "nmwaddi8x2s"
-    },
-    {
-      "from": "nmwbrdlup9q",
-      "to": "nmwaddi8xim"
-    },
-    {
-      "from": "nmwaddostv7",
-      "to": "nmwbrevx2xf"
-    },
-    {
-      "from": "nmwbrevx2xf",
-      "to": "nmwbqcma94f"
-    },
-    {
-      "from": "nmwbrevx182",
-      "to": "nmwbrevx2xf"
-    },
-    {
-      "from": "nmwbrevx1ct",
-      "to": "nmwaddosrtq"
-    },
-    {
-      "from": "nmwbrevx1vj",
-      "to": "nmwaddosrbu"
-    },
-    {
-      "from": "nmwbrevx1f5",
-      "to": "nmwaddosr8o"
-    },
-    {
-      "from": "nmwbrevx1qx",
-      "to": "nmwaddosruc"
-    },
-    {
-      "from": "nmwbrevx17b",
-      "to": "nmwaddosrlw"
-    },
-    {
-      "from": "nmwbrfakqys",
-      "to": "nmwbrdlupyv"
-    },
-    {
-      "from": "nmwbrfakqj1",
-      "to": "nmwbrdlupb7"
-    },
-    {
-      "from": "nmwbrfakqo9",
-      "to": "nmwbrdlupl3"
-    },
-    {
-      "from": "nmwbrfakq9d",
-      "to": "nmwbrdlupdh"
-    },
-    {
-      "from": "nmwbrfakq4l",
-      "to": "nmwbrdlup0"
-    },
-    {
-      "from": "nmwbrfakqqp",
-      "to": "nmwbrdlup9q"
-    },
-    {
-      "from": "nmwbrffpzdu",
-      "to": "nmwbrevx182"
-    },
-    {
-      "from": "nmwbrffpz8p",
-      "to": "nmwbrevx1ct"
-    },
-    {
-      "from": "nmwbrffpzsd",
-      "to": "nmwbrevx1vj"
-    },
-    {
-      "from": "nmwbrffpzat",
-      "to": "nmwbrevx1f5"
-    },
-    {
-      "from": "nmwbrffpzhu",
-      "to": "nmwbrevx1qx"
-    },
-    {
-      "from": "nmwbrffpztd",
-      "to": "nmwbrevx17b"
-    },
-    {
-      "from": "nmwbrhs431i",
-      "to": "nmwa791eocz"
+      "from": "nmxwx8roiet",
+      "to": "nmxx0ihyb55"
     }
   ],
   "transitions": [
     {
-      "id": "t_nmwaddi8x53",
+      "id": "t_mxskbad06p",
+      "type": "staircase",
       "nodes": [
-        "nmwaddi8xd6",
-        "nmwaddi8x9c",
-        "nmwaddi8xjz",
-        "nmwaddi8xpt",
-        "nmwaddi8x2s",
-        "nmwaddi8xim"
-      ],
-      "type": "elevator"
+        "nmxskbad09c",
+        "nmxskbad0zh",
+        "nmxskbad0t5",
+        "nmxskbad022",
+        "nmxskbad0tz"
+      ]
     },
     {
-      "id": "t_nmwaddosrn8",
+      "id": "t_mxskbm97ri",
+      "type": "staircase",
       "nodes": [
-        "nmwaddosrtq",
-        "nmwaddosrbu",
-        "nmwaddosr8o",
-        "nmwaddosruc",
-        "nmwaddosrlw"
-      ],
-      "type": "elevator"
+        "nmxskbm9751",
+        "nmxskbm97xh",
+        "nmxskbm978o",
+        "nmxskbm97pl",
+        "nmxskbm97as"
+      ]
     },
     {
-      "id": "t_nmwbowklqz1",
+      "id": "t_mxwttg5zv7",
       "nodes": [
-        "nmwbowklqg7",
-        "nmwbowklqxc"
-      ],
-      "type": "staircase"
-    },
-    {
-      "id": "t_nmwbqf5g8kv",
-      "nodes": [
-        "nmwbqf5g8dc",
-        "nmwbqf5g8hz",
-        "nmwbqf5g8tz",
-        "nmwbqf5g86d"
+        "nmxwttg5z1x",
+        "nmxwttg5zc7",
+        "nmxwttg5za7"
       ],
       "type": "staircase"
     },
     {
-      "id": "t_nmwbqicjvv4",
+      "id": "t_mxwttm4g42",
       "nodes": [
-        "nmwbqicjvbl",
-        "nmwbqicjvkv",
-        "nmwbqicjvgu",
-        "nmwbqicjvvq"
+        "nmxwttm4g55",
+        "nmxwttm4gde",
+        "nmxwttm4gz9"
       ],
       "type": "staircase"
     },
     {
-      "id": "t_nmwbqvk0rpz",
-      "type": "staircase",
+      "id": "t_mxwtxl2w9a",
       "nodes": [
-        "nmwbqvk0rms",
-        "nmwbqvk0rxl",
-        "nmwbqvk0rjv"
+        "nmxwtxl2wmq",
+        "nmxwtxl2wt9",
+        "nmxwtxl2wab",
+        "nmxwtxl2w56"
+      ],
+      "type": "staircase"
+    },
+    {
+      "id": "t_mxwtxxfsug",
+      "nodes": [
+        "nmxwtxxfsqr",
+        "nmxwtxxfs79",
+        "nmxwtxxfsy6",
+        "nmxwtxxfs9p"
+      ],
+      "type": "staircase"
+    }
+  ],
+  "areas": [
+    {
+      "floor": 1,
+      "id": "amx2q03htb3",
+      "poly": [
+        [
+          14.085070913237033,
+          100.60678149169149
+        ],
+        [
+          14.084831041463346,
+          100.60678958801844
+        ],
+        [
+          14.084820132798527,
+          100.60665785360828
+        ],
+        [
+          14.08506909601445,
+          100.60665038989038
+        ]
       ]
     },
     {
-      "id": "t_nmwbqylo2y7",
-      "type": "staircase",
-      "nodes": [
-        "nmwbqylo2d8",
-        "nmwbqylo2tr",
-        "nmwbqylo2mh"
+      "floor": 1,
+      "id": "amx2q123hzh",
+      "poly": [
+        [
+          14.084795766654338,
+          100.60665604537797
+        ],
+        [
+          14.084800571749227,
+          100.60678996958643
+        ],
+        [
+          14.084526914418419,
+          100.60679350143528
+        ],
+        [
+          14.084526748581993,
+          100.60666288673929
+        ]
       ]
     },
     {
-      "id": "t_nmwbqz17eg3",
-      "type": "staircase",
-      "nodes": [
-        "nmwbqz17ezr",
-        "nmwbqz17e8s",
-        "nmwbqz17emq",
-        "nmwbqz17e4w"
+      "floor": 1,
+      "id": "amx2q1mps6n",
+      "poly": [
+        [
+          14.08602037608324,
+          100.60653297535401
+        ],
+        [
+          14.086019654024625,
+          100.60660623022545
+        ],
+        [
+          14.085991345957751,
+          100.60661320253519
+        ],
+        [
+          14.085984028229802,
+          100.60664077865317
+        ],
+        [
+          14.085890933744707,
+          100.60664030964665
+        ],
+        [
+          14.085890279025406,
+          100.60655026211208
+        ],
+        [
+          14.085900720824455,
+          100.60651711552651
+        ],
+        [
+          14.085978635360277,
+          100.6065218443785
+        ]
       ]
     },
     {
-      "id": "t_nmwbrdluprb",
-      "type": "elevator",
-      "nodes": [
-        "nmwbrdlupyv",
-        "nmwbrdlupb7",
-        "nmwbrdlupl3",
-        "nmwbrdlupdh",
-        "nmwbrdlup0",
-        "nmwbrdlup9q"
+      "floor": 1,
+      "id": "amx2q2egkvg",
+      "poly": [
+        [
+          14.085454623644893,
+          100.60766564657774
+        ],
+        [
+          14.085451775666755,
+          100.60882880623586
+        ],
+        [
+          14.086008235666839,
+          100.60884518412547
+        ],
+        [
+          14.085999277037558,
+          100.60766867939236
+        ],
+        [
+          14.08572513018376,
+          100.60765171902347
+        ]
       ]
     },
     {
-      "id": "t_nmwbrevx1q2",
-      "type": "elevator",
-      "nodes": [
-        "nmwbrevx182",
-        "nmwbrevx1ct",
-        "nmwbrevx1vj",
-        "nmwbrevx1f5",
-        "nmwbrevx1qx",
-        "nmwbrevx17b"
+      "floor": 1,
+      "id": "amx2q3famg5",
+      "poly": [
+        [
+          14.085600566845216,
+          100.60919668625019
+        ],
+        [
+          14.085607033216391,
+          100.60939581249744
+        ],
+        [
+          14.084232128541572,
+          100.60937485772939
+        ],
+        [
+          14.084246673544868,
+          100.6091604356356
+        ]
       ]
     },
     {
-      "id": "t_nmwbrfakq3u",
-      "type": "staircase",
-      "nodes": [
-        "nmwbrfakqys",
-        "nmwbrfakqj1",
-        "nmwbrfakqo9",
-        "nmwbrfakq9d",
-        "nmwbrfakq4l",
-        "nmwbrfakqqp"
+      "floor": 1,
+      "id": "amx2q4rn4r",
+      "poly": [
+        [
+          14.085451989439875,
+          100.60979119901424
+        ],
+        [
+          14.085441167356862,
+          100.60989209144174
+        ],
+        [
+          14.08537776271828,
+          100.61001291663786
+        ],
+        [
+          14.08528367540201,
+          100.6100919519256
+        ],
+        [
+          14.085012282181182,
+          100.61012924855936
+        ],
+        [
+          14.084711357419039,
+          100.61013973718872
+        ],
+        [
+          14.084327670634437,
+          100.61013474101071
+        ],
+        [
+          14.084175708688946,
+          100.61005476940835
+        ],
+        [
+          14.084097628179649,
+          100.60997948266976
+        ],
+        [
+          14.084049522901893,
+          100.6098654193379
+        ],
+        [
+          14.08404949055739,
+          100.60980619208613
+        ],
+        [
+          14.084060824008816,
+          100.60970100105419
+        ],
+        [
+          14.084107624303158,
+          100.60961611867657
+        ],
+        [
+          14.084152333944417,
+          100.60955395932359
+        ],
+        [
+          14.084268660229114,
+          100.60947065859818
+        ],
+        [
+          14.084448861187312,
+          100.60947001440377
+        ],
+        [
+          14.08476060416487,
+          100.60946245182043
+        ],
+        [
+          14.085105520436187,
+          100.6094653487645
+        ],
+        [
+          14.085266320896523,
+          100.60948894586602
+        ],
+        [
+          14.085371425532841,
+          100.60957606901587
+        ],
+        [
+          14.08542699672347,
+          100.60966542414775
+        ],
+        [
+          14.08544504211109,
+          100.60973717023938
+        ]
       ]
     },
     {
-      "id": "t_nmwbrffpzs",
-      "type": "staircase",
-      "nodes": [
-        "nmwbrffpzdu",
-        "nmwbrffpz8p",
-        "nmwbrffpzsd",
-        "nmwbrffpzat",
-        "nmwbrffpzhu",
-        "nmwbrffpztd"
+      "floor": 1,
+      "id": "amx2q6i41vw",
+      "poly": [
+        [
+          14.085572473559182,
+          100.60957456554473
+        ],
+        [
+          14.085566038387611,
+          100.60938884491156
+        ],
+        [
+          14.08561851104021,
+          100.60939332653004
+        ],
+        [
+          14.085612591868554,
+          100.60957684220244
+        ]
+      ]
+    },
+    {
+      "floor": 1,
+      "id": "amx2q7bs7ae",
+      "poly": [
+        [
+          14.084240247920008,
+          100.60659760390263
+        ],
+        [
+          14.084145664926709,
+          100.60660449915616
+        ],
+        [
+          14.084140992892927,
+          100.60625531299581
+        ],
+        [
+          14.084225241156844,
+          100.60625299038708
+        ]
+      ]
+    },
+    {
+      "floor": 1,
+      "id": "amx2s7w6ltl",
+      "poly": [
+        [
+          14.084925748016175,
+          100.60761185376782
+        ],
+        [
+          14.084922422224693,
+          100.60776806567856
+        ],
+        [
+          14.084608246034307,
+          100.60777037398697
+        ],
+        [
+          14.084599401988385,
+          100.6076110071075
+        ],
+        [
+          14.08465580201576,
+          100.60760748188613
+        ],
+        [
+          14.084660825536986,
+          100.60763966348878
+        ],
+        [
+          14.08485889520881,
+          100.60764555748784
+        ],
+        [
+          14.084864505676777,
+          100.60761532984685
+        ]
+      ]
+    },
+    {
+      "floor": 1,
+      "id": "amx2sa3uel4",
+      "poly": [
+        [
+          14.084734332609699,
+          100.6077684467935
+        ],
+        [
+          14.084706775935615,
+          100.60862284156781
+        ],
+        [
+          14.08456607124593,
+          100.60862034906523
+        ],
+        [
+          14.08457103998606,
+          100.60776905861081
+        ]
+      ]
+    },
+    {
+      "floor": 1,
+      "id": "amx2sb8l71h",
+      "poly": [
+        [
+          14.084860210540867,
+          100.6077677630567
+        ],
+        [
+          14.084855770204541,
+          100.60868666787417
+        ],
+        [
+          14.08492231146883,
+          100.6086918956268
+        ],
+        [
+          14.084923458777865,
+          100.60776592954915
+        ]
+      ]
+    },
+    {
+      "id": "amxfo3h43ae",
+      "floor": 1,
+      "poly": [
+        [
+          14.085180173010158,
+          100.6088431984777
+        ],
+        [
+          14.084430309338032,
+          100.60884249365131
+        ],
+        [
+          14.084434866553366,
+          100.60889182744904
+        ],
+        [
+          14.084465627737558,
+          100.60891531974357
+        ],
+        [
+          14.085183954356737,
+          100.60890655037446
+        ]
+      ]
+    },
+    {
+      "id": "amxog3hev6j",
+      "floor": 1,
+      "poly": [
+        [
+          14.085240067927288,
+          100.60781462159679
+        ],
+        [
+          14.085002530512071,
+          100.6078063342286
+        ],
+        [
+          14.084996212385732,
+          100.60784407683252
+        ],
+        [
+          14.084914040850592,
+          100.60784573492646
+        ],
+        [
+          14.08491446937829,
+          100.60764217703303
+        ],
+        [
+          14.085283718338957,
+          100.60764449457588
+        ],
+        [
+          14.085285114072931,
+          100.60767194508082
+        ],
+        [
+          14.085140634419403,
+          100.60767051269113
+        ],
+        [
+          14.085139269032823,
+          100.60779419557264
+        ],
+        [
+          14.08520944775536,
+          100.60779464596811
+        ],
+        [
+          14.085210111587443,
+          100.6077362585981
+        ],
+        [
+          14.085247753507929,
+          100.6077387146999
+        ],
+        [
+          14.0852526401235,
+          100.60767272795539
+        ],
+        [
+          14.085285799794477,
+          100.60767143372402
+        ],
+        [
+          14.08528793475027,
+          100.60781331271386
+        ]
+      ]
+    },
+    {
+      "id": "amxog5ewmw7",
+      "floor": 1,
+      "poly": [
+        [
+          14.08496800972948,
+          100.60764685770584
+        ],
+        [
+          14.084966346121291,
+          100.60761198451462
+        ],
+        [
+          14.084921747766884,
+          100.60761067209631
+        ],
+        [
+          14.084916727946876,
+          100.60764858586958
+        ]
+      ]
+    },
+    {
+      "id": "amxwmuhvhql",
+      "floor": 1,
+      "poly": [
+        [
+          14.08563812515203,
+          100.6075025370078
+        ],
+        [
+          14.085458799500628,
+          100.60750424889784
+        ],
+        [
+          14.085460112456172,
+          100.60746296230688
+        ],
+        [
+          14.085410035721244,
+          100.60746180309737
+        ],
+        [
+          14.085408985673638,
+          100.60761806533947
+        ],
+        [
+          14.085646831957717,
+          100.60761879203753
+        ],
+        [
+          14.085646497249527,
+          100.60758495958885
+        ],
+        [
+          14.085563724135213,
+          100.60758337970674
+        ],
+        [
+          14.085566360329182,
+          100.60754041437741
+        ],
+        [
+          14.085639378953445,
+          100.60754678860184
+        ],
+        [
+          14.085645076157817,
+          100.60750322401111
+        ]
+      ]
+    },
+    {
+      "id": "amxwn03fp9j",
+      "floor": 1,
+      "poly": [
+        [
+          14.085273848890296,
+          100.60676821031012
+        ],
+        [
+          14.0852035597283,
+          100.60676844782233
+        ],
+        [
+          14.085156731011253,
+          100.60678993121769
+        ],
+        [
+          14.085117401216607,
+          100.60679277219788
+        ],
+        [
+          14.085113404175127,
+          100.60708182130696
+        ],
+        [
+          14.085265462683633,
+          100.60708080229011
+        ]
+      ]
+    },
+    {
+      "id": "amxwxvpferk",
+      "floor": 4,
+      "poly": [
+        [
+          14.085099938247552,
+          100.60716908010812
+        ],
+        [
+          14.084983037572039,
+          100.60716998680766
+        ],
+        [
+          14.084977548531768,
+          100.60754322816683
+        ],
+        [
+          14.08508769095458,
+          100.60754378037814
+        ]
+      ]
+    },
+    {
+      "id": "amxx068w6b7",
+      "floor": 1,
+      "poly": [
+        [
+          14.084606096810731,
+          100.60697787166754
+        ],
+        [
+          14.084523237627721,
+          100.60698091246509
+        ],
+        [
+          14.084505723272684,
+          100.60777769969712
+        ],
+        [
+          14.084608246034307,
+          100.60777037398697
+        ]
+      ]
+    }
+  ],
+  "autoFromPins": false,
+  "settings": {
+    "joinDistance": 0
+  },
+  "version": "4",
+  "walls": [
+    {
+      "id": "wmxmrsa2vf4",
+      "floor": 1,
+      "line": [
+        [
+          14.084491284607623,
+          100.60686841373587
+        ],
+        [
+          14.0844060043259,
+          100.60686553100163
+        ],
+        [
+          14.084405305300507,
+          100.6067473388909
+        ],
+        [
+          14.084494779720217,
+          100.60675022159836
+        ],
+        [
+          14.084493410595195,
+          100.60679652048242
+        ],
+        [
+          14.084491284607623,
+          100.60686841373587
+        ]
+      ]
+    },
+    {
+      "id": "wmxmsfgx3bf",
+      "floor": 1,
+      "line": [
+        [
+          14.084764349785118,
+          100.60773442227372
+        ],
+        [
+          14.084865047998278,
+          100.60773873950984
+        ]
+      ]
+    },
+    {
+      "id": "wmxmsfq2w7w",
+      "floor": 1,
+      "line": [
+        [
+          14.0848649577198,
+          100.60772299878789
+        ],
+        [
+          14.084865047998278,
+          100.60773873950984
+        ],
+        [
+          14.084764349785118,
+          100.60773442227372
+        ],
+        [
+          14.084765606248782,
+          100.6077247457247
+        ]
+      ]
+    },
+    {
+      "id": "wmxmsgd3bkt",
+      "floor": 1,
+      "line": [
+        [
+          14.08476708839865,
+          100.60771333107239
+        ],
+        [
+          14.084864908880755,
+          100.60771448333857
+        ],
+        [
+          14.084864765013114,
+          100.6076893989487
+        ],
+        [
+          14.084770541096862,
+          100.60768674040808
+        ],
+        [
+          14.084766980916955,
+          100.6077141588336
+        ]
+      ]
+    },
+    {
+      "id": "wmxmsgm0i3y",
+      "floor": 1,
+      "line": [
+        [
+          14.084864655082093,
+          100.60767023166026
+        ],
+        [
+          14.084772737769613,
+          100.60766982291801
+        ]
+      ]
+    },
+    {
+      "id": "wmxmshtoxwr",
+      "floor": 1,
+      "line": [
+        [
+          14.08474921861965,
+          100.60766756008728
+        ],
+        [
+          14.084663543334258,
+          100.60766426001138
+        ]
+      ]
+    },
+    {
+      "id": "wmxmsieffbm",
+      "floor": 1,
+      "line": [
+        [
+          14.084748982127577,
+          100.6076881505111
+        ],
+        [
+          14.084748493550123,
+          100.6077306890059
+        ],
+        [
+          14.084653537480492,
+          100.60773685683603
+        ],
+        [
+          14.084660363285467,
+          100.60768733264963
+        ],
+        [
+          14.084748998355481,
+          100.60768673761203
+        ]
+      ]
+    },
+    {
+      "id": "wmxoerds4tb",
+      "floor": 1,
+      "line": [
+        [
+          14.08446804923392,
+          100.60872193270541
+        ],
+        [
+          14.084389282022386,
+          100.6087240481466
+        ],
+        [
+          14.084374329995923,
+          100.60871638352916
+        ],
+        [
+          14.084371965341333,
+          100.60877068885117
+        ],
+        [
+          14.084483577308703,
+          100.60876924446609
+        ],
+        [
+          14.084484518867626,
+          100.60870787879571
+        ],
+        [
+          14.084468254893252,
+          100.60872180587484
+        ]
+      ]
+    },
+    {
+      "id": "wmxoetuqgk",
+      "floor": 1,
+      "line": [
+        [
+          14.084302052018515,
+          100.6087667391734
+        ],
+        [
+          14.084302514895318,
+          100.60878398579368
+        ],
+        [
+          14.084430707267478,
+          100.60879017412789
+        ],
+        [
+          14.084430707280415,
+          100.60877331972362
+        ],
+        [
+          14.084302052018515,
+          100.6087667391734
+        ]
+      ]
+    },
+    {
+      "id": "wmxoeu7crby",
+      "floor": 1,
+      "line": [
+        [
+          14.084303035552665,
+          100.60880338529583
+        ],
+        [
+          14.084303546542088,
+          100.60882242457473
+        ],
+        [
+          14.08443070723882,
+          100.6088275098521
+        ],
+        [
+          14.084430707252398,
+          100.60880982062054
+        ],
+        [
+          14.0843030388981,
+          100.6088035099455
+        ]
+      ]
+    },
+    {
+      "id": "wmxog495ehf",
+      "floor": 1,
+      "line": [
+        [
+          14.085221019003981,
+          100.60763143975004
+        ],
+        [
+          14.085221555553716,
+          100.60764867685879
+        ],
+        [
+          14.084968078156848,
+          100.6076437749415
+        ],
+        [
+          14.084966249270934,
+          100.6076156186997
+        ],
+        [
+          14.08522147802077,
+          100.60763057280951
+        ]
+      ]
+    },
+    {
+      "id": "wmxogg2ifz3",
+      "floor": 1,
+      "line": [
+        [
+          14.084830729775517,
+          100.60682529125853
+        ],
+        [
+          14.08483230756461,
+          100.60690935400294
+        ],
+        [
+          14.085064545941464,
+          100.60690973035275
+        ],
+        [
+          14.085061389693934,
+          100.60682013272547
+        ],
+        [
+          14.08483235473267,
+          100.60682525491761
+        ]
+      ]
+    },
+    {
+      "id": "wmxoggorvkk",
+      "floor": 1,
+      "line": [
+        [
+          14.084802499744415,
+          100.60682592260164
+        ],
+        [
+          14.084810799926245,
+          100.60690711512342
+        ],
+        [
+          14.084531607009538,
+          100.60690449520371
+        ],
+        [
+          14.084527993771687,
+          100.60683206171825
+        ],
+        [
+          14.08480312986427,
+          100.60682590850949
+        ]
+      ]
+    },
+    {
+      "id": "wmxr57k257m",
+      "floor": 1,
+      "line": [
+        [
+          14.08444469597282,
+          100.6088947326869
+        ],
+        [
+          14.084333194729354,
+          100.60888682280714
+        ]
+      ]
+    },
+    {
+      "id": "wmxr57t2sy1",
+      "floor": 1,
+      "line": [
+        [
+          14.08431316738106,
+          100.60888540207037
+        ],
+        [
+          14.084287201169118,
+          100.60888356003159
+        ],
+        [
+          14.084290813356517,
+          100.60906232268604
+        ],
+        [
+          14.084403080312738,
+          100.60906287385767
+        ]
+      ]
+    },
+    {
+      "id": "wmxr57yf27c",
+      "floor": 1,
+      "line": [
+        [
+          14.084426860476283,
+          100.60906299060575
+        ],
+        [
+          14.084442528483933,
+          100.60906306752742
+        ],
+        [
+          14.08444469597282,
+          100.6088947326869
+        ]
+      ]
+    },
+    {
+      "id": "wmxr59ateri",
+      "floor": 1,
+      "line": [
+        [
+          14.084290813356517,
+          100.60906232268604
+        ],
+        [
+          14.084287923486471,
+          100.6091174411527
+        ],
+        [
+          14.084398902848204,
+          100.60911744116562
+        ],
+        [
+          14.084398345388252,
+          100.60907846707613
+        ]
+      ]
+    },
+    {
+      "id": "wmxr5p7k5tc",
+      "floor": 1,
+      "line": [
+        [
+          14.085942188651572,
+          100.60820110444703
+        ],
+        [
+          14.085942188651572,
+          100.60822719319214
+        ]
+      ]
+    },
+    {
+      "id": "wmxr5pck7yg",
+      "floor": 1,
+      "line": [
+        [
+          14.085941347250468,
+          100.60827820491966
+        ],
+        [
+          14.085941347250468,
+          100.60830109071588
+        ]
+      ]
+    },
+    {
+      "id": "wmxr5rl0woh",
+      "floor": 1,
+      "line": [
+        [
+          14.085941347250468,
+          100.60827820491966
+        ],
+        [
+          14.085996087322073,
+          100.60827519718796
+        ],
+        [
+          14.085996087322073,
+          100.60820110444703
+        ],
+        [
+          14.085942188651572,
+          100.60820110444703
+        ]
+      ]
+    },
+    {
+      "id": "wmxr5rtqm9m",
+      "floor": 1,
+      "line": [
+        [
+          14.085942188651572,
+          100.60825140494302
+        ],
+        [
+          14.085941347250468,
+          100.60827820491966
+        ]
+      ]
+    },
+    {
+      "id": "wmxr5s35db",
+      "floor": 1,
+      "line": [
+        [
+          14.085996087322073,
+          100.60827519718796
+        ],
+        [
+          14.08599524592097,
+          100.6083522976603
+        ],
+        [
+          14.085941347250468,
+          100.6083522976603
+        ],
+        [
+          14.085941347250468,
+          100.6083283928046
+        ]
+      ]
+    },
+    {
+      "id": "wmxr5svdn4f",
+      "floor": 1,
+      "line": [
+        [
+          14.086011639834283,
+          100.6082025240753
+        ],
+        [
+          14.086011458756388,
+          100.60835187636849
+        ]
+      ]
+    },
+    {
+      "id": "wmxr5uqoe7z",
+      "floor": 1,
+      "line": [
+        [
+          14.085173145129778,
+          100.60912526902368
+        ],
+        [
+          14.085173695151855,
+          100.60916865081994
+        ]
+      ]
+    },
+    {
+      "id": "wmxr5utz496",
+      "floor": 1,
+      "line": [
+        [
+          14.08517395704986,
+          100.60918930745606
+        ],
+        [
+          14.085173859119,
+          100.60918158337219
+        ]
+      ]
+    },
+    {
+      "id": "wmxr5vfngof",
+      "floor": 1,
+      "line": [
+        [
+          14.085124738270194,
+          100.6091172390156
+        ],
+        [
+          14.085122982593727,
+          100.60918930745942
+        ],
+        [
+          14.08517395704986,
+          100.60918930745606
+        ]
+      ]
+    },
+    {
+      "id": "wmxr5vmr4on",
+      "floor": 1,
+      "line": [
+        [
+          14.085124738270194,
+          100.6091172390156
+        ],
+        [
+          14.085173055292984,
+          100.60911818334176
+        ],
+        [
+          14.085173145129778,
+          100.60912526902368
+        ]
+      ]
+    },
+    {
+      "id": "wmxr5wfsdly",
+      "floor": 1,
+      "line": [
+        [
+          14.085124738270194,
+          100.6091172390156
+        ],
+        [
+          14.085077918037612,
+          100.60911632394328
+        ],
+        [
+          14.08507791804485,
+          100.60916602813894
+        ]
+      ]
+    },
+    {
+      "id": "wmxr5wuvz5o",
+      "floor": 1,
+      "line": [
+        [
+          14.085122571471423,
+          100.60918930745945
+        ],
+        [
+          14.085077918048242,
+          100.60918930746237
+        ],
+        [
+          14.085077918046846,
+          100.60917972229674
+        ]
+      ]
+    },
+    {
+      "id": "wmxr62qg1ou",
+      "floor": 1,
+      "line": [
+        [
+          14.08450007057376,
+          100.6076911703533
+        ],
+        [
+          14.08449791222111,
+          100.60765813111999
+        ],
+        [
+          14.08438066623377,
+          100.60765624973942
+        ],
+        [
+          14.084378744585791,
+          100.60777440724058
+        ],
+        [
+          14.084505723272684,
+          100.60777769969712
+        ],
+        [
+          14.084503550788238,
+          100.6077444441397
+        ]
+      ]
+    },
+    {
+      "id": "wmxr6cp6a80",
+      "floor": 1,
+      "line": [
+        [
+          14.084405446966144,
+          100.60626666522518
+        ],
+        [
+          14.08507454293003,
+          100.60625021765702
+        ]
+      ]
+    },
+    {
+      "id": "wmxr6cvjblc",
+      "floor": 1,
+      "line": [
+        [
+          14.08507454293003,
+          100.60625021765702
+        ],
+        [
+          14.085076387259548,
+          100.60629376111916
+        ]
+      ]
+    },
+    {
+      "id": "wmxr6d6xtjf",
+      "floor": 1,
+      "line": [
+        [
+          14.085075934400805,
+          100.60628577183695
+        ],
+        [
+          14.084403191975113,
+          100.6062963798405
+        ]
+      ]
+    },
+    {
+      "id": "wmxr6dbqqya",
+      "floor": 1,
+      "line": [
+        [
+          14.084403191975113,
+          100.6062963798405
+        ],
+        [
+          14.084403388897755,
+          100.60626655512607
+        ]
+      ]
+    },
+    {
+      "id": "wmxr6e0il81",
+      "floor": 1,
+      "line": [
+        [
+          14.08440295345747,
+          100.60629722657887
+        ],
+        [
+          14.084416040838065,
+          100.60660741742635
+        ]
+      ]
+    },
+    {
+      "id": "wmxsbjxue25",
+      "floor": 1,
+      "line": [
+        [
+          14.085968061339727,
+          100.60890552961439
+        ],
+        [
+          14.085904308210402,
+          100.60890868971904
+        ],
+        [
+          14.085901243115046,
+          100.60905026091723
+        ],
+        [
+          14.085973578368453,
+          100.6090546850229
+        ],
+        [
+          14.085968061339727,
+          100.60890552961439
+        ]
+      ]
+    },
+    {
+      "id": "wmxsbneach",
+      "floor": 1,
+      "line": [
+        [
+          14.084619433270388,
+          100.60697854919167
+        ],
+        [
+          14.084606096810731,
+          100.60697787166754
+        ],
+        [
+          14.084600100288,
+          100.60710770227604
+        ],
+        [
+          14.08462740463287,
+          100.60710891218568
+        ]
+      ]
+    },
+    {
+      "id": "wmxsbnk9hss",
+      "floor": 1,
+      "line": [
+        [
+          14.084646697180036,
+          100.60710976707668
+        ],
+        [
+          14.08481394243971,
+          100.60711717804564
+        ]
+      ]
+    },
+    {
+      "id": "wmxsbnuuldu",
+      "floor": 1,
+      "line": [
+        [
+          14.084836987821841,
+          100.60711819923219
+        ],
+        [
+          14.08486169980442,
+          100.60711929426913
+        ],
+        [
+          14.084864698090968,
+          100.60699100923267
+        ],
+        [
+          14.084832649576185,
+          100.60698938109127
+        ]
+      ]
+    },
+    {
+      "id": "wmxsbnyrtys",
+      "floor": 1,
+      "line": [
+        [
+          14.084809533348214,
+          100.60698820673146
+        ],
+        [
+          14.08464050960675,
+          100.6069796199201
+        ]
+      ]
+    },
+    {
+      "id": "wmxsbrnb7zm",
+      "floor": 1,
+      "line": [
+        [
+          14.084117894102963,
+          100.60624768684511
+        ],
+        [
+          14.08411769126569,
+          100.60625430799558
+        ],
+        [
+          14.084162324530562,
+          100.6062547249119
+        ],
+        [
+          14.084206106241638,
+          100.60625705581549
+        ],
+        [
+          14.084206106243025,
+          100.60624966302683
+        ]
+      ]
+    },
+    {
+      "id": "wmxsbu942pz",
+      "floor": 1,
+      "line": [
+        [
+          14.084206106246164,
+          100.60623295210759
+        ],
+        [
+          14.084206106254811,
+          100.60618688820279
+        ],
+        [
+          14.084119910636247,
+          100.60618186181176
+        ],
+        [
+          14.084118506316017,
+          100.60622770257555
+        ]
+      ]
+    },
+    {
+      "id": "wmxsbudyj7r",
+      "floor": 1,
+      "line": [
+        [
+          14.08416272055352,
+          100.60618435821921
+        ],
+        [
+          14.084162324530562,
+          100.6062547249119
+        ]
+      ]
+    },
+    {
+      "id": "wmxscte9qmk",
+      "floor": 1,
+      "line": [
+        [
+          14.085142725665193,
+          100.60672949205957
+        ],
+        [
+          14.085117634967474,
+          100.60673064019255
+        ],
+        [
+          14.085119307376303,
+          100.60676723324889
+        ],
+        [
+          14.085143651135269,
+          100.60676819501475
+        ],
+        [
+          14.085142725665193,
+          100.60672949205957
+        ]
+      ]
+    },
+    {
+      "id": "wmxsctkfxii",
+      "floor": 1,
+      "line": [
+        [
+          14.085117634967474,
+          100.60673064019255
+        ],
+        [
+          14.085115929735878,
+          100.60669294642264
+        ],
+        [
+          14.08514290683462,
+          100.60669422090643
+        ],
+        [
+          14.085142725665193,
+          100.60672949205957
+        ]
+      ]
+    },
+    {
+      "id": "wmxscv5e3yq",
+      "floor": 1,
+      "line": [
+        [
+          14.08488318379986,
+          100.608732216848
+        ],
+        [
+          14.08488318379986,
+          100.60880630922783
+        ],
+        [
+          14.08482928512936,
+          100.60880630922783
+        ],
+        [
+          14.08482928512936,
+          100.608732216848
+        ],
+        [
+          14.08488318379986,
+          100.608732216848
+        ]
+      ]
+    },
+    {
+      "id": "wmxsjr1um3u",
+      "floor": 1,
+      "line": [
+        [
+          14.086017236688704,
+          100.60608999851172
+        ],
+        [
+          14.08602037608324,
+          100.60653297535401
+        ]
+      ]
+    },
+    {
+      "id": "wmxsjrazby2",
+      "floor": 1,
+      "line": [
+        [
+          14.086019654024625,
+          100.60660623022545
+        ],
+        [
+          14.086029875483774,
+          100.60756853430951
+        ]
+      ]
+    },
+    {
+      "id": "wmxsjrpaa75",
+      "floor": 1,
+      "line": [
+        [
+          14.086029071604187,
+          100.60766269817935
+        ],
+        [
+          14.086042968291508,
+          100.6088168939848
+        ]
+      ]
+    },
+    {
+      "id": "wmxsjrx5aye",
+      "floor": 1,
+      "line": [
+        [
+          14.086044783159423,
+          100.60889454684201
+        ],
+        [
+          14.086038636618909,
+          100.60974664724637
+        ]
+      ]
+    },
+    {
+      "id": "wmxsjs73w48",
+      "floor": 1,
+      "line": [
+        [
+          14.086042266391914,
+          100.60984394710079
+        ],
+        [
+          14.086039705598395,
+          100.61048137892033
+        ]
+      ]
+    },
+    {
+      "id": "wmxsjsl2dwh",
+      "floor": 1,
+      "line": [
+        [
+          14.086039705598395,
+          100.61048137892033
+        ],
+        [
+          14.08386258395754,
+          100.61042172388653
+        ]
+      ]
+    },
+    {
+      "id": "wmxsjszs4bn",
+      "floor": 1,
+      "line": [
+        [
+          14.08386258395754,
+          100.61042172388653
+        ],
+        [
+          14.083832975753623,
+          100.60615076440502
+        ]
+      ]
+    },
+    {
+      "id": "wmxsjt4u2nf",
+      "floor": 1,
+      "line": [
+        [
+          14.083832975753623,
+          100.60615076440502
+        ],
+        [
+          14.086017236688704,
+          100.60608999851172
+        ]
+      ]
+    },
+    {
+      "id": "wmxsjua427l",
+      "floor": 1,
+      "line": [
+        [
+          14.084287581790562,
+          100.6068293082169
+        ],
+        [
+          14.084285018955953,
+          100.60688526426566
+        ],
+        [
+          14.084394284709276,
+          100.60688682788623
+        ],
+        [
+          14.084397596298246,
+          100.6068379769257
+        ],
+        [
+          14.084287581790562,
+          100.6068293082169
+        ]
+      ]
+    },
+    {
+      "id": "wmxsjuqi53t",
+      "floor": 1,
+      "line": [
+        [
+          14.084295031511132,
+          100.60667458508959
+        ],
+        [
+          14.084295031490399,
+          100.60674186173594
+        ],
+        [
+          14.084381210947882,
+          100.60674186175424
+        ],
+        [
+          14.084380660273482,
+          100.60667286751931
+        ],
+        [
+          14.084295031511132,
+          100.60667458508959
+        ]
+      ]
+    },
+    {
+      "id": "wmxsjv6ah27",
+      "floor": 1,
+      "line": [
+        [
+          14.084296445962977,
+          100.60675896809363
+        ],
+        [
+          14.084379596763867,
+          100.60675896815064
+        ],
+        [
+          14.084380571443313,
+          100.60683663543436
+        ],
+        [
+          14.084287581790562,
+          100.6068293082169
+        ],
+        [
+          14.084296445962977,
+          100.60675896809363
+        ]
+      ]
+    },
+    {
+      "id": "wmxsjxtz48y",
+      "floor": 1,
+      "line": [
+        [
+          14.084678240516013,
+          100.60761060518553
+        ],
+        [
+          14.08467891578755,
+          100.60762722201775
+        ],
+        [
+          14.084857250095226,
+          100.60762997127495
+        ],
+        [
+          14.084857651824635,
+          100.60762000319096
+        ],
+        [
+          14.084678240516013,
+          100.60761060518553
+        ]
+      ]
+    },
+    {
+      "id": "wmxsjzr1y1v",
+      "floor": 1,
+      "line": [
+        [
+          14.084906406365164,
+          100.60700826284962
+        ],
+        [
+          14.084867194560669,
+          100.60700826284962
+        ],
+        [
+          14.084867194560669,
+          100.60710087834705
+        ],
+        [
+          14.084957025678168,
+          100.60710087834705
+        ],
+        [
+          14.084957025678168,
+          100.60700826284962
+        ],
+        [
+          14.084927635330956,
+          100.60700826284962
+        ]
+      ]
+    },
+    {
+      "id": "wmxskd5jslf",
+      "floor": 1,
+      "line": [
+        [
+          14.085000203350798,
+          100.60717004876683
+        ],
+        [
+          14.084954574801017,
+          100.6071698840725
+        ],
+        [
+          14.084953790008928,
+          100.60720411217825
+        ],
+        [
+          14.084925606295997,
+          100.60720272619483
+        ],
+        [
+          14.084920863082388,
+          100.60750163732706
+        ],
+        [
+          14.084941574896684,
+          100.60750197707196
+        ],
+        [
+          14.084943119953948,
+          100.60754394530193
+        ],
+        [
+          14.085124206070958,
+          100.60754306326879
+        ],
+        [
+          14.085122769156733,
+          100.6075049492803
+        ],
+        [
+          14.085151328813268,
+          100.60750541775678
+        ],
+        [
+          14.085152806993676,
+          100.60721389918689
+        ],
+        [
+          14.085127760595128,
+          100.60721282102105
+        ],
+        [
+          14.085129152741928,
+          100.6071705142042
+        ],
+        [
+          14.085076799785888,
+          100.60717032523843
+        ]
+      ]
+    },
+    {
+      "id": "wmxt5eeif2l",
+      "floor": 1,
+      "line": [
+        [
+          14.085023222434321,
+          100.60867423721426
+        ],
+        [
+          14.085023335256707,
+          100.60881779299109
+        ],
+        [
+          14.08517680923076,
+          100.60882517633098
+        ],
+        [
+          14.085172035982893,
+          100.60867669876279
+        ],
+        [
+          14.085023222434321,
+          100.60867423721426
+        ]
+      ]
+    },
+    {
+      "id": "wmxwmrgg81z",
+      "floor": 1,
+      "line": [
+        [
+          14.085616708930672,
+          100.60691390784558
+        ],
+        [
+          14.085617321381775,
+          100.60696415024455
+        ],
+        [
+          14.085682922044583,
+          100.60696636498756
+        ],
+        [
+          14.085683366413107,
+          100.60691597120228
+        ],
+        [
+          14.085616708930672,
+          100.60691390784558
+        ]
+      ]
+    },
+    {
+      "id": "wmxwmuwsy3z",
+      "floor": 1,
+      "line": [
+        [
+          14.085639378953445,
+          100.60754678860184
+        ],
+        [
+          14.085566360329182,
+          100.60754041437741
+        ],
+        [
+          14.085563724135213,
+          100.60758337970674
+        ],
+        [
+          14.085646497249527,
+          100.60758495958885
+        ],
+        [
+          14.085639378953445,
+          100.60754678860184
+        ]
+      ]
+    },
+    {
+      "id": "wmxwn2s4xiw",
+      "floor": 1,
+      "line": [
+        [
+          14.085548301372146,
+          100.60696186537236
+        ],
+        [
+          14.085543575874837,
+          100.60685682236073
+        ]
+      ]
+    },
+    {
+      "id": "wmxwn36mcff",
+      "floor": 1,
+      "line": [
+        [
+          14.085617005701181,
+          100.60693825340104
+        ],
+        [
+          14.08557429347779,
+          100.60693599988133
+        ],
+        [
+          14.085572934631534,
+          100.60696268084384
+        ]
+      ]
+    },
+    {
+      "id": "wmxwn3h1c2a",
+      "floor": 1,
+      "line": [
+        [
+          14.085525026817711,
+          100.6069610948801
+        ],
+        [
+          14.08552408129205,
+          100.60693815519011
+        ],
+        [
+          14.085470769918896,
+          100.6069381079488
+        ]
+      ]
+    },
+    {
+      "id": "wmxwn427ioj",
+      "floor": 1,
+      "line": [
+        [
+          14.085566738465852,
+          100.60696247572294
+        ],
+        [
+          14.085572304860102,
+          100.60696265999557
+        ]
+      ]
+    },
+    {
+      "id": "wmxwn48rtg7",
+      "floor": 1,
+      "line": [
+        [
+          14.08554261886548,
+          100.60696167725587
+        ],
+        [
+          14.085552037559893,
+          100.60696198905694
+        ]
+      ]
+    },
+    {
+      "id": "wmxwn2kveul",
+      "floor": 1,
+      "line": [
+        [
+          14.08560679038669,
+          100.60696380162133
+        ],
+        [
+          14.085617321381775,
+          100.60696415024455
+        ],
+        [
+          14.085615757216445,
+          100.60685682444426
+        ],
+        [
+          14.085472415949697,
+          100.60685682030666
+        ],
+        [
+          14.085470341104426,
+          100.60695928453748
+        ],
+        [
+          14.085474926979705,
+          100.60695943635054
+        ]
+      ]
+    },
+    {
+      "id": "wmxwn4d73il",
+      "floor": 1,
+      "line": [
+        [
+          14.085515013953925,
+          100.60696076340936
+        ],
+        [
+          14.085529154034074,
+          100.6069612315095
+        ]
+      ]
+    },
+    {
+      "id": "wmxwr48p8hk",
+      "floor": 1,
+      "line": [
+        [
+          14.084996146854976,
+          100.60750287223956
+        ],
+        [
+          14.084996325470474,
+          100.60746097345687
+        ]
+      ]
+    },
+    {
+      "id": "wmxwr4dibkg",
+      "floor": 1,
+      "line": [
+        [
+          14.08499741133131,
+          100.60720625733315
+        ],
+        [
+          14.084953790008928,
+          100.60720411217825
+        ]
+      ]
+    },
+    {
+      "id": "wmxwr5ctm6e",
+      "floor": 1,
+      "line": [
+        [
+          14.084921322533994,
+          100.60747268328646
+        ],
+        [
+          14.08499627017037,
+          100.60747394549495
+        ]
+      ]
+    },
+    {
+      "id": "wmxwr5u11kk",
+      "floor": 1,
+      "line": [
+        [
+          14.084996146854976,
+          100.60750287223956
+        ],
+        [
+          14.084996121101225,
+          100.60754368714427
+        ]
+      ]
+    },
+    {
+      "id": "wmxwr4jy1nc",
+      "floor": 1,
+      "line": [
+        [
+          14.084996146854976,
+          100.60750287223956
+        ],
+        [
+          14.084989539173367,
+          100.60750276385089
+        ]
+      ]
+    },
+    {
+      "id": "wmxwr7tpadw",
+      "floor": 1,
+      "line": [
+        [
+          14.084997084575368,
+          100.60728290620365
+        ],
+        [
+          14.084924362247335,
+          100.60728112451807
+        ]
+      ]
+    },
+    {
+      "id": "wmxwr8hmdd3",
+      "floor": 1,
+      "line": [
+        [
+          14.084997280563945,
+          100.60723693212594
+        ],
+        [
+          14.08499741133131,
+          100.60720625733315
+        ]
+      ]
+    },
+    {
+      "id": "wmxwr8na5um",
+      "floor": 1,
+      "line": [
+        [
+          14.084996390501871,
+          100.607445718698
+        ],
+        [
+          14.084997208666103,
+          100.60725379758355
+        ]
+      ]
+    },
+    {
+      "id": "wmxwrehpnj2",
+      "floor": 1,
+      "line": [
+        [
+          14.08499741133131,
+          100.60720625733315
+        ],
+        [
+          14.084998606030995,
+          100.60717004300136
+        ]
+      ]
+    },
+    {
+      "id": "wmxwtfc0vl1",
+      "floor": 1,
+      "line": [
+        [
+          14.084362532781155,
+          100.6069275111506
+        ],
+        [
+          14.084362098853289,
+          100.60751799550225
+        ],
+        [
+          14.08425430151229,
+          100.60751799550225
+        ],
+        [
+          14.084254735440156,
+          100.6069275111506
+        ],
+        [
+          14.084362532781155,
+          100.6069275111506
+        ]
+      ]
+    },
+    {
+      "id": "wmxwtfjysnf",
+      "floor": 1,
+      "line": [
+        [
+          14.084254681610572,
+          100.60700076186693
+        ],
+        [
+          14.08436247833322,
+          100.60700160331021
+        ]
+      ]
+    },
+    {
+      "id": "wmxwtfofkx6",
+      "floor": 1,
+      "line": [
+        [
+          14.084254627756051,
+          100.60707404651696
+        ],
+        [
+          14.084362424503638,
+          100.60707485402655
+        ]
+      ]
+    },
+    {
+      "id": "wmxwtft644p",
+      "floor": 1,
+      "line": [
+        [
+          14.084254573732396,
+          100.60714756132319
+        ],
+        [
+          14.084362370649117,
+          100.60714813867658
+        ]
+      ]
+    },
+    {
+      "id": "wmxwtfxli4e",
+      "floor": 1,
+      "line": [
+        [
+          14.084254519138543,
+          100.60722185204958
+        ],
+        [
+          14.084362316479542,
+          100.60722185204958
+        ]
+      ]
+    },
+    {
+      "id": "wmxwtg19qte",
+      "floor": 1,
+      "line": [
+        [
+          14.0842544645819,
+          100.60729609213932
+        ],
+        [
+          14.084362261922898,
+          100.60729609213932
+        ]
+      ]
+    },
+    {
+      "id": "wmxwtg660di",
+      "floor": 1,
+      "line": [
+        [
+          14.084254410564501,
+          100.6073695984317
+        ],
+        [
+          14.084362207474966,
+          100.6073701842989
+        ]
+      ]
+    },
+    {
+      "id": "wmxwtgatj7x",
+      "floor": 1,
+      "line": [
+        [
+          14.084254356116569,
+          100.6074436905912
+        ],
+        [
+          14.084362153301223,
+          100.60744390334276
+        ]
+      ]
+    },
+    {
+      "id": "wmxwvp73zxg",
+      "floor": 1,
+      "line": [
+        [
+          14.085282513040873,
+          100.6066493569442
+        ],
+        [
+          14.085283092365806,
+          100.60675866791682
+        ],
+        [
+          14.085351603820456,
+          100.6067608444148
+        ],
+        [
+          14.085351655791527,
+          100.60673793215257
+        ],
+        [
+          14.085343027790302,
+          100.60673352534383
+        ],
+        [
+          14.085343585341931,
+          100.60667853797645
+        ],
+        [
+          14.085351798106153,
+          100.60667519051641
+        ],
+        [
+          14.085351849734678,
+          100.60665242927087
+        ],
+        [
+          14.085282513040873,
+          100.6066493569442
+        ]
+      ]
+    },
+    {
+      "id": "wmxwvq4eh5j",
+      "floor": 1,
+      "line": [
+        [
+          14.085282513040873,
+          100.6066493569442
+        ],
+        [
+          14.085233463548605,
+          100.60665190419269
+        ],
+        [
+          14.0852333180117,
+          100.60666545367654
+        ],
+        [
+          14.08524044928717,
+          100.60667233064419
+        ],
+        [
+          14.085240543468203,
+          100.60670432934921
+        ],
+        [
+          14.085232898114088,
+          100.60670454613813
+        ],
+        [
+          14.085240543468203,
+          100.60670432934921
+        ],
+        [
+          14.085240434736235,
+          100.60672676102996
+        ],
+        [
+          14.0852325895131,
+          100.60673327688562
+        ],
+        [
+          14.085232376786607,
+          100.60675308171898
+        ],
+        [
+          14.085283092365806,
+          100.60675866791682
+        ],
+        [
+          14.085282513040873,
+          100.6066493569442
+        ]
+      ]
+    },
+    {
+      "id": "wmxwvqbombq",
+      "floor": 1,
+      "line": [
+        [
+          14.08534329694614,
+          100.60670698041028
+        ],
+        [
+          14.085351725900889,
+          100.60670702333982
+        ]
+      ]
+    },
+    {
+      "id": "wmxwvrjvcku",
+      "floor": 1,
+      "line": [
+        [
+          14.085184784826225,
+          100.60662253093648
+        ],
+        [
+          14.085182762391312,
+          100.60667101964492
+        ],
+        [
+          14.085124019656888,
+          100.60666804650322
+        ],
+        [
+          14.085122694035434,
+          100.6066238760555
+        ],
+        [
+          14.085184784826225,
+          100.60662253093648
+        ]
+      ]
+    },
+    {
+      "id": "wmxwvvi1xq3",
+      "floor": 1,
+      "line": [
+        [
+          14.08585688246859,
+          100.60917201324884
+        ],
+        [
+          14.085852515825124,
+          100.60959595460525
+        ],
+        [
+          14.085636478150548,
+          100.60960106386216
+        ]
+      ]
+    },
+    {
+      "id": "wmxwvvp57r0",
+      "floor": 1,
+      "line": [
+        [
+          14.08585688246859,
+          100.60917201324884
+        ],
+        [
+          14.08561305898175,
+          100.6091641013058
+        ]
+      ]
+    },
+    {
+      "id": "wmxww0lk55z",
+      "floor": 1,
+      "line": [
+        [
+          14.085122769156733,
+          100.6075049492803
+        ],
+        [
+          14.084996146854976,
+          100.60750287223956
+        ]
+      ]
+    },
+    {
+      "id": "wmxww0v6d9d",
+      "floor": 1,
+      "line": [
+        [
+          14.08506951109141,
+          100.60753691208537
+        ],
+        [
+          14.08506951109141,
+          100.60752194516397
+        ]
+      ]
+    },
+    {
+      "id": "wmxww0yxtda",
+      "floor": 1,
+      "line": [
+        [
+          14.08506951109141,
+          100.60753691208537
+        ],
+        [
+          14.085069114857957,
+          100.60754333160673
+        ]
+      ]
+    },
+    {
+      "id": "wmxwx8ene8r",
+      "floor": 1,
+      "line": [
+        [
+          14.084760301828481,
+          100.60766130051331
+        ],
+        [
+          14.084756585308938,
+          100.60773601919499
+        ]
+      ]
+    },
+    {
+      "id": "wmxwxbke1d8",
+      "floor": 2,
+      "line": [
+        [
+          14.08499741133131,
+          100.60720625733315
+        ],
+        [
+          14.085152806993676,
+          100.60721389918689
+        ],
+        [
+          14.085151328813268,
+          100.60750541775678
+        ],
+        [
+          14.085122769156733,
+          100.6075049492803
+        ],
+        [
+          14.085124206070958,
+          100.60754306326879
+        ],
+        [
+          14.085064887960684,
+          100.60754663045446
+        ]
+      ]
+    },
+    {
+      "id": "wmxwxcne95v",
+      "floor": 2,
+      "line": [
+        [
+          14.084998604739935,
+          100.60716986606633
+        ],
+        [
+          14.08499741133131,
+          100.60720625733315
+        ]
+      ]
+    },
+    {
+      "id": "wmxwxc6ahy2",
+      "floor": 2,
+      "line": [
+        [
+          14.085122769156733,
+          100.6075049492803
+        ],
+        [
+          14.084996146854976,
+          100.60750287223956
+        ],
+        [
+          14.084996121101225,
+          100.60754368714427
+        ],
+        [
+          14.084943119953948,
+          100.60754394530193
+        ],
+        [
+          14.084941574896684,
+          100.60750197707196
+        ],
+        [
+          14.084920863082388,
+          100.60750163732706
+        ],
+        [
+          14.084921322533994,
+          100.60747268328646
+        ],
+        [
+          14.084925606295997,
+          100.60720272619483
+        ],
+        [
+          14.084953790008928,
+          100.60720411217825
+        ],
+        [
+          14.084954574801017,
+          100.6071698840725
+        ],
+        [
+          14.084983037572039,
+          100.60716998680766
+        ],
+        [
+          14.084998836467665,
+          100.60716986426901
+        ]
+      ]
+    },
+    {
+      "id": "wmxwxcvw1q1",
+      "floor": 2,
+      "line": [
+        [
+          14.08507341342074,
+          100.60716928583874
+        ],
+        [
+          14.085099938247552,
+          100.60716908010812
+        ],
+        [
+          14.085129152741928,
+          100.6071705142042
+        ],
+        [
+          14.085127767682174,
+          100.60721266783492
+        ]
+      ]
+    },
+    {
+      "id": "wmxwxd7ellu",
+      "floor": 2,
+      "line": [
+        [
+          14.084996146854976,
+          100.60750287223956
+        ],
+        [
+          14.08499627017037,
+          100.60747394549495
+        ],
+        [
+          14.084921322533994,
+          100.60747268328646
+        ]
+      ]
+    },
+    {
+      "id": "wmxwxdd3zp2",
+      "floor": 2,
+      "line": [
+        [
+          14.08499627017037,
+          100.60747394549495
+        ],
+        [
+          14.08499741133131,
+          100.60720625733315
+        ],
+        [
+          14.084953790008928,
+          100.60720411217825
+        ]
+      ]
+    },
+    {
+      "id": "wmxwxdggmwl",
+      "floor": 2,
+      "line": [
+        [
+          14.084997084575368,
+          100.60728290620365
+        ],
+        [
+          14.084924362247335,
+          100.60728112451807
+        ]
+      ]
+    },
+    {
+      "id": "wmxwxivfokn",
+      "floor": 1,
+      "line": [
+        [
+          14.085209949546996,
+          100.60775051087026
+        ],
+        [
+          14.085143170267115,
+          100.60774857172359
+        ]
+      ]
+    },
+    {
+      "id": "wmxwxj1b3nv",
+      "floor": 1,
+      "line": [
+        [
+          14.085210111587443,
+          100.6077362585981
+        ],
+        [
+          14.085211000234759,
+          100.60767289841934
+        ]
+      ]
+    },
+    {
+      "id": "wmxwxj5x7wy",
+      "floor": 1,
+      "line": [
+        [
+          14.085210111587443,
+          100.6077362585981
+        ],
+        [
+          14.085209949546996,
+          100.60775051087026
+        ]
+      ]
+    },
+    {
+      "id": "wmxwxjfxy8z",
+      "floor": 1,
+      "line": [
+        [
+          14.085211000234759,
+          100.60767289841934
+        ],
+        [
+          14.085145390220276,
+          100.60767172170182
+        ],
+        [
+          14.085143170267115,
+          100.60774857172359
+        ]
+      ]
+    },
+    {
+      "id": "wmxwyiprayf",
+      "floor": 1,
+      "line": [
+        [
+          14.085309489742567,
+          100.60897109932885
+        ],
+        [
+          14.085311360904964,
+          100.60918894273519
+        ],
+        [
+          14.085198805418518,
+          100.60918592905195
+        ],
+        [
+          14.085199080992604,
+          100.60896953955728
+        ]
+      ]
+    },
+    {
+      "id": "wmxwym9qeip",
+      "floor": 1,
+      "line": [
+        [
+          14.085309489742567,
+          100.60897109932885
+        ],
+        [
+          14.085199080992604,
+          100.60896953955728
+        ]
+      ]
+    },
+    {
+      "floor": 1,
+      "id": "wmxwympc4vy",
+      "line": [
+        [
+          14.08525753657894,
+          100.60897036537374
+        ],
+        [
+          14.085257196148518,
+          100.60902561697202
+        ],
+        [
+          14.085199009559705,
+          100.60902563093056
+        ]
+      ]
+    },
+    {
+      "id": "wmxwz1lw9ud",
+      "floor": 5,
+      "line": [
+        [
+          14.085152806993676,
+          100.60721389918689
+        ],
+        [
+          14.084925606295997,
+          100.60720272619483
+        ],
+        [
+          14.084920863082388,
+          100.60750163732706
+        ],
+        [
+          14.085151328813268,
+          100.60750541775678
+        ],
+        [
+          14.085152806993676,
+          100.60721389918689
+        ]
+      ]
+    },
+    {
+      "id": "wmxwz1yyonj",
+      "floor": 5,
+      "line": [
+        [
+          14.085122769156733,
+          100.6075049492803
+        ],
+        [
+          14.085124206070958,
+          100.60754306326879
+        ],
+        [
+          14.08508769095458,
+          100.60754378037814
+        ],
+        [
+          14.085089151675902,
+          100.60759659525087
+        ],
+        [
+          14.084977210889164,
+          100.60759842819863
+        ],
+        [
+          14.084977548531768,
+          100.60754322816683
+        ],
+        [
+          14.084943119953948,
+          100.60754394530193
+        ],
+        [
+          14.084941574896684,
+          100.60750197707196
+        ]
+      ]
+    },
+    {
+      "id": "wmxwz4cwfli",
+      "floor": 5,
+      "line": [
+        [
+          14.085034521237096,
+          100.60720808227774
+        ],
+        [
+          14.085039084652834,
+          100.60716673832076
+        ],
+        [
+          14.085099938247552,
+          100.60716908010812
+        ],
+        [
+          14.085129152741928,
+          100.6071705142042
+        ],
+        [
+          14.085127767682165,
+          100.60721266783492
+        ]
+      ]
+    },
+    {
+      "id": "wmxwz4kmanj",
+      "floor": 5,
+      "line": [
+        [
+          14.085103038981387,
+          100.6071027314988
+        ],
+        [
+          14.085099938247552,
+          100.60716908010812
+        ]
+      ]
+    },
+    {
+      "id": "wmxwz4uitek",
+      "floor": 5,
+      "line": [
+        [
+          14.085103038981387,
+          100.6071027314988
+        ],
+        [
+          14.084986082939707,
+          100.60709861481223
+        ],
+        [
+          14.084983037572039,
+          100.60716998680766
+        ],
+        [
+          14.084954574801017,
+          100.6071698840725
+        ],
+        [
+          14.084953790008928,
+          100.60720411217825
+        ]
+      ]
+    },
+    {
+      "id": "wmxx04omni4",
+      "floor": 1,
+      "line": [
+        [
+          14.084615914548877,
+          100.60719514028801
+        ],
+        [
+          14.084603969349075,
+          100.60725401737858
+        ],
+        [
+          14.084713732309652,
+          100.60726197428852
+        ],
+        [
+          14.084712017265304,
+          100.60719301432397
+        ],
+        [
+          14.084615914548877,
+          100.60719514028801
+        ]
       ]
     }
   ]
