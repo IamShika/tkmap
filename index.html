@@ -5,30 +5,73 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Project Absolute TK Map</title>
-  <link href="https://fonts.googleapis.com/css2?family=Kanit&display=swap" rel="stylesheet">
+  <script>
+    // In-app browsers (LINE, Instagram, Facebook, TikTok ...) keep their own storage, so saved places would be lost.
+    // Try to jump to the real browser; if the app does not allow it, show a "open in browser" screen.
+    (function () {
+      var ua = navigator.userAgent, url = location.href;
+      var isLine = /\bLine\//i.test(ua);
+      var isIab = /FBAN|FBAV|FB_IAB|FBIOS|Instagram|TikTok|musical_ly|BytedanceWebview|Snapchat|MicroMessenger|Twitter/i.test(ua);
+      if (!isLine && !isIab) return;
+      var tried = false;
+      try { tried = sessionStorage.getItem('ext_try') === '1'; sessionStorage.setItem('ext_try', '1'); } catch (e) { /* ignore */ }
+      if (isLine) {                                    // LINE: this parameter makes LINE hand the page to the phone's browser
+        if (!/[?&]openExternalBrowser=1/.test(url)) { location.replace(url + (url.indexOf('?') < 0 ? '?' : '&') + 'openExternalBrowser=1'); return; }
+      } else if (/Android/i.test(ua) && !tried) {      // Android: an intent: link opens the default browser
+        var u = location;
+        location.href = 'intent://' + u.host + u.pathname + u.search + '#Intent;scheme=' + u.protocol.replace(':', '') + ';S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+      }
+      // Still here: the app refused (always on iPhone). Ask the person to open it themselves.
+      document.addEventListener('DOMContentLoaded', function () {
+        var d = document.createElement('div');
+        d.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#fff;color:#202124;font:16px/1.5 Kanit,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center';
+        d.innerHTML = '<div style="font-size:22px;font-weight:600;margin-bottom:8px">เปิดในเบราว์เซอร์</div>' +
+          '<p style="margin:0 0 16px;max-width:320px">แอปนี้ไม่เก็บสถานที่ที่คุณบันทึกไว้ กรุณาเปิดลิงก์นี้ใน Safari หรือ Chrome<br><small style="color:#5f6368">Open this link in Safari or Chrome so your saved places are kept.</small></p>' +
+          '<p style="margin:0 0 16px;max-width:320px">แตะ <b>⋯</b> หรือ <b>⋮</b> แล้วเลือก <b>เปิดในเบราว์เซอร์</b><br><small style="color:#5f6368">Tap ⋯ or ⋮, then "Open in browser".</small></p>' +
+          '<input id="extUrl" readonly style="width:100%;max-width:320px;height:44px;border:1px solid #dadce0;border-radius:12px;padding:0 12px;font:inherit;font-size:14px" value="' + url.replace(/[?&]openExternalBrowser=1/, '').replace(/"/g, '') + '">' +
+          '<button id="extCopy" style="margin-top:12px;height:48px;padding:0 28px;border:0;border-radius:24px;background:#1a73e8;color:#fff;font:inherit;font-weight:600">คัดลอกลิงก์ / Copy link</button>' +
+          '<button id="extGo" style="margin-top:16px;border:0;background:none;color:#5f6368;font:inherit;font-size:14px;text-decoration:underline">ใช้ต่อในแอปนี้ / Continue here</button>';
+        document.body.appendChild(d);
+        var inp = d.querySelector('#extUrl');
+        d.querySelector('#extCopy').onclick = function () {
+          inp.select();
+          try { navigator.clipboard.writeText(inp.value); } catch (e) { document.execCommand('copy'); }
+          this.textContent = 'คัดลอกแล้ว / Copied';
+        };
+        d.querySelector('#extGo').onclick = function () { d.remove(); };
+      });
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&display=swap" rel="stylesheet">
   <!-- MapLibre GL JS -->
   <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
-  <!-- Photo Sphere Viewer v5 -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/core@5/index.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/virtual-tour-plugin@5/index.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/markers-plugin@5/index.min.css" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/plan-plugin@5/index.min.css" />
   <!-- Icons & Tooltips -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <link rel="stylesheet" href="https://unpkg.com/tippy.js@6/dist/tippy.css" />
   <link
-    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0"
     rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=1.4" />
+  <link rel="stylesheet" href="style.css?v=5.0" />
 </head>
 
 <body>
   <h1 class="sr-only">Project Absolute TK Map</h1>
-  <div id="map" role="application" aria-label="Interactive school map"></div>
+  <!-- Google Maps Style Search Bar -->
+  <div id="gmSearchBox" class="gm-search-box">
+    <div class="gm-search-input-wrapper">
+      <span class="material-symbols-rounded gm-search-icon">search</span>
+      <input id="searchInput" placeholder="ค้นหาสถานที่..." aria-label="ค้นหาสถานที่" data-aria="aria_search" autocomplete="off"
+        role="combobox" aria-expanded="false" aria-controls="searchRecommendations" aria-autocomplete="list" />
+      <button id="searchClear" class="search-clear ui-close" type="button" title="ล้างคำค้นหา" aria-label="ล้างคำค้นหา" data-aria="aria_clear"><span class="material-symbols-rounded" aria-hidden="true">close</span></button>
+    </div>
+  </div>
+
+  <!-- Quick category chips (filled in by gm-ui.js from the real place categories) -->
+  <div id="gmChips" class="gm-chips" role="toolbar" aria-label="Quick categories" hidden></div>
+
 
 
   <!-- GPS Location Button -->
-  <button id="gpsBtn" class="gps-btn" title="My Location" aria-label="My Location">
+  <button id="gpsBtn" class="gps-btn" title="ตำแหน่งของฉัน" aria-label="ตำแหน่งของฉัน" data-aria="aria_gps">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="#fefefe" style="opacity:1;"
       aria-hidden="true">
       <path
@@ -37,12 +80,12 @@
   </button>
 
   <!-- Directions button (under the GPS button, like Google Maps) -->
-  <button id="gmDirectionsFab" class="gm-search-directions gm-directions-fab" title="Directions" aria-label="Get directions">
+  <button id="gmDirectionsFab" class="gm-search-directions gm-directions-fab" title="เส้นทาง" aria-label="เส้นทาง" data-aria="aria_directions">
     <span class="material-symbols-rounded">directions</span>
   </button>
 
   <!-- Compass: round, red N, turns with the map; tap to point north again (wired in gm-ui.js) -->
-  <button id="gmCompass" class="gm-compass" type="button" title="Compass" aria-label="Compass: tap to face north">
+  <button id="gmCompass" class="gm-compass" type="button" title="เข็มทิศ" aria-label="เข็มทิศ: แตะเพื่อหันไปทางทิศเหนือ" data-aria="aria_compass">
     <svg id="gmCompassNeedle" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
       <path d="M12 2.5 17 12H7z" fill="#ea4335" />
       <path d="M12 21.5 7 12h10z" fill="#9aa0a6" />
@@ -52,17 +95,17 @@
 
   <!-- Layer Switcher -->
   <div id="layerSwitcher" class="layer-switcher">
-    <button id="layerSwitcherBtn" class="layer-switcher-btn" title="Map layers" aria-label="Switch map layers" aria-expanded="false">
+    <button id="layerSwitcherBtn" class="layer-switcher-btn" title="เปลี่ยนชั้นแผนที่" aria-label="เปลี่ยนชั้นข้อมูลแผนที่" aria-expanded="false" data-aria="aria_layers">
       <span class="material-symbols-rounded">layers</span>
     </button>
-    <div id="layerSwitcherPanel" class="layer-switcher-panel" role="listbox" aria-label="Map layer options">
+    <div id="layerSwitcherPanel" class="layer-switcher-panel" role="listbox" aria-label="ตัวเลือกชั้นแผนที่">
       <div class="layer-option active" data-layer="osm" role="option" aria-selected="true" tabindex="0">
         <div class="layer-option-preview layer-preview-osm"></div>
-        <span class="layer-option-label">Map</span>
+        <span class="layer-option-label" data-translate="layer_map">แผนที่</span>
       </div>
       <div class="layer-option" data-layer="satellite" role="option" aria-selected="false" tabindex="0">
         <div class="layer-option-preview layer-preview-satellite"></div>
-        <span class="layer-option-label">Satellite</span>
+        <span class="layer-option-label" data-translate="layer_satellite">ดาวเทียม</span>
       </div>
       <div class="layer-option" id="toggle3dOption" data-layer="3d" role="option" aria-selected="false" tabindex="0" style="display:none;">
         <div class="layer-option-preview layer-preview-3d"></div>
@@ -72,19 +115,19 @@
   </div>
 
   <!-- Navigation Panel (slide-up from bottom). Filled in by navigation.js -->
-  <div id="navigationPanel" class="navigation-panel" role="region" aria-label="Navigation directions">
+  <div id="navigationPanel" class="navigation-panel" role="region" aria-label="เส้นทางนำทาง" inert>
     <div class="nav-panel-header">
       <div class="nav-route-info">
         <span class="nav-destination" id="navDestination">Destination</span>
         <div class="nav-stats">
           <span class="nav-distance" id="navDistance">0 m</span>
-          <span class="nav-separator">|</span>
+          <span class="nav-separator" aria-hidden="true">|</span>
           <span class="nav-time" id="navTime">0 min</span>
         </div>
       </div>
-      <button class="nav-icon-btn" id="navMinBtn" aria-expanded="true" aria-label="Collapse"><span class="material-symbols-rounded">expand_more</span></button>
-      <button class="nav-icon-btn" id="navToggleSteps" aria-expanded="false" aria-label="Steps"><span class="material-symbols-rounded">format_list_bulleted</span></button>
-      <button class="nav-close-btn" id="navCloseBtn" aria-label="Close navigation">×</button>
+      <button class="nav-icon-btn" id="navMinBtn" aria-expanded="true" aria-label="ย่อ"><span class="material-symbols-rounded">expand_more</span></button>
+      <button class="nav-icon-btn" id="navToggleSteps" aria-expanded="false" aria-label="ขั้นตอน"><span class="material-symbols-rounded">format_list_bulleted</span></button>
+      <button class="nav-close-btn ui-close" id="navCloseBtn" aria-label="สิ้นสุดการนำทาง"><span class="material-symbols-rounded" aria-hidden="true">close</span></button>
     </div>
 
     <div class="nav-panel-body">
@@ -109,7 +152,7 @@
         <span class="nav-tools-gap"></span>
         <button type="button" class="nav-tool-btn" id="navLocBtn"><span class="material-symbols-rounded">edit_location_alt</span></button>
         <button type="button" class="nav-tool-btn" id="navVoiceBtn"><span class="material-symbols-rounded">volume_off</span></button>
-        <button type="button" class="nav-tool-btn" id="navAccessBtn"><span class="material-symbols-rounded">accessible</span></button>
+        <button type="button" class="nav-tool-btn has-label" id="navAccessBtn" aria-pressed="false"><span class="material-symbols-rounded" aria-hidden="true">accessible</span><span class="nav-tool-label" id="navAccessLabel">ลิฟต์เท่านั้น</span></button>
         <button type="button" class="nav-tool-btn" id="navDemoBtn" style="display:none"><span class="material-symbols-rounded">play_arrow</span></button>
       </div>
       <button id="startNavBtn" class="btn-start-nav">Start</button>
@@ -120,30 +163,17 @@
   <!-- Manual Location Mode Overlay -->
   <div id="manualLocationOverlay" class="manual-location-overlay">
     <div class="manual-location-content">
-      <h3 id="manualLocationText">Tap on the map to set your location</h3>
+      <h2 id="manualLocationText">Tap on the map to set your location</h2>
       <button class="cancel-manual-btn" id="cancelManualBtn">Cancel</button>
     </div>
   </div>
 
-  <!-- Google Maps Style Search Bar -->
-  <div id="gmSearchBox" class="gm-search-box">
-    <div class="gm-search-input-wrapper">
-      <span class="material-symbols-rounded gm-search-icon">search</span>
-      <input id="searchInput" placeholder="ค้นหาสถานที่..." aria-label="Search places" autocomplete="off"
-        role="combobox" aria-expanded="false" aria-controls="searchRecommendations" aria-autocomplete="list" />
-      <button id="searchClear" class="search-clear" type="button" title="Clear" aria-label="Clear search">×</button>
-    </div>
-  </div>
-
-  <!-- Bottom bar (phone): Saved / Settings / Info -->
+  <!-- Bottom bar (phone): Saved / Settings / How to use -->
   <nav id="gmBottomBar" class="gm-bottom-bar" aria-label="Quick access">
     <button type="button" class="gm-bar-btn" data-open="saved"><span class="gm-bar-icon"><span class="material-symbols-rounded">bookmark</span></span><span class="gm-bar-label" data-i18n-key="bar_saved">Saved</span></button>
     <button type="button" class="gm-bar-btn" data-open="settings"><span class="gm-bar-icon"><span class="material-symbols-rounded">settings</span></span><span class="gm-bar-label" data-i18n-key="settings">Settings</span></button>
-    <button type="button" class="gm-bar-btn" data-open="about"><span class="gm-bar-icon"><span class="material-symbols-rounded">info</span></span><span class="gm-bar-label" data-i18n-key="bar_info">Info</span></button>
+    <button type="button" class="gm-bar-btn" data-open="howto"><span class="gm-bar-icon"><span class="material-symbols-rounded">help</span></span><span class="gm-bar-label" data-i18n-key="bar_info">Info</span></button>
   </nav>
-
-  <!-- Quick category chips (filled in by gm-ui.js from the real place categories) -->
-  <div id="gmChips" class="gm-chips" role="toolbar" aria-label="Quick categories" hidden></div>
 
   <!-- Empty State / Recent History Dropdown -->
   <!-- Suggestions + recent searches: filled in by search-history.js -->
@@ -153,16 +183,17 @@
   <div id="topbar">
     <!-- Floor Pill - Unified Component -->
     <div id="floorPill" class="floor-pill" role="button" tabindex="0" aria-expanded="false"
-      aria-label="Floor selector, current floor 1" aria-haspopup="listbox">
+      aria-label="เลือกชั้น ตอนนี้ชั้น G" aria-haspopup="listbox">
       <div class="floor-pill-current" id="floorPillCurrent">
-        <span class="floor-num" id="currentFloorNum">1</span>
+        <span class="floor-num" id="currentFloorNum">G</span>
         <span class="floor-label">F</span>
       </div>
-      <div class="floor-pill-list" id="floorPillList" role="listbox" aria-label="Select floor">
+      <div class="floor-pill-list" id="floorPillList" role="listbox" aria-label="เลือกชั้น">
         <!-- Other floors populated by JS -->
       </div>
     </div>
-    <button id="menuToggle" title="Menu" aria-label="Open menu" aria-expanded="false"
+    <button id="whereChip" class="where-chip" type="button" hidden aria-label=""><span class="material-symbols-rounded" aria-hidden="true">location_on</span><span id="whereChipText"></span></button>
+    <button id="menuToggle" title="เมนู" aria-label="เปิดเมนู" data-aria="aria_menu" aria-expanded="false"
       aria-controls="mainSidebar"><span class="material-symbols-rounded">menu</span></button>
   </div>
 
@@ -185,7 +216,7 @@
   <!-- PLACE INFO SIDEBAR (left) - Google Maps Style -->
   <aside id="placeSidebar" class="sidebar-panel left place-sidebar" aria-label="Place Information" aria-hidden="true">
     <div class="bottom-sheet-handle"></div>
-    <button id="closePlaceSidebarBtn" class="close-btn overlay-close" title="Close" aria-label="Close place info">×</button>
+    <button id="closePlaceSidebarBtn" class="close-btn overlay-close ui-close" title="Close" aria-label="Close place info"><span class="material-symbols-rounded" aria-hidden="true">close</span></button>
     <div class="place-image-carousel" id="placeImageCarousel">
       <div class="carousel-track" id="carouselTrack"></div>
       <button class="carousel-btn carousel-prev" id="carouselPrev" aria-label="Previous image">‹</button>
@@ -199,15 +230,15 @@
         <span class="place-category" id="placeCategory">Category</span>
       </div>
       
-      <div class="place-tabs">
-        <div class="place-tab active" data-tab="overview">ภาพรวม</div>
-        <div class="place-tab" data-tab="about">เกี่ยวกับ</div>
+      <div class="place-tabs" role="tablist" hidden>
+        <button type="button" class="place-tab active" role="tab" aria-selected="true" aria-controls="placeTabOverview" data-tab="overview" data-translate="pc_overview">ภาพรวม</button>
+        <button type="button" class="place-tab" role="tab" aria-selected="false" aria-controls="placeTabAbout" tabindex="-1" data-tab="about" data-translate="pc_about">เกี่ยวกับ</button>
       </div>
       
       <div class="place-actions">
         <button class="place-action-btn" id="placeNavBtn">
           <div class="action-icon primary"><span class="material-symbols-rounded">directions</span></div>
-          <span>เส้นทาง</span>
+          <span data-translate="pc_directions">เส้นทาง</span>
         </button>
         <button class="place-action-btn" id="placeSaveBtn">
           <div class="action-icon"><span class="material-symbols-rounded">bookmark_border</span></div>
@@ -215,53 +246,41 @@
         </button>
         <button class="place-action-btn" id="placeNearbyBtn">
           <div class="action-icon"><span class="material-symbols-rounded">near_me</span></div>
-          <span>ใกล้เคียง</span>
+          <span data-translate="pc_nearby">ใกล้เคียง</span>
         </button>
         <button class="place-action-btn" id="placeView360Btn" style="display:none;">
           <div class="action-icon"><span class="material-symbols-rounded">360</span></div>
-          <span>สตรีทวิว</span>
+          <span data-translate="pc_360">สตรีทวิว</span>
         </button>
         <button class="place-action-btn" id="placeShareBtn">
           <div class="action-icon"><span class="material-symbols-rounded">share</span></div>
-          <span>แชร์</span>
+          <span data-translate="pc_share">แชร์</span>
         </button>
       </div>
       
-      <div class="place-tab-content active" id="placeTabOverview">
+      <div class="place-tab-content active" id="placeTabOverview" role="tabpanel">
         <div class="place-details">
-          <div class="detail-row">
+          <div class="detail-row" hidden><!-- building + floor now sit under the title -->
             <span class="material-symbols-rounded">location_on</span>
             <span id="placeLocationText">Building / Floor info</span>
-          </div>
-          <div class="detail-row">
-            <span class="material-symbols-rounded">pin_drop</span>
-            <span id="placeCoordsText">พิกัด</span>
           </div>
           <div class="detail-row" id="placeHoursRow">
             <span class="material-symbols-rounded">schedule</span>
             <span id="placeHoursText"></span>
-          </div>
-          <div class="detail-row">
-            <span class="material-symbols-rounded">history</span>
-            <span>ประวัติแผนที่ของคุณ</span>
-          </div>
-          <div class="detail-row">
-            <span class="material-symbols-rounded">label</span>
-            <span>เพิ่มป้ายกำกับ</span>
           </div>
         </div>
       </div>
 
 
 
-      <div class="place-tab-content" id="placeTabAbout" style="display:none; padding: 16px;">
-        <p id="placeAboutText" style="color:var(--text); font-size:14px; line-height:1.5;"></p>
+      <div class="place-tab-content" id="placeTabAbout" role="tabpanel" style="display:none; padding: 16px;">
+        <p id="placeAboutText" class="place-about-text"></p>
       </div>
 
       <div class="place-suggest-edit">
         <button class="suggest-edit-btn" id="placeSuggestEditBtn">
           <span class="material-symbols-rounded">edit</span>
-          <span>แนะนำให้แก้ไข</span>
+          <span data-translate="pc_suggest">แนะนำให้แก้ไข</span>
         </button>
         <button class="suggest-edit-btn" id="placeEditDevBtn" style="display:none; margin-top: 12px; color: var(--accent); border-color: var(--accent);">
           <span class="material-symbols-rounded">build</span>
@@ -274,28 +293,28 @@
   <!-- MAIN MENU SIDEBAR (right) -->
   <aside id="mainSidebar" class="sidebar-panel right" aria-label="Main menu" aria-hidden="true">
     <div class="sidebar-header">
-      <span class="sidebar-title">MENU</span>
-      <button id="closeSidebarBtn" class="close-btn" title="Close" aria-label="Close menu">×</button>
+      <span class="sidebar-title" data-translate="menu">เมนู</span>
+      <button id="closeSidebarBtn" class="close-btn ui-close" title="Close" aria-label="Close menu"><span class="material-symbols-rounded" aria-hidden="true">close</span></button>
     </div>
 
     <nav class="sidebar-body">
       <ul class="sidebar-menu">
         <li class="menu-item" data-modal="saved" role="button" tabindex="0"><span
-            class="material-symbols-rounded">bookmark</span> <span class="menu-text">Saved Places</span></li>
-        <li class="menu-item" data-modal="about" role="button" tabindex="0"><span
-            class="material-symbols-rounded">info</span> <span class="menu-text">About / Credits</span></li>
+            class="material-symbols-rounded">bookmark</span> <span class="menu-text" data-translate="savedPlaces">สถานที่ที่บันทึก</span></li>
         <li class="menu-item" data-modal="howto" role="button" tabindex="0"><span
-            class="material-symbols-rounded">help</span> <span class="menu-text">How to Use</span></li>
+            class="material-symbols-rounded">help</span> <span class="menu-text" data-translate="howto">วิธีการใช้งาน</span></li>
+        <li class="menu-item" data-modal="about" role="button" tabindex="0"><span
+            class="material-symbols-rounded">info</span> <span class="menu-text" data-translate="about">เกี่ยวกับ / เครดิต</span></li>
         <li class="menu-item" data-modal="settings" role="button" tabindex="0"><span
-            class="material-symbols-rounded">settings</span> <span class="menu-text">Settings</span></li>
-        <li class="menu-item" data-modal="donate" role="button" tabindex="0"><span
-            class="material-symbols-rounded">favorite</span> <span class="menu-text">Donate</span></li>
+            class="material-symbols-rounded">settings</span> <span class="menu-text" data-translate="settings">ตั้งค่า</span></li>
         <li class="menu-item" data-action="feedback" role="button" tabindex="0"><span
-            class="material-symbols-rounded">star</span> <span class="menu-text">Rate & Feedback</span></li>
+            class="material-symbols-rounded">star</span> <span class="menu-text" data-translate="feedback">ให้คะแนน & ข้อเสนอแนะ</span></li>
+        <li class="menu-item" data-modal="donate" role="button" tabindex="0"><span
+            class="material-symbols-rounded">favorite</span> <span class="menu-text" data-translate="donate">บริจาค</span></li>
         <li class="menu-item" id="devModeBtn" style="display: none;" role="button" tabindex="0"><span
             class="material-symbols-rounded">build</span> <span class="menu-text">Developer Tools</span></li>
         <li class="menu-item" id="navEditorBtn" style="display: none;" role="button" tabindex="0"><span
-            class="material-symbols-rounded">alt_route</span> <span class="menu-text">Walkway Editor</span></li>
+            class="material-symbols-rounded">edit_location_alt</span> <span class="menu-text">Map Editor</span></li>
       </ul>
     </nav>
   </aside>
@@ -308,7 +327,7 @@
     <div class="modal-content">
       <div class="modal-header">
         <h2 class="modal-title" id="modalTitle"></h2>
-        <button class="modal-close" id="modalClose" aria-label="Close dialog">×</button>
+        <button class="modal-close ui-close" id="modalClose" aria-label="Close dialog"><span class="material-symbols-rounded" aria-hidden="true">close</span></button>
       </div>
       <div class="modal-body" id="modalBody"></div>
     </div>
@@ -316,7 +335,7 @@
 
   <!-- Viewer Overlay -->
   <div id="viewerOverlay" role="dialog" aria-modal="true" aria-label="360° viewer">
-    <button id="viewerClose" aria-label="Close viewer">×</button>
+    <button id="viewerClose" class="ui-close" aria-label="Close viewer"><span class="material-symbols-rounded" aria-hidden="true">close</span></button>
     <div id="viewer" class="viewer-card"></div>
   </div>
 
@@ -325,30 +344,33 @@
 
   <!-- Scripts -->
   <!-- MapLibre GL JS -->
-  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <!-- Photo Sphere Viewer v5 -->
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/core@5/index.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/virtual-tour-plugin@5/index.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/markers-plugin@5/index.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/plan-plugin@5/index.min.js"></script>
-  <!-- Tooltips -->
-  <script src="https://unpkg.com/@popperjs/core@2"></script>
-  <script src="https://unpkg.com/tippy.js@6"></script>
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Map last in DOM so keyboard Tab reaches search and controls first; z-index keeps it visually underneath. -->
+  <div id="map" role="application" aria-label="แผนที่โรงเรียนแบบโต้ตอบ"></div>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <!-- App -->
-  <script src="map-engine.js?v=1.7"></script>
-  <script src="leaflet-compat.js?v=1.6"></script>
-  <script src="script.js?v=1.6"></script>
+  <script src="map-engine.js?v=3.4"></script>
+  <script src="leaflet-compat.js?v=1.7"></script>
+  <script src="script.js?v=4.1"></script>
   <!-- Navigation: routing engine, GPS + UI, dev-only walkway editor -->
-  <script src="nav-core.js?v=1.0"></script>
-  <script src="navigation.js?v=1.3"></script>
-  <script src="nav-editor.js?v=1.3"></script>
-  <script src="search-history.js?v=1.0"></script>
-  <script src="gm-ui.js?v=1.1"></script>
-  <!-- New Dev Tools -->
-  <script src="dev-tools.js?v=1.8"></script>
+  <script src="nav-core.js?v=2.9"></script>
+  <script src="navigation.js?v=3.0"></script>
+  <script src="search-history.js?v=1.4"></script>
+  <script src="gm-ui.js?v=1.5"></script>
+  <!-- Dev-only scripts (about 140 KB): fetched only when config.json says devMode, so visitors never download them. -->
+  <script>
+    fetch('config.json?t=' + Date.now()).then(r => r.json()).then(c => {
+      if (!c.devMode) return;
+      const fa = document.createElement('link');      // Font Awesome: only the dev tools use it
+      fa.rel = 'stylesheet'; fa.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css';
+      document.head.appendChild(fa);
+      ['nav-editor.js?v=3.8', 'dev-tools.js?v=2.1'].reduce((p, src) => p.then(() => new Promise(done => {
+        const s = document.createElement('script');
+        s.src = src; s.onload = s.onerror = done;
+        document.body.appendChild(s);
+      })), Promise.resolve());
+    }).catch(() => {});
+  </script>
 </body>
 
 </html>

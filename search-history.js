@@ -31,21 +31,32 @@
     save([r].concat(load().filter(x => !same(x, r))));
     render();
   }
-  function remove(i) { const l = load(); l.splice(i, 1); save(l); render(); }
-  function clearAll() { save([]); expanded = false; render(); }
+  const calm = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // A removed row slides away and closes the gap first, THEN the list is rebuilt (so it never just "pops").
+  function remove(i) {
+    const row = box() && box().querySelector('.gm-recent-item[data-k="r' + i + '"]');
+    const done = () => { const l = load(); l.splice(i, 1); save(l); render(false); };
+    if (row && !calm()) { row.classList.add('gm-leaving'); setTimeout(done, 190); } else done();
+  }
+  function clearAll() {
+    const rows = box() ? box().querySelectorAll('.gm-recent-item[data-k^="r"]') : [];
+    const done = () => { save([]); expanded = false; render(false); };
+    if (rows.length && !calm()) { rows.forEach((r, n) => { r.style.animationDelay = n * 30 + 'ms'; r.classList.add('gm-leaving'); }); setTimeout(done, 190 + rows.length * 30); } else done();
+  }
 
   // ---- what to show ----
   function floorText(r) {
     if (r.floor === undefined || r.floor === null) return '';
-    if (Array.isArray(r.floor)) return r.floor.includes('all') ? 'ชั้นทั้งหมด' : tr('floor') + ' ' + r.floor.join(', ');
-    return tr('floor') + ' ' + r.floor;
+    return window.FloorUtil ? FloorUtil.where(r) : tr('floor') + ' ' + r.floor;
   }
   function subtitle(r) {
+    if (window.resultLook) return window.resultLook(r).sub;     // same row text as typed results (script.js)
     if (r.type === 'building') return [r.buildingType, r.floors ? r.floors + ' ' + tr('floor') : ''].filter(Boolean).join(' · ');
     return [r.category ? tr(r.category) : '', floorText(r)].filter(Boolean).join(' · ');
   }
   function icon(r, history) {
     if (history) return 'history';
+    if (window.resultLook) return window.resultLook(r).icon;
     return r.type === 'building' ? 'apartment' : r.type === 'pin' ? 'photo_camera' : 'location_on';
   }
   function suggestions(exclude) {
@@ -71,16 +82,20 @@
 
   // ---- rendering ----
   let shown = { recent: [], sugg: [] };
+  let rowNo = 0;
+  const hueOf = (r, history) => history ? 'var(--muted)' : (window.GmUI ? window.GmUI.hueFor(r.type === 'building' ? 'building' : r.category) : 'var(--h-red)');
   const row = (r, key, history) =>
-    '<div class="gm-recent-item" role="option" tabindex="0" data-k="' + key + '">' +
-    '<div class="gm-recent-icon"><span class="material-symbols-rounded">' + icon(r, history) + '</span></div>' +
-    '<div class="gm-recent-text"><div class="gm-recent-title">' + esc(r.name) + '</div>' +
+    '<div class="gm-recent-item" role="option" tabindex="0" data-k="' + key + '" style="--i:' + Math.min(rowNo++, 9) + '">' +
+    '<div class="gm-recent-icon" style="--hue:' + hueOf(r, history) + '"><span class="material-symbols-rounded">' + icon(r, history) + '</span></div>' +
+    '<div class="gm-recent-text"><div class="gm-recent-title">' + (/คนพิการ|ผู้พิการ|disabled|wheelchair|accessible/i.test(r.name || '') ? '<span class="material-symbols-rounded acc-ic" role="img" aria-label="' + esc(tr('accessible_room')) + '">accessible</span>' : '') + esc(r.name) + '</div>' +
     (subtitle(r) ? '<div class="gm-recent-subtitle">' + esc(subtitle(r)) + '</div>' : '') + '</div>' +
     (history ? '<button type="button" class="gm-recent-remove" data-rm="' + key.slice(1) + '" aria-label="' + esc(tr('search_remove')) + '" title="' + esc(tr('search_remove')) + '"><span class="material-symbols-rounded">close</span></button>' : '') +
     '</div>';
 
-  function render() {
+  let animTimer = null;
+  function render(animate) {
     const el = box(); if (!el) return;
+    rowNo = 0;
     const all = load();
     const recent = expanded ? all : all.slice(0, SHOW_FIRST);
     const sugg = suggestions(all);
@@ -97,6 +112,10 @@
     }
     if (!h) h = '<div class="gm-empty-hint">' + esc(tr('search_hint')) + '</div>';
     el.innerHTML = h;
+    if (animate === true) {                       // opening / expanding: panel unfolds, rows arrive one after another
+      el.classList.add('gm-anim'); clearTimeout(animTimer);
+      animTimer = setTimeout(() => el.classList.remove('gm-anim'), 700);
+    }
   }
 
   function pick(k) {
@@ -115,7 +134,7 @@
       const act = e.target.closest('[data-act]');
       if (act) {
         e.preventDefault(); e.stopPropagation();
-        if (act.dataset.act === 'clear') clearAll(); else { expanded = !expanded; render(); }
+        if (act.dataset.act === 'clear') clearAll(); else { expanded = !expanded; render(true); }
         return;
       }
       const item = e.target.closest('.gm-recent-item');
@@ -130,8 +149,8 @@
       else if (e.key === 'Escape') { el.style.display = 'none'; inp.focus(); }
     });
     inp.addEventListener('keydown', e => { if (e.key === 'ArrowDown' && inp.value.trim() === '') { const f = el.querySelector('.gm-recent-item'); if (f) { e.preventDefault(); f.focus(); } } });
-    inp.addEventListener('focus', render);
-    inp.addEventListener('input', () => { if (inp.value.trim() === '') render(); });
+    inp.addEventListener('focus', () => render(true));
+    inp.addEventListener('input', () => { if (inp.value.trim() === '') render(true); });
     render();
   }
 

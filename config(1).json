@@ -1,0 +1,5 @@
+{
+  "devMode": true,
+  "workerUrl": "https://thk-map-proxy.doramongameing.workers.dev",
+  "satelliteProvider": "google"
+}

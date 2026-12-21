@@ -49,13 +49,11 @@
     "changingLanguage": "กำลังเปลี่ยนภาษา...",
     "points": "จุด",
     "aboutTitle": "เกี่ยวกับ / เครดิต",
-    "aboutContent": "<h3>Project Absolute TK Map</h3><p>แผนที่โรงเรียนแบบอินเทอร์แอคทีฟพร้อมฟีเจอร์ 360° street view</p><hr style='margin:20px 0;border:none;border-top:1px solid var(--border);'/><h4>🔗 โครงการนี้:</h4><p style='margin:10px 0;'><a href='https://github.com/IamShika/tk-tour.github.io' target='_blank' style='color:var(--accent);text-decoration:none;'>โฮสต์บน GitHub</a></p><hr style='margin:20px 0;border:none;border-top:1px solid var(--border);'/><h4>เทคโนโลยีที่ใช้:</h4><ul style='list-style:none;padding:0;'><li style='margin:8px 0;'><a href='https://leafletjs.com/' target='_blank' style='color:var(--accent);text-decoration:none;'>Leaflet</a> - ไลบรารีแผนที่</li><li style='margin:8px 0;'><a href='https://www.openstreetmap.org/' target='_blank' style='color:var(--accent);text-decoration:none;'>OpenStreetMap</a> - ข้อมูลแผนที่</li><li style='margin:8px 0;'><a href='https://photo-sphere-viewer.js.org/' target='_blank' style='color:var(--accent);text-decoration:none;'>Photo Sphere Viewer</a> - ตัวแสดง 360°</li></ul><hr style='margin:20px 0;border:none;border-top:1px solid var(--border);'/><h4>👥 ทีมพัฒนา:</h4><ul style='list-style:none;padding:0;'><li style='margin:8px 0;'>นักเรียนชั้น ม.5/16</li><li style='margin:8px 0;'><a href='https://claude.ai' target='_blank' style='color:var(--accent);text-decoration:none;'>Claude AI, Gemini</a> - ผู้ช่วยอัจฉริยะในการพัฒนา</li><li style='margin:8px 0;'>คุณ - ที่ใช้เว็บไซต์นี้!</li></ul><p style='margin-top:20px;color:var(--muted);font-size:14px;text-align:center;'>Made with by 5/16 + Claude AI, Gemini<br/><span style='color:#ff6b9d;font-size:12px;font-weight:600;'>{{VERSION}}</span></p>",
     "howtoTitle": "วิธีการใช้งาน",
-    "howtoContent": "<h3>การนำทาง:</h3><ul><li><strong>ค้นหา:</strong> พิมพ์ชื่อห้องหรือหมายเลขห้องในช่องค้นหา</li><li><strong>ซูม:</strong> ใช้ลูกกลิ้งเมาส์หรือปุ่ม +/-</li><li><strong>เลื่อน:</strong> คลิกและลากแผนที่</li><li><strong>ชั้น:</strong> ใช้ปุ่มเลือกชั้นเพื่อสลับระหว่างชั้น</li></ul><h3>มุมมอง 360°:</h3><ul><li>คลิกที่หมุดเครื่องหมายใดๆ เพื่อดูตำแหน่ง</li><li>คลิกที่เส้นทางสีน้ำเงินเพื่อดูตำแหน่ง 360° ที่ใกล้ที่สุด</li><li>ลากภายในตัวแสดง 360° เพื่อมองไปรอบๆ</li></ul><h3>เคล็ดลับ:</h3><ul><li>กด ESC เพื่อปิดแผงที่เปิดอยู่</li><li>ใช้แถบค้นหาสำหรับการนำทางที่รวดเร็ว</li><li>เปลี่ยนธีมในการตั้งค่าเพื่อการมองเห็นที่สบาย</li></ul>",
     "selectFloor": "เลือกชั้น",
     "donate": "บริจาค",
     "donateTitle": "สนับสนุนโครงการ",
-    "donateContent": "<h3>ขอบคุณที่สนใจสนับสนุนนะค้าบ!</h3><p>รังสรรค์โดยลูกศิษย์ ม.5/16 สำหรับงานปัจฉิมนิเทศ</p><div class='donation-methods'><div class='donation-method'><div class='donation-icon'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='24' height='24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M10.665 5.5v8.335m6.7-7.834v7.834m13.39-7.834v7.834m-6.69-7.834l-.005 7.834c-.006 1.939-1.498 3.5-3.35 3.5s-3.346-1.561-3.344-3.5c0 1.939-1.49 3.5-3.344 3.5s-3.345-1.561-3.35-3.5c-.007 1.939-1.499 3.5-3.35 3.5c-.47 0-.917-.1-1.322-.282M37.453 5.5v8.335c0 1.939-1.492 3.5-3.345 3.5s-3.345-1.561-3.349-3.5c-.003 1.939-1.495 3.5-3.348 3.5s-3.345-1.561-3.345-3.5m17.929 3.276a3.2 3.2 0 0 1-1.185.224c-1.853 0-3.345-1.561-3.345-3.5'/><path d='M9.5 5.5h29c2.216 0 4 1.784 4 4v29c0 2.216-1.784 4-4 4h-29c-2.216 0-4-1.784-4-4v-29c0-2.216 1.784-4 4-4'/><path d='M26.34 35.925V22.872h4.367c2.469 0 4.47 1.963 4.47 4.384s-2.001 4.383-4.47 4.383H26.34m4.367.001l4.366 4.281m-13.413.004l-4.419-4.272m.001-8.781c2.448 0 4.418 1.928 4.418 4.324V31.6c0 2.395-1.97 4.324-4.418 4.324h0c-2.448 0-4.419-1.928-4.419-4.324v-4.405c0-2.396 1.97-4.324 4.419-4.324'/></svg></div><h4>TrueMoney / PromptPay</h4><img src='donation/donate.png' alt='QR Code' class='qr-code'/></div><div class='donation-method'><div class='donation-icon'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='24' height='24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M26.5 29.5v-3.75c0-6.075-4.925-11-11-11s-11 4.925-11 11v7.5m22-7.5a8.5 8.5 0 0 1 17 0v7.5'/></svg></div><h4>K-Bank</h4><div class='account-number' onclick='navigator.clipboard.writeText(\"2132399134\");this.querySelector(\".copy-feedback\").style.display=\"block\";setTimeout(()=>this.querySelector(\".copy-feedback\").style.display=\"none\",2000)'><span>2132399134</span><span class='copy-feedback'>คัดลอกแล้ว!</span></div></div></div><p style='margin-top:20px;'>การสนับสนุนของคุณจะช่วยให้เราพัฒนาโครงการนี้ต่อไปได้</p><ul><li>ปรับปรุงการออกแบบ</li><li>เพิ่มภาพ 360° เพิ่มเติม</li><li>อัปเดตแผนที่ให้ทันสมัย</li><li>เพิ่มฟีเจอร์ใหม่ๆ</li></ul>",
+    "donateContent": "<h3>ขอบคุณที่สนใจสนับสนุนนะค้าบ!</h3><p>รังสรรค์โดยนักเรียน ม.5/16 สำหรับงานปัจฉิมนิเทศ</p><div class='donation-methods'><div class='donation-method'><div class='donation-icon'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='24' height='24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M10.665 5.5v8.335m6.7-7.834v7.834m13.39-7.834v7.834m-6.69-7.834l-.005 7.834c-.006 1.939-1.498 3.5-3.35 3.5s-3.346-1.561-3.344-3.5c0 1.939-1.49 3.5-3.344 3.5s-3.345-1.561-3.35-3.5c-.007 1.939-1.499 3.5-3.35 3.5c-.47 0-.917-.1-1.322-.282M37.453 5.5v8.335c0 1.939-1.492 3.5-3.345 3.5s-3.345-1.561-3.349-3.5c-.003 1.939-1.495 3.5-3.348 3.5s-3.345-1.561-3.345-3.5m17.929 3.276a3.2 3.2 0 0 1-1.185.224c-1.853 0-3.345-1.561-3.345-3.5'/><path d='M9.5 5.5h29c2.216 0 4 1.784 4 4v29c0 2.216-1.784 4-4 4h-29c-2.216 0-4-1.784-4-4v-29c0-2.216 1.784-4 4-4'/><path d='M26.34 35.925V22.872h4.367c2.469 0 4.47 1.963 4.47 4.384s-2.001 4.383-4.47 4.383H26.34m4.367.001l4.366 4.281m-13.413.004l-4.419-4.272m.001-8.781c2.448 0 4.418 1.928 4.418 4.324V31.6c0 2.395-1.97 4.324-4.418 4.324h0c-2.448 0-4.419-1.928-4.419-4.324v-4.405c0-2.396 1.97-4.324 4.419-4.324'/></svg></div><h4>TrueMoney / PromptPay</h4><img src='donation/donate.png' alt='QR Code' class='qr-code'/></div><div class='donation-method'><div class='donation-icon'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='24' height='24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M26.5 29.5v-3.75c0-6.075-4.925-11-11-11s-11 4.925-11 11v7.5m22-7.5a8.5 8.5 0 0 1 17 0v7.5'/></svg></div><h4>K-Bank</h4><div class='account-number' onclick='navigator.clipboard.writeText(\"2132399134\");this.querySelector(\".copy-feedback\").style.display=\"block\";setTimeout(()=>this.querySelector(\".copy-feedback\").style.display=\"none\",2000)'><span>2132399134</span><span class='copy-feedback'>คัดลอกแล้ว!</span></div></div></div><p style='margin-top:20px;'>การสนับสนุนของคุณจะช่วยให้เราพัฒนาโครงการนี้ต่อไปได้</p><ul><li>ปรับปรุงการออกแบบ</li><li>เพิ่มภาพ 360° เพิ่มเติม</li><li>อัปเดตแผนที่ให้ทันสมัย</li><li>เพิ่มฟีเจอร์ใหม่ๆ</li></ul>",
     "feedback": "ให้คะแนน & ข้อเสนอแนะ",
     "notFound": "ไม่พบผลลัพธ์",
     "searchResults": "ผลการค้นหา",
@@ -118,6 +116,10 @@
     "cafeteria": "โรงอาหาร",
     "dormitory": "หอพัก",
     "lab": "ห้องปฏิบัติการ",
+    "restroom": "ห้องน้ำ",
+    "classroom": "ห้องเรียน",
+    "office": "ห้องทำงาน",
+    "poi": "จุดสนใจ",
     "other": "อื่นๆ",
     "nav_directions": "เส้นทาง",
     "nav_from": "จาก",
@@ -128,9 +130,10 @@
     "nav_searchStart": "ค้นหาจุดเริ่มต้น...",
     "nav_getRoute": "ดูเส้นทาง",
     "nav_swap": "สลับจุดเริ่มและปลายทาง",
-    "nav_avoidStairs": "หลีกเลี่ยงบันได",
+    "nav_avoidStairs": "ไม่ใช้บันได (ลิฟต์เท่านั้น)",
     "nav_start": "เริ่ม",
     "nav_end": "สิ้นสุดการนำทาง",
+    "nav_cancelPreview": "ยกเลิกเส้นทาง",
     "nav_close": "ปิด",
     "nav_pickPrompt": "แตะบนแผนที่เพื่อเลือกตำแหน่ง",
     "nav_head": "มุ่งหน้าไปทางทิศ{dir}",
@@ -163,7 +166,45 @@
     "nav_km": "กม.",
     "nav_min": "นาที",
     "nav_floorShort": "ชั้น {floor}",
-    "nav_approx": "เส้นทางโดยประมาณ — ยังไม่มีข้อมูลทางเดินในบริเวณนี้",
+    "nav_approx": "เส้นทางโดยประมาณ: ในอาคารยังไม่มีแผนที่ทางเดิน เดินไปที่บันไดหรือลิฟต์ตามเส้นประ",
+    "nav_inBuilding": "คุณอยู่ที่ {name} · ชั้น {floor}",
+    "nav_inBuildingOnly": "คุณอยู่ที่ {name}",
+    "nav_liftOnly": "ลิฟต์เท่านั้น",
+    "pano_load_error": "โหลดภาพ 360° ไม่ได้ ลองใหม่อีกครั้ง",
+    "pano_loading": "กำลังโหลดตัวดู 360°…",
+    "gate_word": "ประตู",
+    "nav_approx_out": "ยังไม่มีทางเดินออกจากจุดนี้ เดินตามเส้นประไปทางเดินที่ใกล้ที่สุด แล้วตามเส้นทางต่อ",
+    "nav_approx_near": "ไม่มีทางเดินเข้าไปถึงปลายทาง เดินตามเส้นทางไปจุดที่ใกล้ที่สุด แล้วตามเส้นประต่อ",
+    "stairs_word": "บันได",
+    "lift_word": "ลิฟต์",
+    "floors_served": "ชั้น {from}–{to}",
+    "building_word": "อาคาร",
+    "floors_word": "ชั้น",
+    "nav_headTo": "เดินไปที่{to}",
+    "nav_theLift": "ลิฟต์",
+    "nav_theStairs": "บันได",
+    "nav_headDest": "มุ่งหน้าไป {name} ทางทิศ{dir}",
+    "search_noResultsHelp": "ลองพิมพ์เลขห้อง (เช่น 132) ชื่ออาคาร (เช่น อาคาร 3) หรือหมวด เช่น โรงอาหาร",
+    "aria_gps": "ตำแหน่งของฉัน",
+    "aria_directions": "เส้นทาง",
+    "aria_compass": "เข็มทิศ: แตะเพื่อหันไปทางทิศเหนือ",
+    "aria_layers": "เปลี่ยนชั้นข้อมูลแผนที่",
+    "aria_search": "ค้นหาสถานที่",
+    "aria_clear": "ล้างคำค้นหา",
+    "aria_menu": "เปิดเมนู",
+    "aria_floor": "เลือกชั้น ตอนนี้ชั้น {floor}",
+    "layer_map": "แผนที่",
+    "layer_satellite": "ดาวเทียม",
+    "satellite_failed": "โหลดภาพดาวเทียมไม่ได้ จึงกลับไปใช้แผนที่ปกติ",
+    "savedPlaces": "สถานที่ที่บันทึก",
+    "noSavedPlaces": "ยังไม่มีสถานที่ที่บันทึกไว้",
+    "where_chip": "{name} · ชั้น {floor}",
+    "where_chip_aria": "คุณอยู่ที่ {name} ชั้น {floor} แตะเพื่อเลือกชั้น",
+    "where_chip_ask": "{name} · คุณอยู่ชั้นไหน?",
+    "where_chip_ask_aria": "คุณอยู่ที่ {name} แตะเพื่อเลือกชั้นที่คุณอยู่",
+    "nav_floorEmpty": "ชั้นนี้ยังไม่มีข้อมูลเส้นทาง",
+    "nav_showFloor": "ดูชั้น {floor}",
+    "nav_noLiftInBuilding": "ยังไม่มีบันไดหรือลิฟต์ของตึกนี้ในแผนที่ ใช้จุดที่ใกล้ที่สุดแทน",
     "nav_noRoute": "ไม่พบเส้นทาง",
     "nav_noRouteFloor": "เชื่อมชั้น {a} กับชั้น {b} ไม่ได้ — ยังไม่มีข้อมูลบันไดหรือลิฟต์",
     "nav_noAccessible": "ไม่พบเส้นทางที่ไม่ต้องใช้บันได",
@@ -202,8 +243,158 @@
     "nav_collapse": "ย่อ",
     "nav_expand": "ขยาย",
     "bar_saved": "บันทึก",
-    "bar_info": "ข้อมูล",
-    "compass_label": "เข็มทิศ: แตะเพื่อหันไปทางทิศเหนือ"
+    "bar_info": "วิธีใช้",
+    "compass_label": "เข็มทิศ: แตะเพื่อหันไปทางทิศเหนือ",
+    "aboutInfo": {
+      "name": "Project Absolute TK Map",
+      "tagline": "แผนที่นำทางในโรงเรียนธรรมศาสตร์คลองหลวงวิทยาคม ค้นหาห้อง ดูว่าอยู่ตึกไหน ชั้นไหน แล้วเดินไปถึงหน้าห้อง",
+      "version": "เวอร์ชัน",
+      "sections": [
+        {
+          "h": "ข้อมูลแผนที่",
+          "p": "ข้อมูลห้อง ชั้น และทางเดิน นักเรียน ม.5/16 สำรวจและวาดเอง บางจุดอาจยังไม่ตรง ถ้าเจอข้อมูลผิด บอกเราได้เลย",
+          "links": [
+            {
+              "t": "แจ้งข้อมูลผิด",
+              "sub": "แบบฟอร์มข้อเสนอแนะ",
+              "href": "https://forms.gle/o3W4wVamF4PA1AFy9",
+              "icon": "flag"
+            }
+          ]
+        },
+        {
+          "h": "ความเป็นส่วนตัว",
+          "p": "ตำแหน่งของคุณใช้บนเครื่องนี้เพื่อนำทางเท่านั้น ไม่ถูกส่งไปที่ใดและไม่ถูกเก็บไว้ สถานที่ที่บันทึกและประวัติการค้นหาเก็บอยู่ในเบราว์เซอร์นี้"
+        },
+        {
+          "h": "ผู้จัดทำ",
+          "p": "นักเรียนชั้น ม.5/16 โรงเรียนธรรมศาสตร์คลองหลวงวิทยาคม เขียนโค้ดร่วมกับผู้ช่วย AI: Claude (Anthropic) และ Gemini (Google)"
+        },
+        {
+          "h": "แหล่งข้อมูลและซอฟต์แวร์",
+          "links": [
+            {
+              "t": "MapLibre GL JS",
+              "sub": "ตัวแสดงแผนที่ · BSD-3-Clause",
+              "href": "https://maplibre.org/"
+            },
+            {
+              "t": "OpenStreetMap",
+              "sub": "© ผู้ร่วมพัฒนา OpenStreetMap · ODbL",
+              "href": "https://www.openstreetmap.org/copyright"
+            },
+            {
+              "t": "Google",
+              "sub": "แผนที่และภาพดาวเทียม © Google",
+              "href": "https://www.google.com/permissions/geoguidelines/"
+            },
+            {
+              "t": "GISTDA",
+              "sub": "ภาพดาวเทียม สทอภ. (GISTDA)",
+              "href": "https://www.gistda.or.th/"
+            },
+            {
+              "t": "Photo Sphere Viewer",
+              "sub": "ตัวแสดงภาพ 360° · MIT",
+              "href": "https://photo-sphere-viewer.js.org/"
+            },
+            {
+              "t": "Kanit · Material Symbols",
+              "sub": "ฟอนต์ OFL · ไอคอน Apache-2.0",
+              "href": "https://fonts.google.com/"
+            }
+          ]
+        },
+        {
+          "h": "ซอร์สโค้ด",
+          "links": [
+            {
+              "t": "ดูโค้ดบน GitHub",
+              "sub": "IamShika/tk-tour.github.io",
+              "href": "https://github.com/IamShika/tk-tour.github.io",
+              "icon": "code"
+            }
+          ]
+        }
+      ],
+      "thanks": "ขอบคุณที่ใช้แผนที่ของเรา"
+    },
+    "howtoGuide": {
+      "tap": "แตะ",
+      "click": "คลิก",
+      "intro": "หาห้องแล้วเดินไปถึงใน 6 ขั้น",
+      "steps": [
+        {
+          "icon": "search",
+          "h": "ค้นหา",
+          "p": "{tap}ช่องค้นหา แล้วพิมพ์ชื่อห้อง เลขห้อง (เช่น 132) หรือชื่ออาคาร หรือ{tap}ปุ่มหมวด เช่น ห้องน้ำ"
+        },
+        {
+          "icon": "location_on",
+          "h": "ดูว่าอยู่ตึกไหน ชั้นไหน",
+          "p": "{tap}ผลลัพธ์ การ์ดสถานที่จะบอกหมวด อาคาร และชั้นไว้ใต้ชื่อ"
+        },
+        {
+          "icon": "directions",
+          "h": "ขอเส้นทาง",
+          "p": "{tap} เส้นทาง ระบบจะเริ่มจากตำแหน่งของคุณ ถ้าไม่ได้เปิดตำแหน่ง ให้เลือกจุดเริ่มต้นจากรายการ หรือเลือกบนแผนที่"
+        },
+        {
+          "icon": "layers",
+          "h": "บอกชั้นที่คุณอยู่",
+          "p": "GPS รู้ว่าคุณอยู่ตรงไหน แต่ไม่รู้ว่าอยู่ชั้นไหน {tap}ปุ่มชั้นทางขวา (G, 1, 2 …) แล้วเลือกชั้นที่คุณยืนอยู่"
+        },
+        {
+          "icon": "accessible",
+          "h": "ไม่ใช้บันได",
+          "p": "ติ๊ก ไม่ใช้บันได (ลิฟต์เท่านั้น) เมื่อใช้รถเข็นหรือขนของหนัก ห้องที่มีรูปรถเข็นคือห้องสำหรับคนพิการ"
+        },
+        {
+          "icon": "360",
+          "h": "ดูภาพ 360°",
+          "p": "{tap} สตรีทวิว ในการ์ดสถานที่ แล้วลากเพื่อมองรอบตัว"
+        }
+      ],
+      "more_h": "ทำอะไรได้อีก",
+      "more": [
+        {
+          "icon": "bookmark",
+          "p": "บันทึกสถานที่ไว้เปิดเร็วจากเมนู สถานที่ที่บันทึก"
+        },
+        {
+          "icon": "share",
+          "p": "แชร์ลิงก์สถานที่ให้เพื่อน"
+        },
+        {
+          "icon": "edit",
+          "p": "เจอข้อมูลผิด {tap} แนะนำให้แก้ไข ในการ์ดสถานที่"
+        }
+      ],
+      "desk_h": "ใช้บนคอมพิวเตอร์",
+      "desk": [
+        "หมุนลูกกลิ้งเมาส์เพื่อซูม ลากเพื่อเลื่อนแผนที่",
+        "กด Esc เพื่อปิดหน้าต่างหรือการ์ดที่เปิดอยู่"
+      ]
+    },
+    "search_seeAll": "ดูทั้งหมด ({n})",
+    "search_seeLess": "ย่อรายการ",
+    "nav_startDenied": "ปิดการเข้าถึงตำแหน่งอยู่ เลือกจุดเริ่มต้นด้านล่าง หรือเลือกบนแผนที่ (เปิดตำแหน่งได้ในการตั้งค่าเบราว์เซอร์)",
+    "nav_startNoFix": "หาตำแหน่งของคุณไม่ได้ (ในอาคารสัญญาณ GPS อ่อน) เลือกจุดเริ่มต้นเอง",
+    "nav_quickStart": "เริ่มจากอาคาร",
+    "floor_hint": "เลือกชั้นที่คุณอยู่",
+    "settings_advanced": "ขั้นสูง",
+    "accessible_room": "ห้องสำหรับคนพิการ",
+    "pc_directions": "เส้นทาง",
+    "pc_save": "บันทึก",
+    "pc_nearby": "ใกล้เคียง",
+    "pc_360": "สตรีทวิว",
+    "pc_share": "แชร์",
+    "pc_suggest": "แนะนำให้แก้ไข",
+    "pc_overview": "ภาพรวม",
+    "pc_about": "เกี่ยวกับ",
+    "pc_linkCopied": "คัดลอกลิงก์แล้ว",
+    "unit_m": "ม.",
+    "unit_km": "กม."
   },
   "t-th": {
     "searchPlaceholder": "เจ้าใฝ่หาสิ่งใดอยู่หรือ...?",
@@ -255,13 +446,11 @@
     "changingLanguage": "กำลังถ่ายสำเนียง...",
     "points": "จุดตำแหน่ง",
     "aboutTitle": "อันซึ่งเกี่ยวกับ แล ผู้กำเนิด",
-    "aboutContent": "<h3>โครงการแผนที่พระราชวังวิทยา TK Final</h3><p>แผนที่พระราชวังวิทยา มีพิศวงอันงดงามสามารถหันเห็นได้รอบทิศ</p><hr style='margin:20px 0;border:none;border-top:1px solid var(--border);'/><h4>🔗 โครงการอันนี้:</h4><p style='margin:10px 0;'><a href='https://github.com/IamShika/tk-tour.github.io' target='_blank' style='color:var(--accent);text-decoration:none;'>จัดวางบน GitHub</a></p><hr style='margin:20px 0;border:none;border-top:1px solid var(--border);'/><h4>เครื่องมือช่างอันใช้:</h4><ul style='list-style:none;padding:0;'><li style='margin:8px 0;'><a href='https://leafletjs.com/' target='_blank' style='color:var(--accent);text-decoration:none;'>Leaflet</a> - คัมภีร์ผังที่</li><li style='margin:8px 0;'><a href='https://www.openstreetmap.org/' target='_blank' style='color:var(--accent);text-decoration:none;'>OpenStreetMap</a> - ข้อมูลผังที่โลก</li><li style='margin:8px 0;'><a href='https://photo-sphere-viewer.js.org/' target='_blank' style='color:var(--accent);text-decoration:none;'>Photo Sphere Viewer</a> - ตัวแสดงภาพรอบทิศ</li></ul><hr style='margin:20px 0;border:none;border-top:1px solid var(--border);'/><h4>👥 คณะผู้รังสรรค์:</h4><ul style='list-style:none;padding:0;'><li style='margin:8px 0;'>ลูกศิษย์ ม.5/16</li><li style='margin:8px 0;'><a href='https://claude.ai' target='_blank' style='color:var(--accent);text-decoration:none;'>Claude AI, Gemini</a> - จักรกลปัญญาผู้ช่วยเหลือ</li><li style='margin:8px 0;'>ท่าน - ผู้แวะมาเยือน!</li></ul><p style='margin-top:20px;color:var(--muted);font-size:14px;text-align:center;'>รังสรรค์ด้วยความรัก โดย 5/16 + Claude AI, Gemini<br/><span style='color:#ff6b9d;font-size:12px;font-weight:600;'>{{VERSION}}</span></p>",
     "howtoTitle": "ตำราวิธีใช้",
-    "howtoContent": "<h3>การนำพาทาง:</h3><ul><li><strong>ค้นหา:</strong> พิมพ์นามหรือหมายเลขห้องในช่องค้นหา</li><li><strong>ขยายใหญ่:</strong> กลิ้งลูกเมาส์หรือกดปุ่ม +/-</li><li><strong>เลื่อนลอย:</strong> กดค้างแล้วลาก</li><li><strong>ชั้นระดับ:</strong> เลือกปุ่มชั้นเพื่อสลับ</li></ul><h3>ภาพรอบทิศ 360°:</h3><ul><li>คลิกหมุดใดหมุดหนึ่งเพื่อทัศนา</li><li>คลิกเส้นทางสีคราม เพื่อเข้าชมจุดใกล้เคียง</li><li>ลากภายในตัวแสดงภาพ เพื่อมองไปรอบด้าน</li></ul><h3>อุบายดี:</h3><ul><li>กด ESC เพื่อปิดบานใดๆ</li><li>ใช้ช่องค้นหาท่องไปรวดเร็ว</li><li>เปลี่ยนรูปโฉมในการตั้งค่า เพื่อความสบายแก่นัยน์ตา</li></ul>",
     "selectFloor": "เลือกชั้นระดับ",
     "donate": "ถวายทาน",
     "donateTitle": "อุดหนุนโครงการ",
-    "donateContent": "<h3>ขอบพระคุณที่สนพระทัยอุดหนุน!</h3><p>โครงการนี้รังสรรค์โดยลูกศิษย์ ม.5/16 เพื่องานสำคัญอันสุดท้าย</p><div class='donation-methods'><div class='donation-method'><div class='donation-icon'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='24' height='24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M10.665 5.5v8.335m6.7-7.834v7.834m13.39-7.834v7.834m-6.69-7.834l-.005 7.834c-.006 1.939-1.498 3.5-3.35 3.5s-3.346-1.561-3.344-3.5c0 1.939-1.49 3.5-3.344 3.5s-3.345-1.561-3.35-3.5c-.007 1.939-1.499 3.5-3.35 3.5c-.47 0-.917-.1-1.322-.282M37.453 5.5v8.335c0 1.939-1.492 3.5-3.345 3.5s-3.345-1.561-3.349-3.5c-.003 1.939-1.495 3.5-3.348 3.5s-3.345-1.561-3.345-3.5m17.929 3.276a3.2 3.2 0 0 1-1.185.224c-1.853 0-3.345-1.561-3.345-3.5'/><path d='M9.5 5.5h29c2.216 0 4 1.784 4 4v29c0 2.216-1.784 4-4 4h-29c-2.216 0-4-1.784-4-4v-29c0-2.216 1.784-4 4-4'/><path d='M26.34 35.925V22.872h4.367c2.469 0 4.47 1.963 4.47 4.384s-2.001 4.383-4.47 4.383H26.34m4.367.001l4.366 4.281m-13.413.004l-4.419-4.272m.001-8.781c2.448 0 4.418 1.928 4.418 4.324V31.6c0 2.395-1.97 4.324-4.418 4.324h0c-2.448 0-4.419-1.928-4.419-4.324v-4.405c0-2.396 1.97-4.324 4.419-4.324'/></svg></div><h4>TrueMoney / PromptPay</h4><img src='donation/donate.png' alt='QR Code' class='qr-code'/></div><div class='donation-method'><div class='donation-icon'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='24' height='24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M26.5 29.5v-3.75c0-6.075-4.925-11-11-11s-11 4.925-11 11v7.5m22-7.5a8.5 8.5 0 0 1 17 0v7.5'/></svg></div><h4>K-Bank</h4><div class='account-number' onclick='navigator.clipboard.writeText(\"2132399134\");this.querySelector(\".copy-feedback\").style.display=\"block\";setTimeout(()=>this.querySelector(\".copy-feedback\").style.display=\"none\",2000)'><span>2132399134</span><span class='copy-feedback'>คัดลอกแล้วแล้ว!</span></div></div></div><p style='margin-top:20px;'>การอุดหนุนของท่านจักช่วยให้เราพัฒนาต่อไปได้</p><ul><li>ปรับปรุงแต่งโฉม</li><li>เพิ่มภาพรอบทิศเพิ่มขึ้น</li><li>ทำให้ผังที่ทันสมัย</li><li>เพิ่มคุณสมบัติใหม่</li></ul>",
+    "donateContent": "<h3>ขอบพระคุณที่สนพระทัยอุดหนุน!</h3><p>โครงการนี้รังสรรค์โดยลูกศิษย์ ม.5/16 เพื่องานปัจฉิมนิเทศ</p><div class='donation-methods'><div class='donation-method'><div class='donation-icon'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='24' height='24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M10.665 5.5v8.335m6.7-7.834v7.834m13.39-7.834v7.834m-6.69-7.834l-.005 7.834c-.006 1.939-1.498 3.5-3.35 3.5s-3.346-1.561-3.344-3.5c0 1.939-1.49 3.5-3.344 3.5s-3.345-1.561-3.35-3.5c-.007 1.939-1.499 3.5-3.35 3.5c-.47 0-.917-.1-1.322-.282M37.453 5.5v8.335c0 1.939-1.492 3.5-3.345 3.5s-3.345-1.561-3.349-3.5c-.003 1.939-1.495 3.5-3.348 3.5s-3.345-1.561-3.345-3.5m17.929 3.276a3.2 3.2 0 0 1-1.185.224c-1.853 0-3.345-1.561-3.345-3.5'/><path d='M9.5 5.5h29c2.216 0 4 1.784 4 4v29c0 2.216-1.784 4-4 4h-29c-2.216 0-4-1.784-4-4v-29c0-2.216 1.784-4 4-4'/><path d='M26.34 35.925V22.872h4.367c2.469 0 4.47 1.963 4.47 4.384s-2.001 4.383-4.47 4.383H26.34m4.367.001l4.366 4.281m-13.413.004l-4.419-4.272m.001-8.781c2.448 0 4.418 1.928 4.418 4.324V31.6c0 2.395-1.97 4.324-4.418 4.324h0c-2.448 0-4.419-1.928-4.419-4.324v-4.405c0-2.396 1.97-4.324 4.419-4.324'/></svg></div><h4>TrueMoney / PromptPay</h4><img src='donation/donate.png' alt='QR Code' class='qr-code'/></div><div class='donation-method'><div class='donation-icon'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='24' height='24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M26.5 29.5v-3.75c0-6.075-4.925-11-11-11s-11 4.925-11 11v7.5m22-7.5a8.5 8.5 0 0 1 17 0v7.5'/></svg></div><h4>K-Bank</h4><div class='account-number' onclick='navigator.clipboard.writeText(\"2132399134\");this.querySelector(\".copy-feedback\").style.display=\"block\";setTimeout(()=>this.querySelector(\".copy-feedback\").style.display=\"none\",2000)'><span>2132399134</span><span class='copy-feedback'>คัดลอกแล้ว!</span></div></div></div><p style='margin-top:20px;'>การอุดหนุนของท่านจักช่วยให้เราพัฒนาต่อไปได้</p><ul><li>ปรับปรุงแต่งโฉม</li><li>เพิ่มภาพรอบทิศเพิ่มขึ้น</li><li>ทำให้ผังที่ทันสมัย</li><li>เพิ่มคุณสมบัติใหม่</li></ul>",
     "feedback": "ให้คะแนน แล ข้อคิดเห็น",
     "notFound": "หาไม่พบสิ่งที่ต้องการ",
     "searchResults": "ผลการค้นหา",
@@ -324,6 +513,10 @@
     "cafeteria": "โรงอาหาร",
     "dormitory": "หอพักอาศัย",
     "lab": "หอทดลอง",
+    "restroom": "ห้องสุขา",
+    "classroom": "ห้องเรียน",
+    "office": "ห้องทำการ",
+    "poi": "จุดสนใจ",
     "other": "อื่นๆ",
     "nav_directions": "เส้นทางเดิน",
     "nav_from": "จาก",
@@ -334,9 +527,10 @@
     "nav_searchStart": "สืบหาจุดเริ่มต้น...",
     "nav_getRoute": "ดูเส้นทางเดิน",
     "nav_swap": "สลับจุดเริ่มและปลายทาง",
-    "nav_avoidStairs": "เลี่ยงบันได",
+    "nav_avoidStairs": "ไม่ใช้บันได (ลิฟต์เท่านั้น)",
     "nav_start": "เริ่ม",
     "nav_end": "หยุดการนำพา",
+    "nav_cancelPreview": "ยกเลิกเส้นทาง",
     "nav_close": "ปิด",
     "nav_pickPrompt": "แตะบนผังที่เพื่อเลือกที่",
     "nav_head": "มุ่งหน้าไปทิศ{dir}",
@@ -369,7 +563,45 @@
     "nav_km": "กม.",
     "nav_min": "นาที",
     "nav_floorShort": "ชั้น {floor}",
-    "nav_approx": "เส้นทางโดยคร่าว — ยังไร้ข้อมูลทางเดินแถบนี้",
+    "nav_approx": "เส้นทางโดยประมาณ: ในอาคารยังไม่มีแผนที่ทางเดิน เดินไปที่บันไดหรือลิฟต์ตามเส้นประ",
+    "nav_inBuilding": "ท่านอยู่ที่ {name} · ชั้น {floor}",
+    "nav_inBuildingOnly": "ท่านอยู่ที่ {name}",
+    "nav_liftOnly": "ลิฟต์เท่านั้น",
+    "pano_load_error": "โหลดภาพ 360° ไม่ได้ ลองใหม่อีกครั้งน้า",
+    "pano_loading": "กำลังโหลดตัวดู 360°…",
+    "gate_word": "ประตู",
+    "nav_approx_out": "ยังไม่มีทางเดินออกจากจุดนี้ เดินตามเส้นประไปทางเดินที่ใกล้ที่สุด แล้วตามเส้นทางต่อ",
+    "nav_approx_near": "ไม่มีทางเดินเข้าไปถึงปลายทาง เดินตามเส้นทางไปจุดที่ใกล้ที่สุด แล้วตามเส้นประต่อ",
+    "stairs_word": "บันได",
+    "lift_word": "ลิฟต์",
+    "floors_served": "ชั้น {from}–{to}",
+    "building_word": "อาคาร",
+    "floors_word": "ชั้น",
+    "nav_headTo": "เดินไปยัง{to}",
+    "nav_theLift": "ลิฟต์",
+    "nav_theStairs": "บันได",
+    "nav_headDest": "มุ่งหน้าไป {name} ทางทิศ{dir}",
+    "search_noResultsHelp": "ลองพิมพ์เลขห้อง (เช่น 132) ชื่ออาคาร (เช่น อาคาร 3) หรือหมวด เช่น โรงอาหาร",
+    "aria_gps": "ที่ตั้งแห่งตัวท่าน",
+    "aria_directions": "เส้นทางสัญจร",
+    "aria_compass": "เข็มทิศ: แตะเพื่อหันไปทางทิศเหนือ",
+    "aria_layers": "เปลี่ยนชั้นแผนที่",
+    "aria_search": "ค้นหาสถานที่",
+    "aria_clear": "ล้างคำค้น",
+    "aria_menu": "เปิดสารบัญ",
+    "aria_floor": "เลือกชั้น ตอนนี้ชั้น {floor}",
+    "layer_map": "แผนที่",
+    "layer_satellite": "ดาวเทียม",
+    "satellite_failed": "โหลดภาพดาวเทียมไม่ได้ จึงกลับไปใช้แผนที่ปกติ",
+    "savedPlaces": "สถานที่บันทึกไว้",
+    "noSavedPlaces": "ยังไม่มีสถานที่ที่บันทึกไว้",
+    "where_chip": "{name} · ชั้น {floor}",
+    "where_chip_aria": "ท่านอยู่ที่ {name} ชั้น {floor} แตะเพื่อเลือกชั้น",
+    "where_chip_ask": "{name} · ท่านอยู่ชั้นไหน?",
+    "where_chip_ask_aria": "ท่านอยู่ที่ {name} แตะเพื่อเลือกชั้นที่ท่านอยู่",
+    "nav_floorEmpty": "ชั้นนี้ยังไร้ข้อมูลเส้นทาง",
+    "nav_showFloor": "ดูชั้น {floor}",
+    "nav_noLiftInBuilding": "ยังไร้บันไดหรือลิฟต์ของตึกนี้ในแผนที่ ใช้จุดใกล้สุดแทน",
     "nav_noRoute": "หาเส้นทางมิได้",
     "nav_noRouteFloor": "ต่อชั้น {a} กับชั้น {b} มิได้ — ยังไร้ข้อมูลบันไดหรือลิฟต์",
     "nav_noAccessible": "หาเส้นทางที่มิต้องใช้บันไดมิได้",
@@ -408,8 +640,158 @@
     "nav_collapse": "ย่อ",
     "nav_expand": "ขยาย",
     "bar_saved": "อันซึ่งจารึกไว้",
-    "bar_info": "ข่าวสาร",
-    "compass_label": "เข็มทิศ: แตะเพื่อหันสู่อุดร"
+    "bar_info": "ตำราวิธีใช้",
+    "compass_label": "เข็มทิศ: แตะเพื่อหันสู่อุดร",
+    "aboutInfo": {
+      "name": "Project Absolute TK Map",
+      "tagline": "ผังที่นำพาทางในโรงเรียนธรรมศาสตร์คลองหลวงวิทยาคม สืบหาห้อง ทราบว่าอยู่ตึกใด ชั้นใด แล้วเดินไปถึงหน้าห้อง",
+      "version": "ฉบับ",
+      "sections": [
+        {
+          "h": "ข้อมูลผังที่",
+          "p": "ข้อมูลห้อง ชั้น แลทางเดิน ลูกศิษย์ ม.5/16 สำรวจแลวาดเอง บางแห่งอาจยังคลาดเคลื่อน หากพบสิ่งผิด โปรดแจ้งแก่เรา",
+          "links": [
+            {
+              "t": "แจ้งข้อมูลผิด",
+              "sub": "ใบแจ้งข้อเสนอแนะ",
+              "href": "https://forms.gle/o3W4wVamF4PA1AFy9",
+              "icon": "flag"
+            }
+          ]
+        },
+        {
+          "h": "ความลับส่วนตัว",
+          "p": "ที่ตั้งของท่านใช้บนเครื่องนี้เพื่อนำพาทางเท่านั้น มิได้ส่งไปที่ใดแลมิได้เก็บไว้ ที่หมายอันบันทึกแลประวัติการสืบหาเก็บอยู่ในเบราว์เซอร์นี้"
+        },
+        {
+          "h": "คณะผู้รังสรรค์",
+          "p": "ลูกศิษย์ชั้น ม.5/16 โรงเรียนธรรมศาสตร์คลองหลวงวิทยาคม เขียนโค้ดร่วมกับจักรกลปัญญา: Claude (Anthropic) แล Gemini (Google)"
+        },
+        {
+          "h": "แหล่งข้อมูลแลเครื่องมือช่าง",
+          "links": [
+            {
+              "t": "MapLibre GL JS",
+              "sub": "ตัวแสดงผังที่ · BSD-3-Clause",
+              "href": "https://maplibre.org/"
+            },
+            {
+              "t": "OpenStreetMap",
+              "sub": "© ผู้ร่วมพัฒนา OpenStreetMap · ODbL",
+              "href": "https://www.openstreetmap.org/copyright"
+            },
+            {
+              "t": "Google",
+              "sub": "ผังที่แลภาพดาวเทียม © Google",
+              "href": "https://www.google.com/permissions/geoguidelines/"
+            },
+            {
+              "t": "GISTDA",
+              "sub": "ภาพดาวเทียม สทอภ. (GISTDA)",
+              "href": "https://www.gistda.or.th/"
+            },
+            {
+              "t": "Photo Sphere Viewer",
+              "sub": "ตัวแสดงภาพรอบทิศ · MIT",
+              "href": "https://photo-sphere-viewer.js.org/"
+            },
+            {
+              "t": "Kanit · Material Symbols",
+              "sub": "อักษร OFL · ไอคอน Apache-2.0",
+              "href": "https://fonts.google.com/"
+            }
+          ]
+        },
+        {
+          "h": "ต้นฉบับโค้ด",
+          "links": [
+            {
+              "t": "ชมโค้ดบน GitHub",
+              "sub": "IamShika/tk-tour.github.io",
+              "href": "https://github.com/IamShika/tk-tour.github.io",
+              "icon": "code"
+            }
+          ]
+        }
+      ],
+      "thanks": "ขอบพระคุณที่แวะมาใช้ผังที่ของเรา"
+    },
+    "howtoGuide": {
+      "tap": "แตะ",
+      "click": "คลิก",
+      "intro": "หาห้องแล้วเดินไปถึงในหกขั้น",
+      "steps": [
+        {
+          "icon": "search",
+          "h": "สืบหา",
+          "p": "{tap}ช่องสืบหา แล้วพิมพ์นามห้อง เลขห้อง (เช่น 132) หรือนามอาคาร หรือ{tap}ปุ่มหมวด เช่น ห้องสุขา"
+        },
+        {
+          "icon": "location_on",
+          "h": "ทราบว่าอยู่ตึกใด ชั้นใด",
+          "p": "{tap}ผลที่พบ บัตรที่หมายจะบอกหมวด อาคาร แลชั้นไว้ใต้นาม"
+        },
+        {
+          "icon": "directions",
+          "h": "ขอทางไป",
+          "p": "{tap} เส้นทางเดิน ระบบจะเริ่มจากที่ตั้งของท่าน หากมิได้เปิดที่ตั้ง โปรดเลือกจุดเริ่มต้นจากรายการ หรือเลือกบนผังที่"
+        },
+        {
+          "icon": "layers",
+          "h": "บอกชั้นที่ท่านอยู่",
+          "p": "ดาวเทียมทราบว่าท่านอยู่ตรงใด แต่มิทราบชั้น {tap}ปุ่มชั้นทางขวา (G, 1, 2 …) แล้วเลือกชั้นที่ท่านยืนอยู่"
+        },
+        {
+          "icon": "accessible",
+          "h": "มิใช้บันได",
+          "p": "ติ๊ก มิใช้บันได (ลิฟต์เท่านั้น) เมื่อใช้รถเข็นหรือขนของหนัก ห้องที่มีรูปรถเข็นคือห้องสำหรับผู้พิการ"
+        },
+        {
+          "icon": "360",
+          "h": "ชมภาพรอบทิศ",
+          "p": "{tap} สตรีทวิว ในบัตรที่หมาย แล้วลากเพื่อมองรอบกาย"
+        }
+      ],
+      "more_h": "ทำสิ่งใดได้อีก",
+      "more": [
+        {
+          "icon": "bookmark",
+          "p": "บันทึกที่หมายไว้เปิดเร็วจากเมนู"
+        },
+        {
+          "icon": "share",
+          "p": "ส่งลิงก์ที่หมายแก่สหาย"
+        },
+        {
+          "icon": "edit",
+          "p": "พบข้อมูลผิด {tap} แนะนำให้แก้ไข ในบัตรที่หมาย"
+        }
+      ],
+      "desk_h": "ใช้บนเครื่องคำนวณ",
+      "desk": [
+        "หมุนลูกกลิ้งเมาส์เพื่อขยาย ลากเพื่อเลื่อนผังที่",
+        "กด Esc เพื่อปิดบานที่เปิดอยู่"
+      ]
+    },
+    "search_seeAll": "ดูทั้งสิ้น ({n})",
+    "search_seeLess": "ย่อรายการ",
+    "nav_startDenied": "ท่านปิดการเข้าถึงที่ตั้งอยู่ โปรดเลือกจุดเริ่มต้นด้านล่าง หรือเลือกบนผังที่",
+    "nav_startNoFix": "สืบหาที่ตั้งของท่านมิได้ (ในอาคารสัญญาณอ่อน) โปรดเลือกจุดเริ่มต้นเอง",
+    "nav_quickStart": "เริ่มจากอาคาร",
+    "floor_hint": "เลือกชั้นที่ท่านอยู่",
+    "settings_advanced": "ขั้นสูง",
+    "accessible_room": "ห้องสำหรับผู้พิการ",
+    "pc_directions": "เส้นทางเดิน",
+    "pc_save": "บันทึก",
+    "pc_nearby": "ใกล้เคียง",
+    "pc_360": "สตรีทวิว",
+    "pc_share": "แบ่งปัน",
+    "pc_suggest": "แนะนำให้แก้ไข",
+    "pc_overview": "ภาพรวม",
+    "pc_about": "อันเกี่ยวกับ",
+    "pc_linkCopied": "คัดลอกลิงก์แล้ว",
+    "unit_m": "เมตร",
+    "unit_km": "กิโลเมตร"
   },
   "en": {
     "searchPlaceholder": "Search room name or number...",
@@ -461,13 +843,11 @@
     "changingLanguage": "Changing Language...",
     "points": "points",
     "aboutTitle": "About / Credits",
-    "aboutContent": "<h3>Project Absolute TK Map</h3><p>An interactive school map with 360° street view functionality.</p><hr style='margin:20px 0;border:none;border-top:1px solid var(--border);'/><h4>🔗 This Project:</h4><p style='margin:10px 0;'><a href='https://github.com/IamShika/tk-tour.github.io' target='_blank' style='color:var(--accent);text-decoration:none;'>Hosted on GitHub</a></p><hr style='margin:20px 0;border:none;border-top:1px solid var(--border);'/><h4>Built With:</h4><ul style='list-style:none;padding:0;'><li style='margin:8px 0;'><a href='https://leafletjs.com/' target='_blank' style='color:var(--accent);text-decoration:none;'>Leaflet</a> - Map library</li><li style='margin:8px 0;'><a href='https://www.openstreetmap.org/' target='_blank' style='color:var(--accent);text-decoration:none;'>OpenStreetMap</a> - Map data</li><li style='margin:8px 0;'><a href='https://photo-sphere-viewer.js.org/' target='_blank' style='color:var(--accent);text-decoration:none;'>Photo Sphere Viewer</a> - 360° viewer</li></ul><hr style='margin:20px 0;border:none;border-top:1px solid var(--border);'/><h4>👥 Team:</h4><ul style='list-style:none;padding:0;'><li style='margin:8px 0;'>Grade 11/16 Students</li><li style='margin:8px 0;'><a href='https://claude.ai' target='_blank' style='color:var(--accent);text-decoration:none;'>Claude AI, Gemini</a> - AI development assistant</li><li style='margin:8px 0;'>You - for using this website!</li></ul><p style='margin-top:20px;color:var(--muted);font-size:14px;text-align:center;'>Made with by 5/16 + Claude AI, Gemini<br/><span style='color:#ff6b9d;font-size:12px;font-weight:600;'>{{VERSION}}</span></p>",
     "howtoTitle": "How to Use",
-    "howtoContent": "<h3>Navigation:</h3><ul><li><strong>Search:</strong> Type room name or number in the search box</li><li><strong>Zoom:</strong> Use mouse wheel or +/- buttons</li><li><strong>Pan:</strong> Click and drag the map</li><li><strong>Floor:</strong> Use the floor selector button to switch between floors</li></ul><h3>360° Views:</h3><ul><li>Click on any pin marker to view location</li><li>Click the blue path to view nearest 360° location</li><li>Drag inside the 360° viewer to look around</li></ul><h3>Tips:</h3><ul><li>Press ESC to close any open panel</li><li>Use the search bar for quick navigation</li><li>Change theme in settings for comfortable viewing</li></ul>",
     "selectFloor": "Select Floor",
     "donate": "Donate",
     "donateTitle": "Support This Project",
-    "donateContent": "<h3>Thank you for your interest!</h3><p>This project is developed by Grade 11/16 students for our final school project.</p><div class='donation-methods'><div class='donation-method'><div class='donation-icon'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='24' height='24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M10.665 5.5v8.335m6.7-7.834v7.834m13.39-7.834v7.834m-6.69-7.834l-.005 7.834c-.006 1.939-1.498 3.5-3.35 3.5s-3.346-1.561-3.344-3.5c0 1.939-1.49 3.5-3.344 3.5s-3.345-1.561-3.35-3.5c-.007 1.939-1.499 3.5-3.35 3.5c-.47 0-.917-.1-1.322-.282M37.453 5.5v8.335c0 1.939-1.492 3.5-3.345 3.5s-3.345-1.561-3.349-3.5c-.003 1.939-1.495 3.5-3.348 3.5s-3.345-1.561-3.345-3.5m17.929 3.276a3.2 3.2 0 0 1-1.185.224c-1.853 0-3.345-1.561-3.345-3.5'/><path d='M9.5 5.5h29c2.216 0 4 1.784 4 4v29c0 2.216-1.784 4-4 4h-29c-2.216 0-4-1.784-4-4v-29c0-2.216 1.784-4 4-4'/><path d='M26.34 35.925V22.872h4.367c2.469 0 4.47 1.963 4.47 4.384s-2.001 4.383-4.47 4.383H26.34m4.367.001l4.366 4.281m-13.413.004l-4.419-4.272m.001-8.781c2.448 0 4.418 1.928 4.418 4.324V31.6c0 2.395-1.97 4.324-4.418 4.324h0c-2.448 0-4.419-1.928-4.419-4.324v-4.405c0-2.396 1.97-4.324 4.419-4.324'/></svg></div><h4>TrueMoney / PromptPay</h4><img src='donation/donate.png' alt='QR Code' class='qr-code'/></div><div class='donation-method'><div class='donation-icon'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='24' height='24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M26.5 29.5v-3.75c0-6.075-4.925-11-11-11s-11 4.925-11 11v7.5m22-7.5a8.5 8.5 0 0 1 17 0v7.5'/></svg></div><h4>K-Bank</h4><div class='account-number' onclick='navigator.clipboard.writeText(\"2132399134\");this.querySelector(\".copy-feedback\").style.display=\"block\";setTimeout(()=>this.querySelector(\".copy-feedback\").style.display=\"none\",2000)'><span>2132399134</span><span class='copy-feedback'>Copied!</span></div></div></div><p style='margin-top:20px;'>Your support will help us continue developing this project:</p><ul><li>Improve design and UI</li><li>Add more 360° imagery</li><li>Keep maps up to date</li><li>Add new features</li></ul>",
+    "donateContent": "<h3>Thank you for your interest!</h3><p>Made by class M.5/16 (Grade 11) students for our graduation farewell event.</p><div class='donation-methods'><div class='donation-method'><div class='donation-icon'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='24' height='24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M10.665 5.5v8.335m6.7-7.834v7.834m13.39-7.834v7.834m-6.69-7.834l-.005 7.834c-.006 1.939-1.498 3.5-3.35 3.5s-3.346-1.561-3.344-3.5c0 1.939-1.49 3.5-3.344 3.5s-3.345-1.561-3.35-3.5c-.007 1.939-1.499 3.5-3.35 3.5c-.47 0-.917-.1-1.322-.282M37.453 5.5v8.335c0 1.939-1.492 3.5-3.345 3.5s-3.345-1.561-3.349-3.5c-.003 1.939-1.495 3.5-3.348 3.5s-3.345-1.561-3.345-3.5m17.929 3.276a3.2 3.2 0 0 1-1.185.224c-1.853 0-3.345-1.561-3.345-3.5'/><path d='M9.5 5.5h29c2.216 0 4 1.784 4 4v29c0 2.216-1.784 4-4 4h-29c-2.216 0-4-1.784-4-4v-29c0-2.216 1.784-4 4-4'/><path d='M26.34 35.925V22.872h4.367c2.469 0 4.47 1.963 4.47 4.384s-2.001 4.383-4.47 4.383H26.34m4.367.001l4.366 4.281m-13.413.004l-4.419-4.272m.001-8.781c2.448 0 4.418 1.928 4.418 4.324V31.6c0 2.395-1.97 4.324-4.418 4.324h0c-2.448 0-4.419-1.928-4.419-4.324v-4.405c0-2.396 1.97-4.324 4.419-4.324'/></svg></div><h4>TrueMoney / PromptPay</h4><img src='donation/donate.png' alt='QR Code' class='qr-code'/></div><div class='donation-method'><div class='donation-icon'><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' width='24' height='24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M26.5 29.5v-3.75c0-6.075-4.925-11-11-11s-11 4.925-11 11v7.5m22-7.5a8.5 8.5 0 0 1 17 0v7.5'/></svg></div><h4>K-Bank</h4><div class='account-number' onclick='navigator.clipboard.writeText(\"2132399134\");this.querySelector(\".copy-feedback\").style.display=\"block\";setTimeout(()=>this.querySelector(\".copy-feedback\").style.display=\"none\",2000)'><span>2132399134</span><span class='copy-feedback'>Copied!</span></div></div></div><p style='margin-top:20px;'>Your support will help us continue developing this project:</p><ul><li>Improve design and UI</li><li>Add more 360° imagery</li><li>Keep maps up to date</li><li>Add new features</li></ul>",
     "feedback": "Rate & Feedback",
     "notFound": "Not found",
     "searchResults": "Search Results",
@@ -530,6 +910,10 @@
     "cafeteria": "Cafeteria",
     "dormitory": "Dormitory",
     "lab": "Laboratory",
+    "restroom": "Restroom",
+    "classroom": "Classroom",
+    "office": "Office",
+    "poi": "Point of interest",
     "other": "Other",
     "nav_directions": "Directions",
     "nav_from": "From",
@@ -540,9 +924,10 @@
     "nav_searchStart": "Search start point...",
     "nav_getRoute": "Get route",
     "nav_swap": "Swap start and destination",
-    "nav_avoidStairs": "Avoid stairs",
+    "nav_avoidStairs": "Avoid stairs (lift only)",
     "nav_start": "Start",
     "nav_end": "End navigation",
+    "nav_cancelPreview": "Cancel route",
     "nav_close": "Close",
     "nav_pickPrompt": "Tap the map to choose a point",
     "nav_head": "Head {dir}",
@@ -575,7 +960,45 @@
     "nav_km": "km",
     "nav_min": "min",
     "nav_floorShort": "Floor {floor}",
-    "nav_approx": "Approximate route — no walkway data here yet",
+    "nav_approx": "Approximate: no indoor walkways are mapped here. Follow the dashed line to the stairs or lift",
+    "nav_inBuilding": "You are in {name} · Floor {floor}",
+    "nav_inBuildingOnly": "You are in {name}",
+    "nav_liftOnly": "Lift only",
+    "pano_load_error": "Could not load the 360° photo. Try again.",
+    "pano_loading": "Loading 360° viewer…",
+    "gate_word": "Gate",
+    "nav_approx_out": "Approximate: no mapped way out of here. Follow the dashed line to the nearest path, then the route.",
+    "nav_approx_near": "Approximate: no mapped way into the destination. Follow the route to the nearest point, then the dashed line.",
+    "stairs_word": "Stairs",
+    "lift_word": "Lift",
+    "floors_served": "Floors {from}–{to}",
+    "building_word": "Building",
+    "floors_word": "floors",
+    "nav_headTo": "Walk to the {to}",
+    "nav_theLift": "lift",
+    "nav_theStairs": "stairs",
+    "nav_headDest": "Head for {name}, to the {dir}",
+    "search_noResultsHelp": "Try a room number (132), a building (Building 3) or a place like the canteen",
+    "aria_gps": "My location",
+    "aria_directions": "Directions",
+    "aria_compass": "Compass: tap to face north",
+    "aria_layers": "Switch map layers",
+    "aria_search": "Search places",
+    "aria_clear": "Clear search",
+    "aria_menu": "Open menu",
+    "aria_floor": "Floor selector, current floor {floor}",
+    "layer_map": "Map",
+    "layer_satellite": "Satellite",
+    "satellite_failed": "Satellite imagery could not load, so the normal map is shown.",
+    "savedPlaces": "Saved Places",
+    "noSavedPlaces": "No places saved yet.",
+    "where_chip": "{name} · Floor {floor}",
+    "where_chip_aria": "You are in {name}, floor {floor}. Tap to choose a floor",
+    "where_chip_ask": "{name} · Which floor?",
+    "where_chip_ask_aria": "You are in {name}. Tap to say which floor you are on",
+    "nav_floorEmpty": "No route data on this floor yet",
+    "nav_showFloor": "Show floor {floor}",
+    "nav_noLiftInBuilding": "No stairs or lift mapped in this building yet, using the nearest one",
     "nav_noRoute": "No route found",
     "nav_noRouteFloor": "Can't connect floor {a} to floor {b} — no stairs or lift mapped",
     "nav_noAccessible": "No step-free route found",
@@ -614,7 +1037,157 @@
     "nav_collapse": "Collapse",
     "nav_expand": "Expand",
     "bar_saved": "Saved",
-    "bar_info": "Info",
-    "compass_label": "Compass: tap to face north"
+    "bar_info": "Help",
+    "compass_label": "Compass: tap to face north",
+    "aboutInfo": {
+      "name": "Project Absolute TK Map",
+      "tagline": "Wayfinding map for Thammasat Khlong Luang Wittayakom School. Find a room, see its building and floor, and walk to the door.",
+      "version": "Version",
+      "sections": [
+        {
+          "h": "Map data",
+          "p": "Rooms, floors and walkways were surveyed and drawn by class M.5/16 students. Some spots may still be off. If you find a mistake, tell us.",
+          "links": [
+            {
+              "t": "Report wrong data",
+              "sub": "Feedback form",
+              "href": "https://forms.gle/o3W4wVamF4PA1AFy9",
+              "icon": "flag"
+            }
+          ]
+        },
+        {
+          "h": "Privacy",
+          "p": "Your location is used on this device for directions only. It is never sent anywhere or stored. Saved places and search history stay in this browser."
+        },
+        {
+          "h": "Made by",
+          "p": "Class M.5/16 (Grade 11) students, Thammasat Khlong Luang Wittayakom School. Coded with AI assistants Claude (Anthropic) and Gemini (Google)."
+        },
+        {
+          "h": "Data and software",
+          "links": [
+            {
+              "t": "MapLibre GL JS",
+              "sub": "Map renderer · BSD-3-Clause",
+              "href": "https://maplibre.org/"
+            },
+            {
+              "t": "OpenStreetMap",
+              "sub": "© OpenStreetMap contributors · ODbL",
+              "href": "https://www.openstreetmap.org/copyright"
+            },
+            {
+              "t": "Google",
+              "sub": "Map and satellite imagery © Google",
+              "href": "https://www.google.com/permissions/geoguidelines/"
+            },
+            {
+              "t": "GISTDA",
+              "sub": "Satellite imagery by GISTDA",
+              "href": "https://www.gistda.or.th/"
+            },
+            {
+              "t": "Photo Sphere Viewer",
+              "sub": "360° photo viewer · MIT",
+              "href": "https://photo-sphere-viewer.js.org/"
+            },
+            {
+              "t": "Kanit · Material Symbols",
+              "sub": "Font OFL · Icons Apache-2.0",
+              "href": "https://fonts.google.com/"
+            }
+          ]
+        },
+        {
+          "h": "Source code",
+          "links": [
+            {
+              "t": "View the code on GitHub",
+              "sub": "IamShika/tk-tour.github.io",
+              "href": "https://github.com/IamShika/tk-tour.github.io",
+              "icon": "code"
+            }
+          ]
+        }
+      ],
+      "thanks": "Thanks for using our map"
+    },
+    "howtoGuide": {
+      "tap": "Tap",
+      "click": "Click",
+      "intro": "Find a room and walk there in 6 steps",
+      "steps": [
+        {
+          "icon": "search",
+          "h": "Search",
+          "p": "{tap} the search box and type a room name, a room number (e.g. 132) or a building, or {tapl} a category such as Restroom."
+        },
+        {
+          "icon": "location_on",
+          "h": "See the building and floor",
+          "p": "{tap} a result. The place card shows its category, building and floor under the name."
+        },
+        {
+          "icon": "directions",
+          "h": "Get directions",
+          "p": "{tap} Directions. The route starts from your location. If location is off, choose a start point from the list or on the map."
+        },
+        {
+          "icon": "layers",
+          "h": "Tell it your floor",
+          "p": "GPS knows where you are, not which floor. {tap} the floor button on the right (G, 1, 2 …) and choose the floor you are on."
+        },
+        {
+          "icon": "accessible",
+          "h": "Avoid stairs",
+          "p": "Tick Avoid stairs (lift only) for a wheelchair or heavy loads. Rooms with the wheelchair icon are accessible rooms."
+        },
+        {
+          "icon": "360",
+          "h": "Look around in 360°",
+          "p": "{tap} Street View in the place card, then drag to look around."
+        }
+      ],
+      "more_h": "More you can do",
+      "more": [
+        {
+          "icon": "bookmark",
+          "p": "Save places and open them from Saved places in the menu."
+        },
+        {
+          "icon": "share",
+          "p": "Share a place link with a friend."
+        },
+        {
+          "icon": "edit",
+          "p": "Found a mistake? {tap} Suggest an edit in the place card."
+        }
+      ],
+      "desk_h": "On a computer",
+      "desk": [
+        "Scroll the mouse wheel to zoom, drag to move the map.",
+        "Press Esc to close the open window or card."
+      ]
+    },
+    "search_seeAll": "See all ({n})",
+    "search_seeLess": "Show fewer",
+    "nav_startDenied": "Location is off. Choose a start point below or on the map (you can turn location on in browser settings).",
+    "nav_startNoFix": "Couldn't find your location (GPS is weak indoors). Choose a start point.",
+    "nav_quickStart": "Start from a building",
+    "floor_hint": "Choose the floor you're on",
+    "settings_advanced": "Advanced",
+    "accessible_room": "Accessible room",
+    "pc_directions": "Directions",
+    "pc_save": "Save",
+    "pc_nearby": "Nearby",
+    "pc_360": "Street View",
+    "pc_share": "Share",
+    "pc_suggest": "Suggest an edit",
+    "pc_overview": "Overview",
+    "pc_about": "About",
+    "pc_linkCopied": "Link copied",
+    "unit_m": "m",
+    "unit_km": "km"
   }
 }

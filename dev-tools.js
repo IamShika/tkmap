@@ -17,7 +17,7 @@ class DevTools {
     this.container = container;
     
     this.isVisible = false;
-    this.activeTab = 'buildings';
+    this.activeTab = 'pins';
     
     const safeParse = (key) => {
       try {
@@ -47,12 +47,14 @@ class DevTools {
       currentPinIndex: -1,
       placingPinMode: false,
       savedPins: [], // Loaded from server (data/pins.json)
+      photoFiles: null,       // files found in images/streetview (from the server)
+      photoSort: 'name',
+      ticked: new Set(),      // photos ticked for "place along a walk"
+      snapOn: true,           // snap new pins onto the walkway network
+      placingPhoto: null,     // {image, busy}: a photo that is already in the folder is waiting for a click
+      photoQueue: [],         // photos still to place after the current one
+      routePick: null,        // "place ticked photos along a walk" in progress
       
-      // Pathways
-      pathPoints: [],
-      pathMarkers: [],
-      pathPolylineId: null,
-      savedPaths: safeParse('dev_paths'),
       
       // Places
       placePoints: [],
@@ -66,8 +68,7 @@ class DevTools {
     
     // Render initial saved data
     this.renderSavedBuildings();
-    this.loadPinsFromServer(); // Load pins from server instead of localStorage
-    this.renderSavedPaths();
+    this.loadPinsFromServer().then(() => this.loadPhotoLibrary()); // Load pins from server instead of localStorage
     this.renderSavedPlaces();
     this.updateTabBadges();
   }
@@ -92,17 +93,16 @@ class DevTools {
           </div>
           
           <div class="dev-rail-nav">
-            <button class="dev-rail-btn active" data-tab="buildings" title="Buildings">
+            <button class="dev-rail-btn" data-tab="buildings" title="Buildings">
               <i class="fa-solid fa-building"></i>
               <span class="dev-rail-badge" id="railBadgeBuildings"></span>
             </button>
-            <button class="dev-rail-btn" data-tab="pins" title="360° Pins">
+            <button class="dev-rail-btn active" data-tab="pins" title="360° Pins">
               <i class="fa-solid fa-map-pin"></i>
               <span class="dev-rail-badge" id="railBadgePins"></span>
             </button>
-            <button class="dev-rail-btn" data-tab="paths" title="Walkways &amp; routes">
+            <button class="dev-rail-btn" data-tab="paths" title="Walkways">
               <i class="fa-solid fa-route"></i>
-              <span class="dev-rail-badge" id="railBadgePaths"></span>
             </button>
             <button class="dev-rail-btn" data-tab="places" title="Places">
               <i class="fa-solid fa-map-location-dot"></i>
@@ -128,7 +128,7 @@ class DevTools {
           <!-- Header -->
           <div class="dev-header" id="devPanelHeader">
             <div class="dev-header-title">
-              <span class="dev-header-label" id="devHeaderLabel">BUILDINGS</span>
+              <span class="dev-header-label" id="devHeaderLabel">360° PINS</span>
               <span class="dev-shortcut-hint">Ctrl+Shift+X</span>
             </div>
             <div class="dev-header-actions">
@@ -147,7 +147,7 @@ class DevTools {
           <!-- Content Area -->
           <div class="dev-content" id="devBody">
             <!-- Buildings Tab -->
-            <div class="dev-section" id="tab-buildings">
+            <div class="dev-section" id="tab-buildings" style="display:none;">
               <!-- Step Guide Card -->
               <div class="dev-card dev-step-guide">
                 <div class="step-indicator">
@@ -165,6 +165,15 @@ class DevTools {
                 <div class="dev-card-row">
                   <label>Building Name</label>
                   <input type="text" id="bldgName" class="dev-input" placeholder="e.g. Science Building">
+                </div>
+                <div class="dev-card-row">
+                  <label>Height <span class="dev-label-hint">real height in metres</span></label>
+                  <div class="dev-height-row">
+                    <input type="number" id="bldgHeight" class="dev-input" value="12" min="1" max="400" step="0.5" inputmode="decimal">
+                    <span class="dev-unit">m</span>
+                    <span class="dev-height-floors" id="bldgHeightFloors">≈ 3 floors</span>
+                  </div>
+                  <input type="range" id="bldgHeightSlider" class="dev-height-slider" min="3" max="60" step="0.5" value="12" aria-label="Building height in metres">
                 </div>
                 <div class="dev-card-row">
                   <label>Fill Color</label>
@@ -201,7 +210,7 @@ class DevTools {
             </div>
             
             <!-- Pins Tab -->
-            <div class="dev-section" id="tab-pins" style="display:none;">
+            <div class="dev-section" id="tab-pins">
               <div class="dev-card dev-step-guide">
                 <div class="step-indicator">
                   <div class="step-dot active" data-step="1">1</div>
@@ -210,16 +219,42 @@ class DevTools {
                   <div class="step-line"></div>
                   <div class="step-dot" data-step="3">3</div>
                 </div>
-                <p class="step-text" id="pinStepText">Drop or browse 360° images to begin</p>
+                <p class="step-text" id="pinStepText">Pick a waiting photo (or drop new ones), then click where you stood</p>
+              </div>
+
+              <!-- Photos already in images/streetview that have no spot on the map yet -->
+              <div class="dev-card dev-photo-card" id="photoCard">
+                <div class="dev-photo-head">
+                  <div class="dev-photo-title"><i class="fa-solid fa-images"></i><b>Photos waiting for a spot</b><span class="dev-count-badge" id="countWaiting">0</span></div>
+                  <button class="dev-btn-mini" id="btnPhotoRefresh" title="Re-check the images/streetview folder"><i class="fa-solid fa-rotate"></i></button>
+                </div>
+                <p class="dev-photo-help" id="photoHelp">Checking the images/streetview folder…</p>
+                <div class="dev-photo-tools" id="photoTools" style="display:none;">
+                  <div class="dev-seg" role="group" aria-label="Order">
+                    <button class="active" data-sort="name">By name</button><button data-sort="time">By time taken</button>
+                  </div>
+                  <label class="dev-snap"><input type="checkbox" id="snapToggle" checked><span>Snap to walkway</span></label>
+                </div>
+                <div class="dev-photo-list" id="photoList"></div>
+                <div class="dev-photo-actions" id="photoActions" style="display:none;">
+                  <button class="dev-btn primary" id="btnPlaceAll"><i class="fa-solid fa-crosshairs"></i> Place them one by one</button>
+                  <button class="dev-btn ghost" id="btnPlaceRoute" title="Tick 2 or more photos, then click the start and the end of the walk"><i class="fa-solid fa-route"></i> Place ticked along a walk</button>
+                </div>
+              </div>
+
+              <!-- Pins whose photo file is not where pins.json says it is (the usual reason a picture does not load online) -->
+              <div class="dev-card dev-missing-card" id="missingCard" style="display:none;">
+                <div class="dev-photo-title"><i class="fa-solid fa-triangle-exclamation"></i><b>Pins with a photo problem</b><span class="dev-count-badge danger" id="countMissing">0</span></div>
+                <div class="dev-photo-list" id="missingList"></div>
               </div>
 
               <div class="dev-card dev-dropzone" id="pinDropZone">
                 <i class="fa-solid fa-cloud-arrow-up"></i>
-                <p>Drop 360° Images Here</p>
+                <p>Drop new 360° photos here</p>
                 <span>or click to browse</span>
                 <input type="file" id="pinFileInput" multiple accept="image/*" style="display:none;">
               </div>
-              
+
               <!-- Queue Progress -->
               <div class="dev-queue-header" id="queueHeaderArea" style="display:none;">
                 <div class="dev-queue-progress-info">
@@ -234,19 +269,19 @@ class DevTools {
               </div>
 
               <div class="bulk-queue" id="pinQueueList"></div>
-              
+
               <div class="dev-status" id="statusPins">
                 <i class="fa-solid fa-circle-info"></i>
-                <span>Drop images to start</span>
+                <span>Choose a photo above, or drop new ones</span>
               </div>
 
               <div class="dev-section-label">
-                <span>SAVED</span>
+                <span>PLACED ON THIS FLOOR</span>
                 <span class="dev-count-badge" id="countPins">0</span>
               </div>
               <div class="dev-saved-list" id="listPins"></div>
             </div>
-            
+
             <!-- Walkways Tab -->
             <div class="dev-section" id="tab-paths" style="display:none;">
               <div class="dev-card dev-walk-card">
@@ -263,50 +298,6 @@ class DevTools {
                 </button>
                 <span class="dev-shortcut-hint dev-walk-hint">Shortcut: Alt+Shift+W</span>
               </div>
-
-              <details class="dev-legacy" id="legacyRoutes">
-                <summary>Old route lines <span>(drawn on the map only — not used for directions)</span></summary>
-                <div class="dev-card dev-step-guide">
-                  <div class="step-indicator">
-                    <div class="step-dot active" data-step="1">1</div>
-                    <div class="step-line"></div>
-                    <div class="step-dot" data-step="2">2</div>
-                    <div class="step-line"></div>
-                    <div class="step-dot" data-step="3">3</div>
-                  </div>
-                  <p class="step-text" id="pathStepText">Name your route, then click <b>Start Drawing</b></p>
-                </div>
-
-                <div class="dev-card">
-                  <div class="dev-card-row">
-                    <label>Route Name</label>
-                    <input type="text" id="pathName" class="dev-input" placeholder="e.g. Main Entrance to Library">
-                  </div>
-                </div>
-
-                <div class="dev-action-bar">
-                  <button class="dev-btn primary" id="btnDrawPath">
-                    <i class="fa-solid fa-pen"></i> Start Drawing
-                  </button>
-                  <button class="dev-btn ghost" id="btnUndoPath" disabled>
-                    <i class="fa-solid fa-rotate-left"></i> Undo
-                  </button>
-                  <button class="dev-btn ghost" id="btnSavePathInline">
-                    <i class="fa-solid fa-check"></i> Save
-                  </button>
-                </div>
-
-                <div class="dev-status" id="statusPath">
-                  <i class="fa-solid fa-circle-info"></i>
-                  <span>Ready — draw at least 2 waypoints</span>
-                </div>
-
-                <div class="dev-section-label">
-                  <span>SAVED</span>
-                  <span class="dev-count-badge" id="countPath">0</span>
-                </div>
-                <div class="dev-saved-list" id="listPath"></div>
-              </details>
             </div>
 
             <!-- Places Tab -->
@@ -341,11 +332,7 @@ class DevTools {
                   <label>Floors</label>
                   <div id="placeFloorContainer" style="display:flex; gap:8px; flex-wrap:wrap;">
                     <label><input type="checkbox" name="placeFloor" value="all"> All Floors</label>
-                    <label><input type="checkbox" name="placeFloor" value="1" checked> 1</label>
-                    <label><input type="checkbox" name="placeFloor" value="2"> 2</label>
-                    <label><input type="checkbox" name="placeFloor" value="3"> 3</label>
-                    <label><input type="checkbox" name="placeFloor" value="4"> 4</label>
-                    <label><input type="checkbox" name="placeFloor" value="5"> 5</label>
+                    ${FLOORS.map((f, i) => `<label><input type="checkbox" name="placeFloor" value="${i}"${i === 0 ? ' checked' : ''}> ${FloorUtil.label(i)}</label>`).join('')}
                   </div>
                 </div>
                 <div class="dev-card-row">
@@ -430,7 +417,339 @@ class DevTools {
   }
 
   // =================== EVENT BINDING ===================
+  // =================== PHOTO LIBRARY (photos taken BEFORE the pin existed) ===================
+  _esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+  _enc(name) { return 'images/streetview/' + encodeURIComponent(name); }
+  _baseName(f) { return String(f).replace(/\.[^.]+$/, ''); }
+  _graph() { try { return window.NavSystem && window.NavSystem.getGraph && window.NavSystem.getGraph(); } catch (e) { return null; } }
+  _floor1() { return (typeof currentFloor !== 'undefined' ? currentFloor : 0) + 1; }
+
+  /** Put a point on the nearest walkway of this floor (within 20 m). Shift = leave it exactly where it is. */
+  _snap(latlng, shift) {
+    const free = { lat: latlng[0], lng: latlng[1], snapped: false };
+    if (shift || !this.state.snapOn) return free;
+    const g = this._graph();
+    if (!g || g.isEmpty || !g.edges.length) return free;
+    const sn = g.snap({ lat: latlng[0], lng: latlng[1] }, this._floor1());
+    if (!sn || sn.dist > 20) return free;
+    return { lat: sn.point.lat, lng: sn.point.lng, snapped: true, dist: sn.dist };
+  }
+
+  _reloadGraphSoon() {
+    clearTimeout(this._graphTimer);
+    this._graphTimer = setTimeout(() => { try { window.NavSystem && window.NavSystem.reloadGraph && window.NavSystem.reloadGraph(); } catch (e) { } }, 700);
+  }
+
+  async loadPhotoLibrary() {
+    try {
+      const r = await fetch('/list_streetview', { cache: 'no-store' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      this.state.photoFiles = await r.json();
+    } catch (e) {
+      this.state.photoFiles = null;
+    }
+    this.renderPhotoLibrary();
+  }
+
+  _photoStatus() {
+    const files = this.state.photoFiles;
+    if (!files) return null;
+    const names = new Set(files.map(f => f.name));
+    const lower = new Map(files.map(f => [f.name.toLowerCase(), f.name]));
+    const used = new Set(), problems = [];
+    this.state.savedPins.forEach(p => {
+      const img = p.image ? String(p.image).split('/').pop() : '';
+      if (!img) { problems.push({ pin: p, kind: 'none' }); return; }
+      if (names.has(img)) used.add(img);
+      else if (lower.has(img.toLowerCase())) { used.add(lower.get(img.toLowerCase())); problems.push({ pin: p, kind: 'case', actual: lower.get(img.toLowerCase()) }); }
+      else problems.push({ pin: p, kind: 'missing', file: img });
+    });
+    return { waiting: files.filter(f => !used.has(f.name)), problems };
+  }
+
+  _photoTime(f) { const n = parseInt(String(f.name).replace(/\D/g, ''), 10); return (n > 1e12 && n < 4e12) ? n : f.mtime * 1000; }
+
+  renderPhotoLibrary() {
+    const help = document.getElementById('photoHelp'); if (!help) return;
+    const tools = document.getElementById('photoTools'), acts = document.getElementById('photoActions');
+    const list = document.getElementById('photoList'), badge = document.getElementById('countWaiting');
+    const mCard = document.getElementById('missingCard'), mList = document.getElementById('missingList');
+    const st = this._photoStatus();
+    if (!st) {
+      help.textContent = 'Cannot read the images/streetview folder. Start server.py to use this list (you can still drop photos below).';
+      tools.style.display = acts.style.display = 'none'; list.innerHTML = ''; badge.textContent = '0'; mCard.style.display = 'none';
+      return;
+    }
+    const waiting = st.waiting.slice();
+    if (this.state.photoSort === 'time') waiting.sort((a, b) => this._photoTime(a) - this._photoTime(b));
+    else waiting.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
+    badge.textContent = waiting.length;
+    this.state.ticked.forEach(n => { if (!waiting.find(w => w.name === n)) this.state.ticked.delete(n); });
+
+    if (!waiting.length) {
+      help.textContent = 'Every photo in images/streetview already has a spot on the map.';
+      tools.style.display = acts.style.display = 'none'; list.innerHTML = '';
+    } else {
+      help.innerHTML = `These photos are in the folder but not on the map yet. Pick one, then <b>click the walkway where you stood</b> (it snaps onto the walkway; hold Shift to place freely).`;
+      tools.style.display = ''; acts.style.display = '';
+      tools.querySelectorAll('[data-sort]').forEach(b => b.classList.toggle('active', b.dataset.sort === this.state.photoSort));
+      list.innerHTML = waiting.map(f => `
+        <div class="dev-photo-row" data-name="${this._esc(f.name)}">
+          <label class="dev-photo-check" title="Tick to place along a walk"><input type="checkbox" data-name="${this._esc(f.name)}" ${this.state.ticked.has(f.name) ? 'checked' : ''}></label>
+          <img class="dev-photo-thumb" loading="lazy" decoding="async" alt="" src="${this._enc(f.name)}" data-look="${this._esc(f.name)}" title="Click to look around in 360°">
+          <div class="dev-photo-info"><b>${this._esc(f.name)}</b><span>${(f.size / 1048576).toFixed(1)} MB</span></div>
+          <button class="dev-btn-mini primary" data-place="${this._esc(f.name)}"><i class="fa-solid fa-crosshairs"></i> Place</button>
+        </div>`).join('');
+    }
+
+    const kinds = { case: 'Upper/lower case differs', missing: 'File not in the folder', none: 'No photo set' };
+    document.getElementById('countMissing').textContent = st.problems.length;
+    mCard.style.display = st.problems.length ? '' : 'none';
+    mList.innerHTML = st.problems.map(pr => {
+      const p = pr.pin;
+      const why = pr.kind === 'case'
+        ? `pins.json says <code>${this._esc(String(p.image).split('/').pop())}</code> but the file is <code>${this._esc(pr.actual)}</code>. Windows does not care, but GitHub does, so this picture will NOT load online.`
+        : pr.kind === 'missing'
+          ? `<code>images/streetview/${this._esc(pr.file)}</code> is not in the folder. Copy the file in (and upload it to GitHub too).`
+          : 'This pin has no photo set.';
+      return `<div class="dev-photo-row problem" data-pin="${this._esc(p.id)}">
+        <div class="dev-photo-info"><b>${this._esc(p.name)} <em>(floor ${FloorUtil.label(p.floor || 0)})</em></b><span class="dev-problem-kind">${kinds[pr.kind]}</span><span class="dev-problem-why">${why}</span></div>
+        <div class="dev-problem-btns">
+          ${pr.kind === 'case' ? `<button class="dev-btn-mini primary" data-fix="${this._esc(p.id)}" data-actual="${this._esc(pr.actual)}">Fix name</button>` : ''}
+          <button class="dev-btn-mini" data-find="${this._esc(p.id)}" title="Show on the map"><i class="fa-solid fa-location-dot"></i></button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  _wirePhotoUI() {
+    const $ = id => document.getElementById(id);
+    $('btnPhotoRefresh').addEventListener('click', () => { this.loadPhotoLibrary(); this._toast('Folder checked', 'info'); });
+    $('snapToggle').addEventListener('change', e => { this.state.snapOn = e.target.checked; });
+    $('photoTools').addEventListener('click', e => {
+      const b = e.target.closest('[data-sort]'); if (!b) return;
+      this.state.photoSort = b.dataset.sort; this.renderPhotoLibrary();
+    });
+    $('photoList').addEventListener('click', e => {
+      const place = e.target.closest('[data-place]');
+      if (place) { this.state.photoQueue = []; this.startPlacePhoto(place.dataset.place); return; }
+      const look = e.target.closest('[data-look]');
+      if (look) this._preview360(this._enc(look.dataset.look), look.dataset.look);
+    });
+    $('photoList').addEventListener('change', e => {
+      const c = e.target.closest('input[type=checkbox]'); if (!c) return;
+      if (c.checked) this.state.ticked.add(c.dataset.name); else this.state.ticked.delete(c.dataset.name);
+    });
+    $('btnPlaceAll').addEventListener('click', () => {
+      const st = this._photoStatus(); if (!st || !st.waiting.length) return;
+      const w = st.waiting.slice();
+      if (this.state.photoSort === 'time') w.sort((a, b) => this._photoTime(a) - this._photoTime(b));
+      else w.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' }));
+      const names = w.map(f => f.name);
+      this.state.photoQueue = names.slice(1);
+      this.startPlacePhoto(names[0]);
+    });
+    $('btnPlaceRoute').addEventListener('click', () => this.startRoutePlace());
+    $('missingList').addEventListener('click', async e => {
+      const fix = e.target.closest('[data-fix]');
+      if (fix) {
+        try {
+          const r = await fetch('/update_pin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: fix.dataset.fix, image: fix.dataset.actual }) });
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          const pin = this.state.savedPins.find(x => x.id === fix.dataset.fix); if (pin) pin.image = fix.dataset.actual;
+          if (typeof allPins !== 'undefined') { const g = allPins.find(x => x.id === fix.dataset.fix); if (g) g.image = fix.dataset.actual; }
+          this._toast('Name fixed. Commit data/pins.json so GitHub gets it too.', 'success');
+          this.renderPhotoLibrary();
+        } catch (err) { this._toast('Could not fix: ' + err.message + ' (update server.py first)', 'error'); }
+        return;
+      }
+      const find = e.target.closest('[data-find]');
+      if (find) {
+        const pin = this.state.savedPins.find(x => x.id === find.dataset.find);
+        if (pin) { if (typeof switchFloor === 'function' && (pin.floor || 0) !== currentFloor) switchFloor(pin.floor || 0); this.map.flyTo({ center: [pin.lng, pin.lat], zoom: 19 }); }
+      }
+    });
+    // floating card that shows the photo while you place it
+    const peek = document.createElement('div');
+    peek.id = 'pinPeek'; peek.className = 'dev-peek'; peek.hidden = true;
+    peek.innerHTML = `
+      <img id="peekImg" alt="" title="Click to look around in 360°">
+      <div class="dev-peek-body">
+        <b id="peekTitle"></b>
+        <span id="peekHint"></span>
+        <div class="dev-peek-actions">
+          <button class="dev-btn-mini primary" id="peekConfirm" data-for="route">Place photos</button>
+          <button class="dev-btn-mini" id="peekReverse" data-for="route"><i class="fa-solid fa-arrows-left-right"></i> Reverse</button>
+          <button class="dev-btn-mini" id="peekSkip" data-for="photo"><i class="fa-solid fa-forward"></i> Skip</button>
+          <button class="dev-btn-mini danger" id="peekDone"><i class="fa-solid fa-xmark"></i> Stop</button>
+        </div>
+      </div>`;
+    document.body.appendChild(peek);
+    document.getElementById('peekDone').addEventListener('click', () => this.cancelAllActions());
+    document.getElementById('peekSkip').addEventListener('click', () => this._nextPhoto());
+    document.getElementById('peekImg').addEventListener('click', () => { const n = peek.dataset.image; if (n) this._preview360(this._enc(n), n); });
+    document.getElementById('peekConfirm').addEventListener('click', () => this.confirmRoutePlace());
+    document.getElementById('peekReverse').addEventListener('click', () => { const rp = this.state.routePick; if (rp) { rp.names.reverse(); this._previewRoute(); } });
+  }
+
+  _showPeek(o) {
+    const peek = document.getElementById('pinPeek'); if (!peek) return;
+    peek.hidden = false; peek.dataset.mode = o.mode; peek.dataset.image = o.image || '';
+    const img = document.getElementById('peekImg');
+    img.style.display = o.image ? '' : 'none';
+    if (o.image) img.src = this._enc(o.image);
+    document.getElementById('peekTitle').textContent = o.title || '';
+    document.getElementById('peekHint').innerHTML = o.hint || '';
+    document.getElementById('peekSkip').disabled = !(this.state.photoQueue && this.state.photoQueue.length);
+  }
+
+  _stopPlacing() {
+    this.state.placingPhoto = null;
+    this.state.routePick = null;
+    this.state.photoQueue = [];
+    const peek = document.getElementById('pinPeek'); if (peek) peek.hidden = true;
+    this._stopHover();
+    (this._tmpMarkers || []).forEach(m => m.remove());
+    this._tmpMarkers = [];
+  }
+
+  _startHover() {
+    if (this._hoverFn || typeof maplibregl === 'undefined') return;
+    const m = this.mapEngine.map, el = document.createElement('div');
+    el.className = 'dev-snap-ring'; el.style.display = 'none';
+    this._hoverMarker = new maplibregl.Marker({ element: el }).setLngLat(m.getCenter()).addTo(m);
+    this._hoverFn = (e) => {
+      const sp = this._snap([e.lngLat.lat, e.lngLat.lng], e.originalEvent && e.originalEvent.shiftKey);
+      this._hoverMarker.setLngLat([sp.lng, sp.lat]); el.style.display = ''; el.classList.toggle('snapped', !!sp.snapped);
+    };
+    m.on('mousemove', this._hoverFn);
+    document.body.classList.add('dev-placing');     // existing pins must not swallow the click
+  }
+  _stopHover() {
+    if (this._hoverFn) { try { this.mapEngine.map.off('mousemove', this._hoverFn); } catch (e) { } }
+    if (this._hoverMarker) this._hoverMarker.remove();
+    this._hoverFn = null; this._hoverMarker = null;
+    document.body.classList.remove('dev-placing');
+  }
+
+  startPlacePhoto(name) {
+    const queue = this.state.photoQueue.slice();
+    this.cancelAllActions();
+    this.state.photoQueue = queue;
+    this.state.placingPhoto = { image: name, busy: false };
+    this.map.getCanvas().style.cursor = 'crosshair';
+    const left = queue.length;
+    this._showPeek({ mode: 'photo', image: name, title: name, hint: `Click the walkway where you stood for this photo.${left ? ' <i>' + left + ' more after this.</i>' : ''}<br><small>Shift = no snapping · Esc = stop</small>` });
+    this._startHover();
+    document.getElementById('statusPins').innerHTML = `<i class="fa-solid fa-crosshairs"></i><span>Click the map to place <b>${this._esc(name)}</b></span>`;
+    this._updateStepGuide('pins', 2, `Click where <b>${this._esc(this._baseName(name))}</b> was taken`);
+  }
+
+  _nextPhoto() {
+    const next = this.state.photoQueue.shift();
+    if (next) { this.startPlacePhoto(next); return; }
+    this.cancelAllActions();
+    this._updateStepGuide('pins', 3, 'All photos placed');
+    document.getElementById('statusPins').innerHTML = '<i class="fa-solid fa-check-circle"></i><span>Done placing photos</span>';
+  }
+
+  /** Create a pin that points at a photo already in images/streetview. Returns the pin or null. */
+  async _createPinFromPhoto(image, lat, lng) {
+    const floor = typeof currentFloor !== 'undefined' ? currentFloor : 0;
+    const id = 'pin_' + Date.now() + '_' + (this._pinSeq = (this._pinSeq || 0) + 1);
+    const name = this._baseName(image);
+    const fd = new FormData();
+    fd.append('name', name); fd.append('lat', lat); fd.append('lng', lng); fd.append('floor', floor); fd.append('id', id); fd.append('existing_image', image);
+    try {
+      const r = await fetch('/save_pin', { method: 'POST', body: fd });
+      const res = await r.json();
+      if (res.status !== 'success') throw new Error(res.msg || 'Server error');
+      const pin = { id: res.id || id, name, lat, lng, floor, image: res.image || image };
+      this.state.savedPins.push(pin);
+      if (typeof allPins !== 'undefined') allPins.push({ ...pin });
+      this.addPinMarker(pin);
+      this.renderSavedPins(); this.updateTabBadges(); this._reloadGraphSoon();
+      return pin;
+    } catch (e) {
+      this._toast('Could not save pin: ' + e.message + ' (is server.py running and updated?)', 'error');
+      return null;
+    }
+  }
+
+  async placeLibraryPhoto(latlng, shift) {
+    const cur = this.state.placingPhoto;
+    if (!cur || cur.busy) return;
+    cur.busy = true;
+    const sp = this._snap(latlng, shift);
+    const pin = await this._createPinFromPhoto(cur.image, sp.lat, sp.lng);
+    if (this.state.placingPhoto !== cur) return;
+    cur.busy = false;
+    if (pin) { this._toast(`${pin.name} placed${sp.snapped ? ' on the walkway' : ''}`, 'success'); this._nextPhoto(); }
+  }
+
+  // ---- "I know the order and the route, but not each spot": spread the ticked photos along a walk ----
+  startRoutePlace() {
+    const names = Array.from(document.querySelectorAll('#photoList input[type=checkbox]:checked')).map(c => c.dataset.name);
+    if (names.length < 2) { this._toast('Tick at least 2 photos first (the little boxes)', 'warning'); return; }
+    const g = this._graph();
+    if (!g || g.isEmpty || !g.hasFloor(this._floor1())) { this._toast('There is no walkway on this floor yet. Draw it in the Walkways tab first.', 'warning'); return; }
+    this.cancelAllActions();
+    this.state.routePick = { names, pts: [] };
+    this.map.getCanvas().style.cursor = 'crosshair';
+    this._showPeek({ mode: 'pick', image: names[0], title: `${names.length} photos along a walk`, hint: `Click the walkway where the <b>first</b> photo (<b>${this._esc(names[0])}</b>) was taken.<br><small>Order = the order in the list · Esc = stop</small>` });
+    this._startHover();
+  }
+
+  _routeDot(label, lat, lng, cls) {
+    const el = document.createElement('div'); el.className = 'dev-route-dot ' + (cls || ''); el.textContent = label;
+    const m = new maplibregl.Marker({ element: el }).setLngLat([lng, lat]).addTo(this.mapEngine.map);
+    (this._tmpMarkers = this._tmpMarkers || []).push(m); return m;
+  }
+
+  pickRoutePoint(latlng, shift) {
+    const rp = this.state.routePick; if (!rp) return;
+    const sp = this._snap(latlng, shift);
+    rp.pts.push(sp);
+    if (rp.pts.length === 1) {
+      this._routeDot('A', sp.lat, sp.lng, 'end');
+      const last = rp.names[rp.names.length - 1];
+      this._showPeek({ mode: 'pick', image: last, title: `${rp.names.length} photos along a walk`, hint: `Now click where the <b>last</b> photo (<b>${this._esc(last)}</b>) was taken.` });
+    } else {
+      this._routeDot('B', sp.lat, sp.lng, 'end');
+      this._stopHover();
+      this._previewRoute();
+    }
+  }
+
+  _previewRoute() {
+    const rp = this.state.routePick, g = this._graph(); if (!rp || !g) return;
+    (this._tmpMarkers || []).splice(2).forEach(m => m.remove());
+    const f = this._floor1();
+    const route = g.findRoute({ lat: rp.pts[0].lat, lng: rp.pts[0].lng, floor: f }, { lat: rp.pts[1].lat, lng: rp.pts[1].lng, floor: f }, { maxSnap: 30 });
+    if (!route || !route.total) {
+      this._toast('No walkway connects those two points. Check the walkway has no gap between them.', 'warning');
+      this.cancelAllActions(); return;
+    }
+    const n = rp.names.length;
+    rp.spots = rp.names.map((name, i) => { const q = window.NavCore.pointAt(route, n === 1 ? 0 : route.total * i / (n - 1)); return { name, lat: q.lat, lng: q.lng }; });
+    rp.spots.forEach((sp, i) => this._routeDot(String(i + 1), sp.lat, sp.lng));
+    this._showPeek({ mode: 'confirm', image: rp.names[0], title: `Place ${n} photos about ${Math.round(route.total / Math.max(1, n - 1))} m apart?`, hint: `From <b>${this._esc(rp.names[0])}</b> (1) to <b>${this._esc(rp.names[n - 1])}</b> (${n}). Wrong way round? Press Reverse. You can drag any pin afterwards.` });
+  }
+
+  async confirmRoutePlace() {
+    const rp = this.state.routePick; if (!rp || !rp.spots) return;
+    const spots = rp.spots; this.state.routePick = null;
+    document.getElementById('peekConfirm').disabled = true;
+    let ok = 0;
+    for (const sp of spots) { if (await this._createPinFromPhoto(sp.name, sp.lat, sp.lng)) ok++; }
+    document.getElementById('peekConfirm').disabled = false;
+    this.state.ticked.clear();
+    this.cancelAllActions();
+    this._toast(`${ok} of ${spots.length} photos placed`, ok === spots.length ? 'success' : 'warning');
+  }
+
   bindEvents() {
+    this._wirePhotoUI();
     // Show/Hide Toggle
     const devBtn = document.getElementById('devModeBtn');
     if (devBtn) {
@@ -472,6 +791,17 @@ class DevTools {
       if (hexEl) hexEl.textContent = e.target.value.toUpperCase();
     });
     
+    // Height (metres): number box and slider stay in sync; the preview rises while you type.
+    const hIn = document.getElementById('bldgHeight'), hSl = document.getElementById('bldgHeightSlider');
+    const hSync = (from) => {
+      const v = this._readHeight(from.value);
+      if (from === hIn) hSl.value = Math.min(60, Math.max(3, v)); else hIn.value = v;
+      document.getElementById('bldgHeightFloors').textContent = '≈ ' + this._floorsFromHeight(v) + (this._floorsFromHeight(v) === 1 ? ' floor' : ' floors');
+      if (this.state.buildingPoints.length > 2) this.previewBuilding();
+    };
+    hIn.addEventListener('input', () => hSync(hIn));
+    hSl.addEventListener('input', () => hSync(hSl));
+
     document.getElementById('btnDrawBldg').addEventListener('click', () => this.startDrawingBuilding());
     document.getElementById('btnUndoBldg').addEventListener('click', () => this.undoBuildingPoint());
 
@@ -496,9 +826,6 @@ class DevTools {
     document.getElementById('btnClearQueue').addEventListener('click', () => this.clearPinQueue());
 
     // --- Paths ---
-    document.getElementById('btnDrawPath').addEventListener('click', () => this.startDrawingPath());
-    document.getElementById('btnUndoPath').addEventListener('click', () => this.undoPathPoint());
-    document.getElementById('btnSavePathInline').addEventListener('click', () => this.savePath());
     document.getElementById('btnOpenWalkEditor').addEventListener('click', () => {
       if (!window.NavEditor) { this._toast('Walkway editor is still loading — try again in a second', 'warning'); return; }
       this.togglePanel(false);
@@ -534,6 +861,7 @@ class DevTools {
       dev3dSwitch.addEventListener('click', () => {
         const is3D = this.mapEngine.is3DMode();
         this.mapEngine.set3DMode(!is3D);
+        if (!is3D) this.map.easeTo({ pitch: 58, duration: 600 });   // tilt so the building heights are visible
         this._update3DToggleUI(!is3D);
       });
     }
@@ -553,6 +881,7 @@ class DevTools {
 
     // Keyboard Shortcuts for drawing
     document.addEventListener('keydown', (e) => {
+      if (this.isVisible && e.key === 'Escape' && (this.state.placingPhoto || this.state.routePick)) { this.cancelAllActions(); return; }
       if (!this.isVisible || !this.state.drawingMode) return;
       if (e.key === 'Escape') {
         this.cancelAllActions();
@@ -563,7 +892,6 @@ class DevTools {
         }
       } else if (e.key === 'z' && e.ctrlKey) {
         if (this.activeTab === 'buildings') this.undoBuildingPoint();
-        else if (this.activeTab === 'paths') this.undoPathPoint();
         else if (this.activeTab === 'places') this.undoPlacePoint();
       }
     });
@@ -579,7 +907,7 @@ class DevTools {
     document.getElementById('btnRailClear').addEventListener('click', () => {
       if (confirm('Clear ALL locally saved Dev Tools data? This cannot be undone.')) {
         localStorage.removeItem('dev_buildings');
-        localStorage.removeItem('dev_paths');
+        localStorage.removeItem('dev_paths');   // (old route lines from earlier versions)
         location.reload();
       }
     });
@@ -588,7 +916,6 @@ class DevTools {
   // Unified save handler — routes to correct save based on active tab
   _handleSave() {
     if (this.activeTab === 'buildings') this.saveBuilding();
-    else if (this.activeTab === 'paths') this.savePath();
     else if (this.activeTab === 'places') this.savePlace();
   }
 
@@ -625,6 +952,7 @@ class DevTools {
       const footer = document.querySelector('.dev-footer');
       if (footer) footer.style.display = (tabId === 'pins' || tabId === 'paths') ? 'none' : '';   // pins auto-save; walkways have their own buttons
       if (tabId === 'paths') this.renderWalkStats();
+      if (tabId === 'pins') this.loadPhotoLibrary();
       if (tabId === 'pins') {
         saveBtn.style.display = 'none'; // Pins auto-save on click
       } else {
@@ -646,15 +974,13 @@ class DevTools {
     // Rail badges
     const bBadge = document.getElementById('railBadgeBuildings');
     const pBadge = document.getElementById('railBadgePins');
-    const rBadge = document.getElementById('railBadgePaths');
     
     const bCount = this.state.savedBuildings.length;
     const pCount = this.state.savedPins.length;
-    const rCount = this.state.savedPaths.length;
     
     if (bBadge) { bBadge.textContent = bCount; bBadge.style.display = bCount ? 'flex' : 'none'; }
     if (pBadge) { pBadge.textContent = pCount; pBadge.style.display = pCount ? 'flex' : 'none'; }
-    if (rBadge) { rBadge.textContent = rCount; rBadge.style.display = rCount ? 'flex' : 'none'; }
+    if (this.state.photoFiles) this.renderPhotoLibrary();
   }
 
   _updateStepGuide(tabPrefix, step, text) {
@@ -669,6 +995,7 @@ class DevTools {
   }
 
   cancelAllActions() {
+    this._stopPlacing();
     this.state.drawingMode = false;
     this.state.placingPinMode = false;
     
@@ -690,22 +1017,6 @@ class DevTools {
     if (statusBldg) statusBldg.innerHTML = '<i class="fa-solid fa-circle-info"></i><span>Ready — draw at least 3 points</span>';
     this._updateStepGuide('buildings', 1, 'Name your building, then click <b>Draw</b>');
 
-    // Reset Path
-    this.state.pathPoints = [];
-    if (this.state.pathPolylineId) this.mapEngine.removeLine(this.state.pathPolylineId);
-    this.state.pathPolylineId = null;
-    this._clearDrawingMarkers('path');
-    const btnDrawPath = document.getElementById('btnDrawPath');
-    if (btnDrawPath) {
-      btnDrawPath.classList.remove('active-tool');
-      btnDrawPath.innerHTML = '<i class="fa-solid fa-pen"></i> Start Drawing';
-    }
-    const btnUndoPath = document.getElementById('btnUndoPath');
-    if (btnUndoPath) btnUndoPath.disabled = true;
-    const statusPath = document.getElementById('statusPath');
-    if (statusPath) statusPath.innerHTML = '<i class="fa-solid fa-circle-info"></i><span>Ready — draw at least 2 waypoints</span>';
-    this._updateStepGuide('paths', 1, 'Name your route, then click <b>Start Drawing</b>');
-    
     // Reset footer save button
     const saveBtn = document.getElementById('btnSaveAction');
     if (saveBtn) saveBtn.disabled = true;
@@ -754,6 +1065,7 @@ class DevTools {
   handleMapClick(e) {
     if (!this.isVisible) return;
     const latlng = [e.lngLat.lat, e.lngLat.lng];
+    const shift = !!(e.originalEvent && e.originalEvent.shiftKey);   // Shift = place exactly where you click (no snapping)
 
     if (this.activeTab === 'buildings' && this.state.drawingMode) {
       this.state.buildingPoints.push(latlng);
@@ -766,17 +1078,6 @@ class DevTools {
       document.getElementById('statusBldg').innerHTML = `<i class="fa-solid fa-crosshairs"></i><span>Point ${n} placed${n >= 3 ? ' — ready to save!' : ' — need ' + (3 - n) + ' more'}</span>`;
       this._updateStepGuide('buildings', 2, `Drawing footprint — <b>${n} point${n !== 1 ? 's' : ''}</b> placed`);
     } 
-    else if (this.activeTab === 'paths' && this.state.drawingMode) {
-      this.state.pathPoints.push(latlng);
-      this._addDrawingMarker('path', latlng, this.state.pathPoints.length);
-      this.updatePathLine();
-      document.getElementById('btnUndoPath').disabled = false;
-      document.getElementById('btnSaveAction').disabled = this.state.pathPoints.length < 2;
-      
-      const n = this.state.pathPoints.length;
-      document.getElementById('statusPath').innerHTML = `<i class="fa-solid fa-crosshairs"></i><span>Waypoint ${n} placed${n >= 2 ? ' — ready to save!' : ''}</span>`;
-      this._updateStepGuide('paths', 2, `Drawing route — <b>${n} waypoint${n !== 1 ? 's' : ''}</b>`);
-    }
     else if (this.activeTab === 'places' && this.state.drawingMode) {
       this.state.placePoints.push(latlng);
       this._addDrawingMarker('place', latlng, this.state.placePoints.length);
@@ -788,8 +1089,14 @@ class DevTools {
       document.getElementById('statusPlace').innerHTML = `<i class="fa-solid fa-crosshairs"></i><span>Point ${n} placed${n >= 3 ? ' — ready to save!' : ' — need ' + (3 - n) + ' more'}</span>`;
       this._updateStepGuide('places', 2, `Drawing area — <b>${n} point${n !== 1 ? 's' : ''}</b> placed`);
     }
+    else if (this.activeTab === 'pins' && this.state.placingPhoto) {
+      this.placeLibraryPhoto(latlng, shift);
+    }
+    else if (this.activeTab === 'pins' && this.state.routePick) {
+      this.pickRoutePoint(latlng, shift);
+    }
     else if (this.activeTab === 'pins' && this.state.placingPinMode) {
-      this.placeCurrentPin(latlng);
+      this.placeCurrentPin(latlng, shift);
     }
   }
 
@@ -852,9 +1159,17 @@ class DevTools {
     this.mapEngine.addBuildingFromCoords(id, this.state.buildingPoints, {
       name: name,
       color: color,
-      type: 'building'
+      type: 'building',
+      heightM: this._readHeight(document.getElementById('bldgHeight').value)
     });
   }
+
+  // ---- building height helpers (metres) ----
+  _readHeight(v) {
+    const n = parseFloat(v);
+    return isFinite(n) ? Math.min(400, Math.max(1, Math.round(n * 2) / 2)) : 12;
+  }
+  _floorsFromHeight(m) { return Math.max(1, Math.round(m / 3.5)); }   // about 3.5 m per storey
 
   saveBuilding() {
     if (this.state.buildingPoints.length < 3) {
@@ -867,8 +1182,10 @@ class DevTools {
       name: document.getElementById('bldgName').value || 'New Building',
       color: document.getElementById('bldgColor').value,
       type: 'building',
+      heightM: this._readHeight(document.getElementById('bldgHeight').value),
       coords: [...this.state.buildingPoints]
     };
+    bldg.floors = this._floorsFromHeight(bldg.heightM);
     
     this.state.savedBuildings.push(bldg);
     localStorage.setItem('dev_buildings', JSON.stringify(this.state.savedBuildings));
@@ -911,8 +1228,20 @@ class DevTools {
             <span class="dev-saved-name">${b.name}</span>
             <span class="dev-saved-meta">${b.coords.length} pts</span>
           </div>
+          <label class="dev-saved-height" title="Height in metres"><i class="fa-solid fa-arrows-up-down"></i>
+            <input type="number" class="dev-height-edit" min="1" max="400" step="0.5" value="${this._readHeight(b.heightM != null ? b.heightM : b.height != null ? b.height : 12)}"><span>m</span>
+          </label>
           <button class="dev-delete-btn" title="Delete"><i class="fa-solid fa-xmark"></i></button>
         `;
+        div.querySelector('.dev-height-edit').addEventListener('change', (ev) => {
+          b.heightM = this._readHeight(ev.target.value);
+          b.floors = this._floorsFromHeight(b.heightM);
+          ev.target.value = b.heightM;
+          localStorage.setItem('dev_buildings', JSON.stringify(this.state.savedBuildings));
+          this.mapEngine.addBuildingFromCoords(b.id, b.coords, b);
+          if (typeof savedBuildings !== 'undefined') { const sb = savedBuildings.find(x => x.id === b.id); if (sb) { sb.heightM = b.heightM; sb.floors = b.floors; } }
+          this._toast(`${b.name}: ${b.heightM} m`, 'success');
+        });
         // FIX: Use b.id to find/remove instead of stale index
         div.querySelector('.dev-delete-btn').onclick = () => {
           this.mapEngine.removeBuildingById(b.id);
@@ -1163,7 +1492,9 @@ class DevTools {
     this._updateStepGuide('pins', 2, `Click on map to place <b>${currentPin.name}</b>`);
   }
 
-  async placeCurrentPin(latlng) {
+  async placeCurrentPin(latlng, shift) {
+    const snapped = this._snap(latlng, shift);
+    latlng = [snapped.lat, snapped.lng];
     const currentPin = this.state.pinQueue[this.state.currentPinIndex];
     
     // Check if they renamed it in the UI
@@ -1227,6 +1558,7 @@ class DevTools {
     
     this.renderSavedPins();
     this.updateTabBadges();
+    this._reloadGraphSoon();
     this.startPlacingNextPin();
   }
 
@@ -1237,6 +1569,8 @@ class DevTools {
       floor: pinFloor,
       draggable: true,
       onDragEnd: async (pos) => {
+        const sn = this._snap([pos.lat, pos.lng], false);
+        if (sn.snapped) { pos = { lat: sn.lat, lng: sn.lng }; this.mapEngine.updateMarkerPosition('dev_pin_' + pin.id, pos); }
         pin.lat = pos.lat;
         pin.lng = pos.lng;
         // update UI coordinates silently if it's open
@@ -1252,7 +1586,8 @@ class DevTools {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ id: pin.id, lat: pos.lat, lng: pos.lng })
           });
-          this._toast('Pin location updated', 'success');
+          this._toast(sn.snapped ? 'Pin moved (snapped to the walkway)' : 'Pin location updated', 'success');
+          this._reloadGraphSoon();
           
           if (typeof allPins !== 'undefined') {
             const globalPin = allPins.find(x => x.id === pin.id);
@@ -1287,7 +1622,7 @@ class DevTools {
       list.innerHTML = '';
       
       if (floorPins.length === 0) {
-        list.innerHTML = `<div class="dev-empty-state"><i class="fa-solid fa-map-pin"></i><span>No pins on floor ${currentFloorInt}</span></div>`;
+        list.innerHTML = `<div class="dev-empty-state"><i class="fa-solid fa-map-pin"></i><span>No pins on floor ${FloorUtil.label(currentFloorInt)}</span></div>`;
         return;
       }
 
@@ -1736,7 +2071,7 @@ class DevTools {
         item.innerHTML = `
           <div class="dev-saved-info">
             <div class="dev-saved-title">${p.name}</div>
-            <div class="dev-saved-meta">Floor: ${p.floor}${catStr}</div>
+            <div class="dev-saved-meta">${FloorUtil.text(p.floor, 'All floors')}${catStr}</div>
           </div>
           <div class="dev-saved-actions" style="display:flex; gap: 4px;">
             <button class="icon-btn edit" title="Edit Place">
@@ -1813,7 +2148,7 @@ class DevTools {
         // Floors
         const floorCheckboxes = document.querySelectorAll('input[name="placeFloor"]');
         floorCheckboxes.forEach(cb => cb.checked = false);
-        if (p.floor) {
+        if (p.floor !== undefined && p.floor !== null && p.floor !== '') {
           if (Array.isArray(p.floor)) {
             p.floor.forEach(f => {
               const cb = document.querySelector(`input[name="placeFloor"][value="${f}"]`);
@@ -1881,130 +2216,11 @@ class DevTools {
     }
   }
 
-  // =================== PATHWAYS ===================
-  startDrawingPath() {
-    this.cancelAllActions();
-    this.activeTab = 'paths';
-    this.state.drawingMode = true;
-
-    // Force 2D for accurate path drawing
-    this.mapEngine.enterDrawingMode();
-    this._update3DToggleUI(false);
-    
-    const btn = document.getElementById('btnDrawPath');
-    btn.classList.add('active-tool');
-    btn.innerHTML = '<i class="fa-solid fa-pen"></i> Drawing...';
-    document.getElementById('statusPath').innerHTML = '<i class="fa-solid fa-hand-pointer"></i> Click on map to add waypoints';
-    document.getElementById('devPanel').classList.add('drawing-active');
-    this.map.getCanvas().style.cursor = 'crosshair';
-    
-    this._updateStepGuide('paths', 2, 'Click on the map to place waypoints');
-  }
-
-  undoPathPoint() {
-    if (this.state.pathPoints.length > 0) {
-      this.state.pathPoints.pop();
-      this._removeLastDrawingMarker('path');
-      this.updatePathLine();
-      if (this.state.pathPoints.length === 0) {
-        document.getElementById('btnUndoPath').disabled = true;
-      }
-      document.getElementById('btnSaveAction').disabled = this.state.pathPoints.length < 2;
-    }
-  }
-
-  updatePathLine() {
-    if (this.state.pathPolylineId) this.mapEngine.removeLine(this.state.pathPolylineId);
-    
-    if (this.state.pathPoints.length > 0) {
-      const coords = [...this.state.pathPoints];
-      this.state.pathPolylineId = this.mapEngine.addLine('dev-path-line', coords, {
-        color: '#0a84ff', weight: 4, dashArray: '10,10'
-      });
-    }
-  }
-
-  savePath() {
-    if (this.state.pathPoints.length < 2) {
-      this._toast('Draw at least 2 waypoints for a route', 'warning');
-      return;
-    }
-    
-    const path = {
-      id: 'path_' + Date.now(),
-      name: document.getElementById('pathName').value || 'New Route',
-      coords: [...this.state.pathPoints]
-    };
-    
-    this.state.savedPaths.push(path);
-    localStorage.setItem('dev_paths', JSON.stringify(this.state.savedPaths));
-    
-    // Commit to map permanently
-    this.mapEngine.addLine('saved_path_' + path.id, path.coords, {
-      color: '#0a84ff', weight: 5
-    });
-    
-    document.getElementById('devPanel').classList.remove('drawing-active');
-    this.cancelAllActions();
-    this.renderSavedPaths();
-    this.updateTabBadges();
-    this._toast(`Route "${path.name}" saved!`, 'success');
-    this._updateStepGuide('paths', 3, 'Route saved successfully!');
-    
-    // Clear input for next use
-    document.getElementById('pathName').value = '';
-  }
-
-  renderSavedPaths() {
-    try {
-      document.getElementById('countPath').textContent = this.state.savedPaths.length;
-      const list = document.getElementById('listPath');
-      list.innerHTML = '';
-      
-      if (this.state.savedPaths.length === 0) {
-        list.innerHTML = '<div class="dev-empty-state"><i class="fa-solid fa-route"></i><span>No routes yet</span></div>';
-        return;
-      }
-
-      this.state.savedPaths.forEach((p) => {
-        if (!p || !p.coords) return;
-        // Ensure on map
-        this.mapEngine.addLine('saved_path_' + p.id, p.coords, { color: '#0a84ff', weight: 5 });
-        
-        const div = document.createElement('div');
-        div.className = 'dev-saved-item';
-        div.innerHTML = `
-          <div class="dev-saved-item-info">
-            <span class="dev-saved-color" style="background:#0a84ff"></span>
-            <span class="dev-saved-name">${p.name}</span>
-            <span class="dev-saved-meta">${p.coords.length} waypoints</span>
-          </div>
-          <button class="dev-delete-btn" title="Delete"><i class="fa-solid fa-xmark"></i></button>
-        `;
-        // FIX: Use p.id to find/remove instead of stale index
-        div.querySelector('.dev-delete-btn').onclick = () => {
-          this.mapEngine.removeLine('saved_path_' + p.id);
-          this.state.savedPaths = this.state.savedPaths.filter(x => x.id !== p.id);
-          localStorage.setItem('dev_paths', JSON.stringify(this.state.savedPaths));
-          this.renderSavedPaths();
-          this.updateTabBadges();
-          this._toast('Route deleted', 'info');
-        };
-        list.appendChild(div);
-      });
-    } catch(e) {
-      console.warn("Cleared invalid dev_paths data", e);
-      this.state.savedPaths = [];
-      localStorage.removeItem('dev_paths');
-    }
-  }
-
   // =================== IMPORT / EXPORT ===================
   downloadAllJSON() {
     const data = {
       buildings: this.state.savedBuildings,
-      pins: this.state.savedPins,
-      paths: this.state.savedPaths
+      pins: this.state.savedPins
     };
     
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
@@ -2055,22 +2271,8 @@ class DevTools {
           // Note: imported pins metadata only — images must be in images/streetview/ manually
         }
         
-        if (data.paths && Array.isArray(data.paths)) {
-          data.paths.forEach(p => {
-            if (p.id && p.coords) {
-              if (!this.state.savedPaths.find(x => x.id === p.id)) {
-                this.state.savedPaths.push(p);
-                this.mapEngine.addLine('saved_path_' + p.id, p.coords, { color: '#0a84ff', weight: 5 });
-                imported++;
-              }
-            }
-          });
-          localStorage.setItem('dev_paths', JSON.stringify(this.state.savedPaths));
-        }
-        
         this.renderSavedBuildings();
         this.renderSavedPins();
-        this.renderSavedPaths();
         this.updateTabBadges();
         this._toast(`Imported ${imported} items!`, 'success');
       } catch (err) {

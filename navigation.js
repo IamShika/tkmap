@@ -17,7 +17,7 @@
   const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const lsSet = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const toast = (msg, type, o) => { if (typeof showToast === 'function') showToast(msg, type || 'info', o); else console.log('[toast]', msg); };
+  const toast = (msg, type, o) => { if (typeof showToast === 'function') return showToast(msg, type || 'info', o); console.log('[toast]', msg); };
 
   function tr(key, params) {
     let s = typeof t === 'function' ? t(key) : key;
@@ -27,12 +27,21 @@
 
   const SPEEDUP_DEMO = 5;          // m/s for the demo walker
   const ARROW_ID = 'nav-arrow';
-  const SRC_ROUTE = 'nav-route-src', SRC_ACC = 'nav-accuracy-src', SRC_NET = 'nav-network-src';
+  const SRC_ROUTE = 'nav-route-src', SRC_ACC = 'nav-accuracy-src', SRC_NET = 'nav-network-src', SRC_STAIRS = 'nav-stairs-src', SRC_DOORS = 'nav-doors-src';
   const NET_ZOOM_HIDE = 17.8, NET_ZOOM_FULL = 19;   // grey walkway overlay: invisible below zoom 17.8, fully shown from 19 (map min zoom is ~17)
   const EMPTY = { type: 'FeatureCollection', features: [] };
 
   // ------------------------------------------------------------------ helpers
-  const userFloor = () => (typeof currentFloor === 'number' ? currentFloor : 0) + 1;
+  const userFloor = () => (typeof currentFloor === 'number' ? currentFloor : 0) + 1;      // navigation floor = level + 1 (nav 1 = Ground)
+  // The floor the person SAID they are on (floor pill, in this building). A search that flips the viewed floor does not change it.
+  const declaredFloor = () => {
+    if (!S.floorDecl || !S.floorDecl.floor) return null;
+    const pos = S.lastPos || (typeof tracker !== 'undefined' && tracker && tracker.pos), b = pos ? buildingAt(pos) : null;
+    return (b ? b.id : null) === S.floorDecl.building ? S.floorDecl.floor : null;
+  };
+  const myFloor = () => declaredFloor() || userFloor();
+  /** navigation floor -> what people read (1 -> "G", 2 -> "1", 3 -> "2" ...) */
+  const fl = n => (typeof FloorUtil !== 'undefined' ? FloorUtil.label(Number(n) - 1) : String(n));
   const floorCount = () => (typeof FLOORS !== 'undefined' ? FLOORS.length : 6);
   const mapObj = () => (window.mapEngine && window.mapEngine.map) || null;
 
@@ -50,11 +59,18 @@
 
   function describeStep(step, route) {
     switch (step.type) {
-      case 'head': return { icon: 'navigation', text: tr('nav_head', { dir: dirWord(step.heading || 0) }) };
+      case 'head': {
+        // Landmarks beat compass bearings, especially indoors: "walk to the lift", "head for TK โดม".
+        const nxt = route && route.steps ? route.steps.find(x => x.idx > step.idx && (x.type === 'vertical')) : null;
+        if (nxt) return { icon: 'navigation', text: tr('nav_headTo', { to: tr(nxt.kind === 'elevator' ? 'nav_theLift' : 'nav_theStairs') }) };
+        const name = (S.dest && S.dest.name) || '';
+        if (name) return { icon: 'navigation', text: tr('nav_headDest', { name, dir: dirWord(step.heading || 0) }) };
+        return { icon: 'navigation', text: tr('nav_head', { dir: dirWord(step.heading || 0) }) };
+      }
       case 'turn': return { icon: TURN_ICON[step.dir] || 'straight', text: tr('nav_turn_' + step.dir) };
       case 'vertical': return {
         icon: step.kind === 'elevator' ? 'elevator' : 'stairs',
-        text: tr('nav_' + (step.kind === 'elevator' ? 'elevator' : 'stairs') + '_' + (step.up ? 'up' : 'down'), { floor: step.toFloor })
+        text: tr('nav_' + (step.kind === 'elevator' ? 'elevator' : 'stairs') + '_' + (step.up ? 'up' : 'down'), { floor: fl(step.toFloor) })
       };
       default: {
         const name = (S.dest && S.dest.name) || '';
@@ -241,10 +257,14 @@
       if (!r) { pins = []; incomplete = true; }
       else { try { pins = r.ok ? await r.json() : []; } catch (e) { pins = []; incomplete = true; } }
     }
-    const g = NC.NavGraph.build({ manual, pins });
+    // Rooms are walled: routes cannot cut through a room except at its doors.
+    const rw = typeof allPlaces !== 'undefined' && allPlaces ? NC.roomWalls(allPlaces, manual.nodes) : [];
+    const g = NC.NavGraph.build({ manual: rw.length ? Object.assign({}, manual, { walls: NC.doorGaps(manual.walls, manual.nodes).concat(rw) }) : manual, pins });
     g.incomplete = incomplete;
-    S.graph = g; S.graphPins = incomplete ? -1 : pins.length;
+    S.graph = g; S.graphPins = incomplete ? -1 : pins.length; S.manual = manual;
     drawNetwork();
+    syncGates();
+    drawStairs();
     console.log('[Nav] graph:', g.nodes.size, 'nodes,', g.edges.length, 'edges,', g.transitions.length, 'transitions', g.stats, incomplete ? '(INCOMPLETE - will retry)' : '');
     if (incomplete) {
       // Do not remember a half-loaded graph: forget it and try again shortly (max 6 times), so the path shows up as soon as the server answers.
@@ -257,24 +277,53 @@
     return g;
   }
 
+  // ------------------------------------------------------------------ building detection
+  // Which building outline is a point in (or right next to, for GPS drift)?  Building outlines are the places drawn in the
+  // dev tools whose category says "building" (or whose name starts with อาคาร / Building); a place can force it with isBuilding true/false.
+  const BUILDING_CATS = ['academic', 'อาคารอเนกประสงค์', 'โรงยิม', 'TK โดม', 'โรงเผาขยะ'];
+  const isBuildingPlace = p => p.kind ? p.kind === 'building' : p.isBuilding === true || (p.isBuilding !== false && (BUILDING_CATS.indexOf(p.category) >= 0 || /^(อาคาร|building)/i.test(p.name || '')));
+  const ringArea = c => { let a = 0; for (let i = 0, j = c.length - 1; i < c.length; j = i++) a += (c[j][1] + c[i][1]) * (c[j][0] - c[i][0]); return Math.abs(a / 2); };
+  function buildingAt(pt, margin) {
+    if (!pt || typeof allPlaces === 'undefined' || !allPlaces) return null;
+    const m = margin == null ? 12 : margin;
+    let best = null;
+    allPlaces.forEach(p => {
+      if (!p.coords || p.coords.length < 3 || !isBuildingPlace(p)) return;
+      const inside = NC.pointInPolygon(pt, p.coords);
+      const d = inside ? 0 : NC.distanceToPolygon(pt, p.coords);
+      if (d > m) return;
+      const cand = { id: p.id, name: p.name, coords: p.coords, openSides: p.openSides, inside, d, area: ringArea(p.coords) };
+      // inside beats merely close; among several, the smallest (innermost) outline, then the closest
+      if (!best || (cand.inside && !best.inside) || (cand.inside === best.inside && (cand.inside ? cand.area < best.area : cand.d < best.d))) best = cand;
+    });
+    return best;
+  }
+
   // ------------------------------------------------------------------ destination / start normalisation
   /** Accepts a search result, a place, a pin or a bare point; returns {name,lat,lng,floor,placeId,coords,id}. */
   function normalizeDest(raw, refFloor) {
-    const d = { name: raw.name || '', id: raw.id, lat: raw.lat, lng: raw.lng, placeId: null, coords: null, floor: null };
+    const d = { name: raw.name || '', id: raw.id, lat: raw.lat, lng: raw.lng, placeId: null, coords: null, openSides: null, floor: null };
     let place = null;
     if (raw.coords && raw.coords.length >= 3) place = raw;
     else if (raw.type === 'place' && typeof allPlaces !== 'undefined') place = allPlaces.find(p => p.id === raw.id) || null;
     if (place && place.coords && place.coords.length >= 3) {
       const c = NC.polygonCentroid(place.coords);
-      d.coords = place.coords; d.lat = c.lat; d.lng = c.lng; d.placeId = place.id; d.name = d.name || place.name;
+      d.coords = place.coords; d.openSides = place.openSides || null; d.lat = c.lat; d.lng = c.lng; d.placeId = place.id; d.name = d.name || place.name;
     }
+    // Pins, places and file locations store a LEVEL (G = 0, Floor 1 = 1 ...); navigation floor = level + 1.
+    // A bare point (tap on the map, "my location") already carries a navigation floor.
+    const isLevel = !!place || raw.type === 'pin' || raw.type === 'place' || raw.type === 'location';
     let f = raw.floor !== undefined ? raw.floor : (place ? place.floor : undefined);
-    if (raw.type === 'pin' && !Array.isArray(f)) f = (Number(f) || 0) + 1;          // pins are 0-indexed, everything else is a floor number
+    const toNav = n => isLevel ? n + 1 : n;
     if (Array.isArray(f)) {
-      if (f.includes('all')) f = null;
-      else { const nums = f.map(Number).filter(n => n >= 1); f = !nums.length ? null : nums.includes(refFloor) ? refFloor : Math.min(...nums); }
-    } else if (f === 'all' || f == null || !(Number(f) >= 1)) f = null;
-    else f = Number(f);
+      if (f.includes('all')) f = null;                     // "on every floor" = a building: route to its entrance on the ground
+      else {
+        const nums = f.map(Number).filter(n => !isNaN(n)).map(toNav).filter(n => n >= 1);
+        f = !nums.length ? null : nums.includes(refFloor) ? refFloor : Math.min(...nums);
+      }
+    } else if (f === 'all' || f == null || f === '' || isNaN(Number(f)) || !(toNav(Number(f)) >= 1)) f = null;
+    else f = toNav(Number(f));
+    if (f == null && (place || raw.type === 'place')) f = 1;                 // building / all-floor place -> Ground (nav floor 1)
     d.floor = f == null ? refFloor : Math.min(f, floorCount());
     return d;
   }
@@ -283,15 +332,32 @@
   async function computeRoute(start, dest) {
     let g = await ensureGraph();
     if (g.incomplete) g = await ensureGraph(true);          // last load was cut short: try once more before routing
-    const end = { lat: dest.lat, lng: dest.lng, floor: dest.floor, name: dest.name, placeId: dest.placeId };
-    let route = g.findRoute(start, end, { accessible: S.accessible });
+    const end = { lat: dest.lat, lng: dest.lng, floor: dest.floor, name: dest.name, placeId: dest.placeId, coords: dest.coords, openSides: dest.openSides };
+    // building awareness: on an upper floor, the building the person is in (GPS) / the destination is in decides which stairs / lift to use
+    const sB = start.floor > 1 ? buildingAt(start) : null;
+    const eB = end.floor > 1 ? (buildingAt(end) || (dest.coords && isBuildingPlace(dest) ? { name: dest.name, coords: dest.coords } : null)) : null;
+    const bo = { startPoly: sB && sB.coords, endPoly: eB && eB.coords };
+    // Starting on the ground inside a walk-in building (one with no door): the route may leave through any part of its wall.
+    if (start.floor === 1) {
+      const inB = buildingAt(start, 0);
+      if (inB && inB.inside && !g.doorsFor(inB.id, 1).some(d => d.floor === 1)) { bo.startCoords = inB.coords; bo.startOpen = inB.openSides; }   // ground-floor doors only
+    }
+    // Same for a destination that is a point (picked on the map, a pin) inside a walk-in building on the ground.
+    if (end.floor === 1 && !end.coords) {
+      const inE = buildingAt(end, 0);
+      if (inE && inE.inside && !g.doorsFor(inE.id, 1).some(d => d.floor === 1)) { bo.endCoords = inE.coords; bo.endOpen = inE.openSides; }
+    }
+    let route = g.findRoute(start, end, Object.assign({ accessible: S.accessible }, bo));
     let notice = null;
     if (!route) {
-      if (S.accessible && g.findRoute(start, end, {})) return { error: tr('nav_noAccessible') };
-      if (start.floor === end.floor) { route = NC.directRoute(start, end); notice = tr('nav_approx'); }
-      else return { error: tr('nav_noRouteFloor', { a: start.floor, b: end.floor }) };
+      if (S.accessible && g.findRoute(start, end, bo)) return { error: tr('nav_noAccessible') };
+      route = g.findRouteNear(start, end, Object.assign({ accessible: S.accessible }, bo));   // follow the paths as close as they go, dashed for the rest
+      if (route) notice = tr(route.meta && route.meta.startNear ? 'nav_approx_out' : 'nav_approx_near');
+      else if (start.floor === end.floor) { route = NC.directRoute(start, end); notice = tr('nav_approx'); }
+      else return { error: tr('nav_noRouteFloor', { a: fl(start.floor), b: fl(end.floor) }) };
     }
-    return route ? { route, notice } : { error: tr('nav_noRoute') };
+    if (route && route.meta && route.meta.approx && !notice) notice = tr('nav_approx');      // walked to the nearest stairs / lift on a floor with no drawn path
+    return route ? { route, notice, building: sB ? sB.name : null } : { error: tr('nav_noRoute') };
   }
 
   // ------------------------------------------------------------------ map layers
@@ -327,6 +393,16 @@
             'line-blur': 0.6
           } }, firstSymbol ? firstSymbol.id : undefined);
       }
+      if (!map.getSource(SRC_STAIRS)) map.addSource(SRC_STAIRS, { type: 'geojson', data: EMPTY });
+      {
+        // Stairs / lift outlines drawn in the Map Editor, on the floor being viewed
+        addLayer({ id: 'nav-stairs-fill', type: 'fill', source: SRC_STAIRS, minzoom: 17, paint: { 'fill-color': ['get', 'c'], 'fill-opacity': 0.25 } });
+        addLayer({ id: 'nav-stairs-line', type: 'line', source: SRC_STAIRS, minzoom: 17, paint: { 'line-color': ['get', 'c'], 'line-width': 2, 'line-opacity': 0.9 } });
+      }
+      if (!map.getSource(SRC_DOORS)) map.addSource(SRC_DOORS, { type: 'geojson', data: EMPTY });
+      // Doors from the Map Editor: small white dot with a blue ring on the room edge (room outlines are blue too)
+      addLayer({ id: 'nav-doors', type: 'circle', source: SRC_DOORS, minzoom: 18,
+        paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 18, 2.5, 21, 5.5], 'circle-color': '#ffffff', 'circle-stroke-color': '#1a73e8', 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 18, 1.5, 21, 2.5] } });
       if (!map.getSource(SRC_ACC)) map.addSource(SRC_ACC, { type: 'geojson', data: EMPTY });
       {
         addLayer({ id: 'nav-accuracy-fill', type: 'fill', source: SRC_ACC, paint: { 'fill-color': '#1a73e8', 'fill-opacity': 0.13 } });
@@ -344,6 +420,7 @@
       S.layersReady = true;
       applyFloorFilter();
       drawNetwork();
+      drawStairs();
       return true;
     } catch (e) { console.warn('[Nav] map layers not ready yet, will retry:', e && e.message); S.layersReady = false; return false; }
   }
@@ -361,7 +438,97 @@
     set('nav-route-line', ['all', ['==', ['get', 'passed'], false], ['==', ['get', 'connector'], false]]);
     set('nav-route-connector', ['all', ['==', ['get', 'passed'], false], ['==', ['get', 'connector'], true]]);
     set('nav-route-arrows', ['all', ['==', ['get', 'passed'], false], ['==', ['get', 'connector'], false]]);
-    set('nav-accuracy-fill'); set('nav-accuracy-line'); set('nav-network');
+    set('nav-accuracy-fill'); set('nav-accuracy-line'); set('nav-network'); set('nav-stairs-fill'); set('nav-stairs-line'); set('nav-doors');
+  }
+
+  /**
+   * School gates: graph nodes of type "gate" show as numbered blue circles. Hover (desktop) or tap (phone) shows the
+   * name the editor typed, e.g. "Gate 1". Plain DOM markers, so they need no map font and no layer bookkeeping.
+   */
+  function syncGates() {
+    const map = mapObj(); if (!map || !window.maplibregl) return;
+    (S.markers.gates || []).forEach(m => m.remove());
+    S.markers.gates = [];
+    if (S.gatePopup) { S.gatePopup.remove(); S.gatePopup = null; }
+    if (!S.graph) return;
+    S.graph.nodes.forEach(n => {
+      if (n.type !== 'gate') return;
+      const label = n.name || (tr('gate_word') + ' ' + (n.num || ''));
+      const el = document.createElement('button');
+      el.type = 'button'; el.className = 'gate-marker'; el.textContent = n.num || '•';
+      el.setAttribute('aria-label', label.trim());
+      const show = () => {
+        if (S.gatePopup) S.gatePopup.remove();
+        S.gatePopup = new maplibregl.Popup({ closeButton: false, offset: 18, className: 'gate-popup' })
+          .setLngLat([n.lng, n.lat]).setHTML('<b>' + esc(label.trim()) + '</b>').addTo(map);
+      };
+      el.addEventListener('mouseenter', show);
+      el.addEventListener('mouseleave', () => { if (S.gatePopup) { S.gatePopup.remove(); S.gatePopup = null; } });
+      el.addEventListener('click', e => { e.stopPropagation(); show(); });
+      el.addEventListener('focus', show);
+      S.markers.gates.push(new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat([n.lng, n.lat]).addTo(map));
+    });
+  }
+
+  /** Outline of a stairs/lift node: the corners drawn in the editor, else its box (w x d m, rotated), else none. [[lng,lat]] */
+  function stairOutline(n) {
+    if (n.poly && n.poly.length >= 3) return n.poly.map(q => [q[1], q[0]]);
+    if (!n.box || !(n.box.w > 0) || !(n.box.d > 0)) return null;
+    const r = (n.box.rot || 0) * Math.PI / 180, mLat = 111320, mLng = 111320 * Math.cos(n.lat * Math.PI / 180);
+    return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, y]) => {
+      const dx = x * n.box.w / 2, dy = y * n.box.d / 2, e = dx * Math.cos(r) + dy * Math.sin(r), nn = -dx * Math.sin(r) + dy * Math.cos(r);
+      return [n.lng + e / mLng, n.lat + nn / mLat];
+    });
+  }
+  /**
+   * Stairs and lifts from the Map Editor: outline on each floor it reaches plus a round icon. Tap the icon for its name
+   * and the floors it serves. DOM markers like the gates, shown only on the floor being viewed.
+   */
+  function drawStairs() {
+    const map = mapObj(); if (!map || !window.maplibregl) return;
+    (S.markers.stairs || []).forEach(v => v.marker.remove());
+    S.markers.stairs = [];
+    const nodes = (S.manual && S.manual.nodes) || {}, trs = (S.manual && S.manual.transitions) || [], feats = [];
+    Object.keys(nodes).forEach(id => {
+      const n = nodes[id]; if (!n || (n.type !== 'stairs' && n.type !== 'elevator')) return;
+      const floor = n.floor || 1, lift = n.type === 'elevator', ring = stairOutline(n);
+      if (ring) feats.push({ type: 'Feature', properties: { floor, c: lift ? '#00796b' : '#e66a00' }, geometry: { type: 'Polygon', coordinates: [ring.concat([ring[0]])] } });
+      const t = trs.find(x => (x.nodes || []).includes(id)), fl = (t ? t.nodes : [id]).map(o => nodes[o] && (nodes[o].floor || 1)).filter(Boolean).sort((a, b) => a - b);
+      const name = n.name || tr(lift ? 'lift_word' : 'stairs_word');
+      const served = fl.length > 1 ? tr('floors_served', { from: fl0(fl[0]), to: fl0(fl[fl.length - 1]) }) : '';
+      const el = document.createElement('button');
+      el.type = 'button'; el.className = 'stairs-marker' + (lift ? ' lift' : '');
+      el.innerHTML = '<span class="material-symbols-rounded" aria-hidden="true">' + (lift ? 'elevator' : 'stairs') + '</span>';
+      el.addEventListener('click', e => {
+        e.stopPropagation();
+        if (S.gatePopup) S.gatePopup.remove();
+        S.gatePopup = new maplibregl.Popup({ closeButton: false, offset: 16, className: 'gate-popup' })
+          .setLngLat([n.lng, n.lat]).setHTML('<b>' + esc(name) + '</b>' + (served ? '<br>' + esc(served) : '')).addTo(map);
+      });
+      const m = new maplibregl.Marker({ element: el, anchor: 'center' }).setLngLat([n.lng, n.lat]).addTo(map);
+      m.getElement().style.display = floor === userFloor() ? '' : 'none';
+      el.setAttribute('aria-label', (name + (served ? ', ' + served : '')).trim());   // after addTo: MapLibre sets 'Map marker'
+      S.markers.stairs.push({ marker: m, floor });
+    });
+    if (map.getSource(SRC_STAIRS)) map.getSource(SRC_STAIRS).setData({ type: 'FeatureCollection', features: feats });
+    const doors = Object.values(nodes).filter(n => n && n.type === 'door' && isFinite(n.lat) && isFinite(n.lng))
+      .map(n => ({ type: 'Feature', properties: { floor: n.floor || 1 }, geometry: { type: 'Point', coordinates: [n.lng, n.lat] } }));
+    if (map.getSource(SRC_DOORS)) map.getSource(SRC_DOORS).setData({ type: 'FeatureCollection', features: doors });
+    if (!S.stairsZoomHooked) { S.stairsZoomHooked = true; const z = () => document.body.classList.toggle('stairs-far', map.getZoom() < 17); map.on('zoom', z); z(); }
+  }
+  const fl0 = f => (typeof FloorUtil !== 'undefined' && FloorUtil.label ? FloorUtil.label(f - 1) : (f === 1 ? 'G' : String(f - 1)));
+
+  /** A "gap" line (someone has to walk across open ground to an unlinked door) is drawn as a gentle dashed curve. */
+  function curveCoords(c) {
+    if (!c || c.length !== 2) return c;
+    const [a, b] = c, mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+    const dx = b[0] - a[0], dy = b[1] - a[1];
+    const k = 0.22, cx = mx - dy * k, cy = my + dx * k, out = [];
+    for (let i = 0; i <= 16; i++) {
+      const t = i / 16, u = 1 - t;
+      out.push([u * u * a[0] + 2 * u * t * cx + t * t * b[0], u * u * a[1] + 2 * u * t * cy + t * t * b[1]]);
+    }
+    return out;
   }
 
   /** Put every walk edge of the routing graph on the map as a faint line (filtered to the current floor). */
@@ -374,6 +541,7 @@
       const adj = new Map();
       const link = (x, y) => { if (!adj.has(x)) adj.set(x, new Set()); adj.get(x).add(y); };
       g.edges.forEach(e => {
+        if (e.source === 'area') return;               // open-area mesh is not a drawn path
         const a = g.nodes.get(e.a), b = g.nodes.get(e.b);
         if (a && b && a.floor === b.floor && e.a !== e.b) { link(e.a, e.b); link(e.b, e.a); }
       });
@@ -402,6 +570,7 @@
     S.networkVisible = !!v;
     const map = mapObj();
     if (map && map.getLayer('nav-network')) map.setLayoutProperty('nav-network', 'visibility', v ? 'visible' : 'none');
+    document.body.classList.toggle('gates-hidden', !v);
   }
 
 
@@ -420,7 +589,7 @@
     const lines = NC.routeLines(S.route, progress);
     src.setData({
       type: 'FeatureCollection',
-      features: lines.map(l => ({ type: 'Feature', properties: { floor: l.floor, passed: l.passed, connector: l.connector }, geometry: { type: 'LineString', coordinates: l.coords } }))
+      features: lines.map(l => ({ type: 'Feature', properties: { floor: l.floor, passed: l.passed, connector: l.connector }, geometry: { type: 'LineString', coordinates: l.connector ? curveCoords(l.coords) : l.coords } }))
     });
     S.lastDrawnProgress = progress == null ? -99 : progress;
     bringToFront();
@@ -468,7 +637,7 @@
     S.markers.dest._floor = S.route.endFloor;
     S.route.steps.forEach(st => {
       if (st.type !== 'vertical') return;
-      const e = makeEl('<span class="material-symbols-rounded">' + (st.kind === 'elevator' ? 'elevator' : 'stairs') + '</span><b>' + (st.toFloor) + '</b>', 'nav-vertical-pin');
+      const e = makeEl('<span class="material-symbols-rounded">' + (st.kind === 'elevator' ? 'elevator' : 'stairs') + '</span><b>' + fl(st.toFloor) + '</b>', 'nav-vertical-pin');
       const m = new maplibregl.Marker({ element: e, anchor: 'center' }).setLngLat([st.point.lng, st.point.lat]).addTo(map);
       S.markers.vertical.push({ marker: m, floor: st.floor });
     });
@@ -478,6 +647,7 @@
     const f = userFloor();
     if (S.markers.dest) S.markers.dest.getElement().style.display = S.markers.dest._floor === f ? '' : 'none';
     S.markers.vertical.forEach(v => { v.marker.getElement().style.display = v.floor === f ? '' : 'none'; });
+    (S.markers.stairs || []).forEach(v => { v.marker.getElement().style.display = v.floor === f ? '' : 'none'; });
   }
 
   function fitRoute() {
@@ -506,6 +676,7 @@
   function showPanel(show) {
     const p = $('navigationPanel'); if (!p) return;
     p.classList.toggle('active', show);
+    p.inert = !show;                                   // an idle panel sits off-screen: keep it out of the tab order
     document.body.classList.toggle('nav-panel-open', show);
     requestAnimationFrame(setPanelHeightVar);
     setTimeout(setPanelHeightVar, 450);
@@ -542,7 +713,7 @@
     const E = panelEls(); if (!E.list || !S.route) return;
     E.list.innerHTML = S.route.steps.map((st, i) => {
       const d = describeStep(st, S.route);
-      const dist = st.type === 'arrive' ? '' : (st.type === 'vertical' ? tr('nav_floorShort', { floor: st.toFloor }) : fmtDist(st.distance));
+      const dist = st.type === 'arrive' ? '' : (st.type === 'vertical' ? tr('nav_floorShort', { floor: fl(st.toFloor) }) : fmtDist(st.distance));
       const cls = i < activeIdx ? 'done' : i === activeIdx ? 'active' : '';
       return '<button type="button" class="nav-step ' + cls + '" data-i="' + i + '"><span class="material-symbols-rounded">' + d.icon + '</span><span class="nav-step-text">' + esc(d.text) + '</span><span class="nav-step-dist">' + esc(dist) + '</span></button>';
     }).join('');
@@ -585,21 +756,37 @@
     E.start.textContent = tr('nav_start');
     E.end.style.display = nav ? '' : 'none';
     E.end.textContent = S.mode === 'arrived' ? tr('nav_close') : tr('nav_end');
-    $('navTools').style.display = nav ? '' : 'none';
+    $('navTools').style.display = '';
+    $('navTools').classList.toggle('preview', !nav);                 // preview shows only the labelled lift-only toggle
     const demoBtn = $('navDemoBtn'); if (demoBtn) demoBtn.style.display = window.devMode ? '' : 'none';
     $('navVoiceBtn').classList.toggle('on', S.voice);
     $('navVoiceBtn').querySelector('span').textContent = S.voice ? 'volume_up' : 'volume_off';
-    $('navAccessBtn').classList.toggle('on', S.accessible);
+    $('navAccessBtn').classList.toggle('on', S.accessible); $('navAccessBtn').setAttribute('aria-pressed', S.accessible ? 'true' : 'false');
     S.lastRenderedStep = -2;
     renderStats(); renderBanner(null); setNotice();
     updateStaticLabels();
   }
 
   function updateStaticLabels() {
-    const set = (id, key) => { const el = $(id); if (el) { el.title = tr(key); el.setAttribute('aria-label', tr(key)); } };
+    const set = (id, key) => { const el = $(id); const v = tr(key); if (el && v && v !== key) { el.title = v; el.setAttribute('aria-label', v); } };      // keep the Thai default from index.html until translations are loaded
     set('navPrevBtn', 'nav_prevStep'); set('navNextBtn', 'nav_nextStep'); set('navLocBtn', 'nav_setLocation');
     set('navVoiceBtn', 'nav_voice'); set('navAccessBtn', 'nav_avoidStairs'); set('navDemoBtn', 'nav_demo');
-    set('navToggleSteps', 'nav_steps'); set('navCloseBtn', 'nav_end'); set('navMinBtn', S.minimized ? 'nav_expand' : 'nav_collapse');
+    { const l = $('navAccessLabel'), v = tr('nav_liftOnly'); if (l && v && v !== 'nav_liftOnly') l.textContent = v; }
+    set('navToggleSteps', 'nav_steps'); set('navCloseBtn', S.mode === 'navigating' ? 'nav_end' : 'nav_cancelPreview'); set('navMinBtn', S.minimized ? 'nav_expand' : 'nav_collapse');
+  }
+
+  // ------------------------------------------------------------------ "where am I" chip (next to the floor pill)
+  function updateWhereChip() {
+    const chip = $('whereChip'); if (!chip) return;
+    const pos = S.lastPos || (tracker && tracker.pos);
+    const b = pos ? buildingAt(pos) : null;
+    if (!b) { chip.hidden = true; return; }
+    // GPS knows the building, not the floor: the floor is shown only after the person has picked it in the floor pill here
+    const declared = S.floorDecl && S.floorDecl.building === b.id;
+    const prm = { name: b.name, floor: fl(declared ? S.floorDecl.floor : userFloor()) };
+    $('whereChipText').textContent = tr(declared ? 'where_chip' : 'where_chip_ask', prm);
+    chip.setAttribute('aria-label', tr(declared ? 'where_chip_aria' : 'where_chip_ask_aria', prm));
+    chip.hidden = false;
   }
 
   // ------------------------------------------------------------------ voice + wake lock
@@ -637,7 +824,15 @@
   }
 
   function gotoFloor(f) {
-    if (f >= 1 && f <= floorCount() && f !== userFloor() && typeof switchFloor === 'function') switchFloor(f - 1);
+    if (f >= 1 && f <= floorCount() && f !== userFloor() && typeof switchFloor === 'function') { S.progFloor = true; try { switchFloor(f - 1); } finally { S.progFloor = false; } }
+  }
+
+  /** "You are in Building 3 · Floor 2" (+ the approximate-route warning when there is one) */
+  function routeNotice(res, start) {
+    let where = res.building && start && start.floor > 1 ? (declaredFloor() ? tr('nav_inBuilding', { name: res.building, floor: fl(start.floor) }) : tr('nav_inBuildingOnly', { name: res.building })) : '';
+    if (where && res.route.meta && res.route.meta.byBuilding && !res.route.meta.startInBuilding) where += ' · ' + tr('nav_noLiftInBuilding');
+    if (res.notice) return { text: where ? where + ' · ' + res.notice : res.notice, kind: 'warn' };
+    return where ? { text: where, kind: 'info' } : null;
   }
 
   async function startRoute(start, destRaw, opts) {
@@ -645,7 +840,7 @@
     if (S.busy) return false;
     S.busy = true;
     try {
-      const dest = normalizeDest(destRaw, start.floor);
+      const dest = opts.normalized ? destRaw : normalizeDest(destRaw, start.floor);
       const res = await computeRoute(start, dest);
       if (!res.route) { toast(res.error, 'error', { duration: 4500 }); return false; }
       if (res.route.total < 8 && res.route.startFloor === res.route.endFloor) { toast(tr('nav_alreadyHere'), 'info'); return false; }
@@ -653,7 +848,7 @@
       if (typeof closeAllSidebars === 'function') closeAllSidebars();
       closePicker();
       S.dest = dest; S.start = start; S.mode = 'preview';
-      S.baseNotice = res.notice ? { text: res.notice, kind: 'warn' } : null; S.dynNotice = null;
+      S.baseNotice = routeNotice(res, start); S.dynNotice = null;
       gotoFloor(start.floor);
       installRoute(res.route);
       showPanel(true);
@@ -661,7 +856,7 @@
       legacy.currentDestinationId = dest.id || dest.placeId || null;
       if (typeof renderPlaces === 'function') renderPlaces();
       if (dest.floor !== start.floor || res.route.endFloor !== start.floor) {
-        const n = tr('nav_destFloorHint', { floor: res.route.endFloor });
+        const n = tr('nav_destFloorHint', { floor: fl(res.route.endFloor) });
         S.baseNotice = S.baseNotice || { text: n, kind: 'info' };
         setNotice();
       }
@@ -672,7 +867,7 @@
 
   function begin() {
     if (!S.route || (S.mode !== 'preview' && S.mode !== 'arrived')) return;
-    S.mode = 'navigating';
+    S.mode = 'navigating'; S.beganAt = Date.now();
     { const p = $('navigationPanel'); if (p) p.classList.remove('steps-open'); setMinimized(true); }   // keep the map visible while walking
     S.rp.reset(S.route);
     S.follow = true; S.lastRenderedStep = -2; S.spokenStep = -1;
@@ -726,7 +921,7 @@
     if (!S.dest || S.busy) return;
     S.lastReroute = Date.now();
     dyn(tr('nav_rerouting'), 'info');
-    const start = { lat: pos.lat, lng: pos.lng, floor: userFloor(), name: tr('nav_myLocation'), source: pos.source === 'sim' ? 'sim' : (pos.source === 'manual' ? 'manual' : 'gps') };
+    const start = { lat: pos.lat, lng: pos.lng, floor: myFloor(), name: tr('nav_myLocation'), source: pos.source === 'sim' ? 'sim' : (pos.source === 'manual' ? 'manual' : 'gps') };
     const res = await computeRoute(start, S.dest);
     if (!res.route) { dyn(null); toast(res.error, 'error'); return; }
     S.baseNotice = res.notice ? { text: res.notice, kind: 'warn' } : null;
@@ -743,13 +938,14 @@
   function onPosition(pos, force) {
     S.lastPos = pos;
     updateUserMarker(pos);
+    updateWhereChip();
     if (S.mode !== 'navigating' || !S.rp) { followCamera(pos); return; }
-    const u = S.rp.update({ lat: pos.lat, lng: pos.lng, floor: userFloor(), accuracy: pos.accuracy });
+    const u = S.rp.update({ lat: pos.lat, lng: pos.lng, floor: myFloor(), accuracy: pos.accuracy });
 
     if (u.status === 'arrived') { renderBanner(u); renderStats(); arrive(); return; }
 
     if (u.status === 'wrongFloor') {
-      dyn(tr('nav_wrongFloor', { floor: u.expectedFloor }), 'warn', () => gotoFloor(u.expectedFloor));
+      dyn(tr('nav_wrongFloor', { floor: fl(u.expectedFloor) }), 'warn', () => gotoFloor(u.expectedFloor));
     } else if (u.status === 'off') {
       const manualHold = Date.now() < S.manualStepUntil;
       if (u.offCount >= 3 && !manualHold && pos.source !== 'manual' && Date.now() - S.lastReroute > 8000) { reroute(pos); return; }
@@ -775,12 +971,43 @@
 
   function onFloorChange() {
     applyFloorFilter(); refreshMarkerFloors();
+    updateWhereChip();
+    if (!S.progFloor && !S.floorBySearch && !onPersonPickedFloor() && S.mode === 'preview' && S.route) floorView();
     const map = mapObj();
     if (S.layersReady && S.lastPos && map.getSource(SRC_ACC)) updateUserMarker(S.lastPos);
     if (S.mode === 'navigating' && S.lastPos) {
       S.dynNotice && S.dynNotice.kind === 'warn' && dyn(null);
       onPosition(S.lastPos, true);
     }
+  }
+
+  // The floor pill means "I am on this floor". With a live position (GPS / manual) we name the building the person is in,
+  // and a route preview that starts from "my location" is recomputed for that floor (unless the route already uses it,
+  // in which case the person is just looking at another part of the route).
+  function onPersonPickedFloor() {
+    const pos = S.lastPos || tracker.pos;
+    const f = userFloor();
+    const b = pos && f > 1 ? buildingAt(pos) : null;
+    if (S.mode === 'preview' && S.start && S.dest && S.start.source !== 'picked' && pos && f !== S.start.floor
+        && !(S.route && S.route.points.some(p => p.floor === f)) && !S.busy) {
+      const start = { lat: pos.lat, lng: pos.lng, floor: f, name: S.start.name, source: S.start.source, accuracy: pos.accuracy };
+      startRoute(start, S.dest, { normalized: true });
+      return true;
+    }
+    return false;
+  }
+
+  // Previewing a route and looking at another floor: fit the map to the route part on THIS floor, or say there is none.
+  function floorView() {
+    const f = userFloor();
+    if (S.route.points.some(p => p.floor === f)) {
+      if (S.dynNotice && S.dynNotice.tag === 'floor') dyn(null);
+      fitRoute();
+      return;
+    }
+    const to = S.route.startFloor;
+    dyn(tr('nav_floorEmpty') + ' · ' + tr('nav_showFloor', { floor: fl(to) }), 'info', () => gotoFloor(to));
+    if (S.dynNotice) S.dynNotice.tag = 'floor';
   }
 
   // manual stepping (tap a step, or ‹ ›), for when GPS is weak/unavailable indoors
@@ -893,13 +1120,16 @@
   }
 
   /** Current position, starting GPS if needed. Resolves null (after explaining) when none is available. */
-  async function acquirePosition() {
+  async function acquirePosition(quiet) {
+    S.gpsFail = null;
     const p = tracker.pos;
     if (p && (p.source !== 'gps' || Date.now() - p.ts < 60000)) return p;
-    toast(tr('nav_gpsSearching'), 'info', { duration: 2000 });
+    const searching = toast(tr('nav_gpsSearching'), 'info', { duration: 9000 });
+    const done = () => { if (searching && typeof hideToast === 'function') hideToast(searching); };   // "searching" must not outlive the answer
     try {
-      return await Promise.race([tracker.start(), new Promise((_, rej) => setTimeout(() => rej({ code: 'timeout' }), 9000))]);
-    } catch (e) { explainGpsFailure(e); updateGpsBtn(); return null; }
+      const pos = await Promise.race([tracker.start(), new Promise((_, rej) => setTimeout(() => rej({ code: 'timeout' }), 9000))]);
+      done(); return pos;
+    } catch (e) { done(); S.gpsFail = (e && e.code) || 'error'; if (!quiet) explainGpsFailure(e); updateGpsBtn(); return null; }
   }
 
   async function onGpsButton() {
@@ -936,7 +1166,7 @@
       if (has(p.name) || has(p.category) || (p.category && has(tr(p.category)))) push({ type: 'place', id: p.id, name: p.name, sub: tr(p.category), floor: p.floor, coords: p.coords });
     });
     if (typeof allPins !== 'undefined') allPins.forEach(p => {
-      if (has(p.name)) push({ type: 'pin', id: p.id, name: p.name, sub: tr('nav_floorShort', { floor: (Number(p.floor) || 0) + 1 }), floor: p.floor, lat: p.lat, lng: p.lng });
+      if (has(p.name)) push({ type: 'pin', id: p.id, name: p.name, sub: tr('nav_floorShort', { floor: FloorUtil.label(p.floor) }), floor: p.floor, lat: p.lat, lng: p.lng });
     });
     if (typeof locationsFromFile !== 'undefined') locationsFromFile.forEach(l => {
       if (has(l.name) || (l.keywords || []).some(has)) push({ type: 'location', id: l.id, name: l.name, floor: l.floor, lat: l.lat, lng: l.lng });
@@ -949,9 +1179,9 @@
   function buildPicker() {
     if (P.el) return;
     const el = document.createElement('div');
-    el.id = 'navPicker'; el.className = 'nav-picker'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Directions');
+    el.id = 'navPicker'; el.className = 'nav-picker'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', tr('nav_directions'));
     el.innerHTML =
-      '<div class="nav-picker-head"><span class="material-symbols-rounded">directions</span><b id="npTitle"></b><button type="button" id="npClose" class="np-icon" aria-label="Close">×</button></div>' +
+      '<div class="nav-picker-head"><span class="material-symbols-rounded">directions</span><b id="npTitle"></b><button type="button" id="npClose" class="np-icon ui-close" aria-label="' + tr('close') + '"><span class="material-symbols-rounded" aria-hidden="true">close</span></button></div>' +
       '<div class="np-rows">' +
       '  <div class="np-dots"><i class="np-dot from"></i><i class="np-line"></i><i class="np-dot to"></i></div>' +
       '  <div class="np-inputs">' +
@@ -974,7 +1204,7 @@
     };
     [['from', from], ['to', to]].forEach(([which, inp]) => {
       inp.addEventListener('focus', () => { inp.select(); refresh(which); });
-      inp.addEventListener('input', () => { inp.dataset.mine = '0'; if (which === 'from') P.from = undefined; else P.to = null; refresh(which); });
+      inp.addEventListener('input', () => { inp.dataset.mine = '0'; if (which === 'from') P.from = undefined; else P.to = null; syncGo(); refresh(which); });
       inp.addEventListener('keydown', e => {
         if (e.key === 'Enter') { e.preventDefault(); const first = $('npSuggest').querySelector('.np-item'); if (first) first.click(); else go(); }
         if (e.key === 'Escape') closePicker();
@@ -987,7 +1217,7 @@
     $('npSwap').onclick = () => {
       const f = P.from, d = P.to;
       P.from = d ? Object.assign({}, d, { source: 'picked' }) : undefined; P.to = f === null ? { name: tr('nav_myLocation'), mine: true } : f || null;
-      if (P.to && P.to.mine) { /* swapping "my location" into the destination: use the live position as a point */ const p = tracker.pos; P.to = p ? { name: tr('nav_myLocation'), lat: p.lat, lng: p.lng, floor: userFloor(), type: 'point' } : null; }
+      if (P.to && P.to.mine) { /* swapping "my location" into the destination: use the live position as a point */ const p = tracker.pos; P.to = p ? { name: tr('nav_myLocation'), lat: p.lat, lng: p.lng, floor: myFloor(), type: 'point' } : null; }
       syncPicker();
     };
     $('npAccess').onchange = e => { S.accessible = e.target.checked; lsSet('nav_accessible', S.accessible ? '1' : '0'); const b = $('navAccessBtn'); if (b) b.classList.toggle('on', S.accessible); };
@@ -997,8 +1227,13 @@
 
   function renderSuggest(which, q) {
     const box = $('npSuggest'); if (!box) return;
-    const items = searchAll(q);
-    if (!q.trim()) { box.innerHTML = ''; return; }
+    let items = searchAll(q);
+    if (!q.trim()) {
+      if (which !== 'from' || P.from !== undefined || typeof allPlaces === 'undefined') { box.innerHTML = ''; return; }
+      // no GPS start: offer the buildings as one-tap start points
+      items = allPlaces.filter(p => p && p.kind === 'building' && p.name && p.coords).slice(0, 8).map(p => ({ type: 'place', id: p.id, name: p.name, coords: p.coords, floor: p.floor, sub: tr('nav_quickStart') }));
+      if (!items.length) { box.innerHTML = ''; return; }
+    }
     box.innerHTML = items.length
       ? items.map((it, i) => '<button type="button" class="np-item" role="option" data-i="' + i + '"><span class="material-symbols-rounded">' + (it.type === 'place' ? 'place' : 'pin_drop') + '</span><span class="np-name">' + esc(it.name) + '</span><span class="np-sub">' + esc(it.sub || '') + '</span></button>').join('')
       : '<div class="np-empty">' + esc(tr('nav_noResults')) + '</div>';
@@ -1025,7 +1260,11 @@
     $('npAccessLbl').textContent = tr('nav_avoidStairs');
     $('npAccess').checked = S.accessible;
     $('npMyLoc').title = tr('nav_myLocation'); $('npFromMap').title = tr('nav_chooseOnMap'); $('npToMap').title = tr('nav_chooseOnMap'); $('npSwap').title = tr('nav_swap');
+    ['npMyLoc', 'npFromMap', 'npToMap', 'npSwap'].forEach(id => $(id).setAttribute('aria-label', $(id).title));
+    syncGo();
   }
+  // "Get route" only works once there is a start and a destination
+  function syncGo() { const g = $('npGo'); if (g) g.disabled = P.from === undefined || !P.to || !P.to.name; }
 
   function msg(text) { const m = $('npMsg'); if (!m) return; m.hidden = !text; m.textContent = text || ''; }
 
@@ -1034,7 +1273,7 @@
     buildPicker();
     if (typeof closeAllSidebars === 'function') closeAllSidebars();
     if (S.mode === 'preview') cleanupRoute(false);
-    P.from = opts.from !== undefined ? opts.from : null;
+    P.from = 'from' in opts ? opts.from : null;      // undefined = no start chosen yet (GPS failed)
     P.to = opts.to || null;
     syncPicker(); msg(opts.message || '');
     $('npSuggest').innerHTML = '';
@@ -1067,12 +1306,13 @@
       const n = normalizeDest(opts.from, userFloor());
       start = { lat: n.lat, lng: n.lng, floor: opts.from.floorNum || n.floor, name: opts.from.name, source: 'picked' };
     } else {
-      const pos = await acquirePosition();
+      const pos = await acquirePosition(true);       // the picker explains the failure itself (no second toast)
       if (!pos) {
-        openPicker({ to: destRaw, from: undefined, focus: 'from', message: tr('nav_outside') });
+        const why = S.gpsFail === 'outside' ? 'nav_outside' : S.gpsFail === 'denied' ? 'nav_startDenied' : 'nav_startNoFix';
+        openPicker({ to: destRaw, from: undefined, focus: 'from', message: tr(why) });
         return false;
       }
-      start = { lat: pos.lat, lng: pos.lng, floor: userFloor(), name: tr('nav_myLocation'), accuracy: pos.accuracy, source: pos.source === 'manual' ? 'manual' : pos.source === 'sim' ? 'sim' : 'gps' };
+      start = { lat: pos.lat, lng: pos.lng, floor: myFloor(), name: tr('nav_myLocation'), accuracy: pos.accuracy, source: pos.source === 'manual' ? 'manual' : pos.source === 'sim' ? 'sim' : 'gps' };
       updateUserMarker(pos); updateGpsBtn();
     }
     const ok = await startRoute(start, destRaw, opts);
@@ -1103,6 +1343,7 @@
         b.addEventListener('click', ev => {
           ev.stopPropagation();
           const sr = $('searchRecommendations'); if (sr) sr.classList.remove('active');
+          if (window.clearResultDots) window.clearResultDots();
           const si = $('searchInput'); if (si) si.value = '';
           if (window.SearchHistory) window.SearchHistory.add(results[i]);
           navigateTo(results[i], {});
@@ -1118,8 +1359,16 @@
     const orig = window.switchFloor;
     if (typeof orig !== 'function' || orig.__navHooked) return;
     const hooked = function (i) {
+      const bySearch = window.__floorSource === 'search';
+      window.__floorSource = null;
+      S.floorBySearch = bySearch;
+      if (!bySearch && i !== undefined) {
+        const pos = S.lastPos || (tracker && tracker.pos), b = pos ? buildingAt(pos) : null;
+        S.floorDecl = { building: b ? b.id : null, floor: i + 1 };   // pill index = level, nav floor = level + 1
+      }
       orig.apply(this, arguments);
       onFloorChange();
+      S.floorBySearch = false;
       if (typeof renderPlaces === 'function') renderPlaces();
     };
     hooked.__navHooked = true;
@@ -1129,11 +1378,15 @@
   function wireDom() {
     const gps = $('gpsBtn');
     if (gps) gps.addEventListener('click', onGpsButton);
+    const wc = $('whereChip');
+    if (wc) wc.addEventListener('click', () => { if (typeof toggleFloorPill === 'function') toggleFloorPill(); });
     const dir = document.querySelector('.gm-search-directions');
     if (dir) dir.addEventListener('click', e => { e.stopPropagation(); openPicker({ focus: 'to' }); });
 
-    $('navCloseBtn').addEventListener('click', end);
-    $('endNavBtn').addEventListener('click', end);
+    // a double-tap on Start must not also end the trip it just began
+    const guardedEnd = () => { if (S.mode === 'navigating' && Date.now() - (S.beganAt || 0) < 900) return; end(); };
+    $('navCloseBtn').addEventListener('click', guardedEnd);
+    $('endNavBtn').addEventListener('click', guardedEnd);
     $('startNavBtn').addEventListener('click', begin);
     $('navMinBtn').addEventListener('click', () => setMinimized(!S.minimized));
     $('navToggleSteps').addEventListener('click', () => {
@@ -1154,7 +1407,7 @@
       S.accessible = !S.accessible; lsSet('nav_accessible', S.accessible ? '1' : '0'); renderPanel();
       if (S.dest && S.start) {
         const pos = (S.mode === 'navigating' && S.lastPos) ? S.lastPos : null;
-        const start = pos ? { lat: pos.lat, lng: pos.lng, floor: userFloor(), source: S.start.source, name: S.start.name } : S.start;
+        const start = pos ? { lat: pos.lat, lng: pos.lng, floor: myFloor(), source: S.start.source, name: S.start.name } : S.start;
         const mode = S.mode;
         const res = await computeRoute(start, S.dest);
         if (!res.route) { toast(res.error, 'error'); S.accessible = !S.accessible; lsSet('nav_accessible', S.accessible ? '1' : '0'); renderPanel(); return; }
@@ -1200,7 +1453,7 @@
     navigateTo, openPicker, closePicker, end, begin, stepTo, tracker, S,
     reloadGraph: () => { graphPromise = null; return ensureGraph(true); },
     getGraph: () => S.graph, setNetworkVisible, refreshNetwork: drawNetwork, ensureGraph, setManualLocation, chooseManualLocation, pickOnMap,
-    computeRoute, startDemo, normalizeDest, searchAll, userFloor, inCampus
+    computeRoute, startDemo, normalizeDest, searchAll, userFloor, inCampus, buildingAt, isBuildingPlace
   };
   navigationController = legacy;      // declared with `let` in script.js
 

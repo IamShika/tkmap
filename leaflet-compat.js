@@ -68,7 +68,7 @@ const L = {
         const iconOpts = options.icon || {};
         _markerId = mapEngine.addMarker([pos.lat, pos.lng], {
           className: iconOpts._className || 'compat-marker',
-          html: iconOpts._html || '<i class="fa-solid fa-map-pin" style="font-size:28px;color:#0a84ff;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3));"></i>',
+          html: iconOpts._html || '<span class="material-symbols-rounded" style="font-size:28px;color:#0a84ff;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3));">location_on</span>',
           draggable: options.draggable || false,
           popup: _popupContent || undefined,
           onClick: (m, e) => _clickHandlers.forEach(fn => fn({ latlng: marker._latlng })),

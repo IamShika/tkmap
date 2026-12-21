@@ -4,12 +4,20 @@
 // category in the editor, a new chip appears on its own. Tapping a chip simply runs a search.
 (function () {
   'use strict';
-  const ICONS = { cafeteria: 'restaurant', academic: 'school', garden: 'park', library: 'local_library', toilet: 'wc', restroom: 'wc', parking: 'local_parking', sport: 'sports_soccer', office: 'business_center' };
+  const ICONS = { cafeteria: 'restaurant', academic: 'school', garden: 'park', library: 'local_library', toilet: 'wc', restroom: 'wc', parking: 'local_parking', sport: 'sports_soccer', office: 'business_center', classroom: 'school', lab: 'science', poi: 'place', room: 'meeting_room' };
   const MAX_CHIPS = 8;
   const bar = () => document.getElementById('gmChips');
   const input = () => document.getElementById('searchInput');
   const tr = k => (typeof t === 'function' ? t(k) : k);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // One colour per kind of place, used by the chips, the search rows and the suggestions (colours are defined in style.css as --h-*).
+  const HUES = { cafeteria: 'orange', academic: 'blue', garden: 'green', library: 'teal', toilet: 'teal', restroom: 'teal', parking: 'slate', sport: 'green', office: 'slate', building: 'purple' };
+  function hueFor(cat) {
+    const k = String(cat || '').toLowerCase();
+    for (const key in HUES) if (k.indexOf(key) !== -1) return 'var(--h-' + HUES[key] + ')';
+    return 'var(--h-red)';
+  }
 
   function iconFor(cat) {
     const k = String(cat).toLowerCase();
@@ -33,8 +41,8 @@
     if (!cats.length) { el.hidden = true; return false; }
     el.hidden = false;
     el.innerHTML = cats.map(c => {
-      const label = tr(c);
-      return '<button type="button" class="gm-chip" data-q="' + esc(label) + '"><span class="material-symbols-rounded">' + iconFor(c) + '</span><span>' + esc(label) + '</span></button>';
+      const label = String(tr(c)).replace(/\s*\([A-Za-z ]+\)\s*$/, '');   // Thai first: drop a trailing English gloss like (Garden)
+      return '<button type="button" class="gm-chip" style="--hue:' + hueFor(c) + '" data-q="' + esc(label) + '"><span class="material-symbols-rounded">' + iconFor(c) + '</span><span>' + esc(label) + '</span></button>';
     }).join('');
     return true;
   }
@@ -99,6 +107,6 @@
     attach();
   }
 
-  window.GmUI = { renderChips: render };
+  window.GmUI = { renderChips: render, hueFor, iconFor };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 }());

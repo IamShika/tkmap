@@ -41,13 +41,14 @@
   --shadow-elevated: 0 4px 12px rgba(0, 0, 0, 0.08), 0 16px 40px rgba(0, 0, 0, 0.08);
 
   /* Floor wayfinding colors */
-  --floor-1: #007aff;
-  --floor-2: #5856d6;
-  --floor-3: #af52de;
-  --floor-4: #ff9500;
-  --floor-5: #ff2d55;
-  --floor-6: #ff3b30;
-  --floor-color: var(--floor-1);
+  --floor-0: #46b97d;
+  --floor-1: #4285f4;
+  --floor-2: #7e6bf2;
+  --floor-3: #b36be6;
+  --floor-4: #f6a43a;
+  --floor-5: #f06292;
+  --floor-6: #ef6a5b;
+  --floor-color: var(--floor-0);
 
   /* Layout */
   --radius: 16px;
@@ -87,12 +88,13 @@ body.dark-theme {
   --shadow: 0 1px 3px rgba(0, 0, 0, 0.2), 0 4px 12px rgba(0, 0, 0, 0.15);
   --shadow-elevated: 0 4px 12px rgba(0, 0, 0, 0.2), 0 16px 40px rgba(0, 0, 0, 0.25);
 
-  --floor-1: #0a84ff;
-  --floor-2: #5e5ce6;
-  --floor-3: #bf5af2;
-  --floor-4: #ff9f0a;
-  --floor-5: #ff375f;
-  --floor-6: #ff453a;
+  --floor-0: #6fd49f;
+  --floor-1: #8ab4f8;
+  --floor-2: #a99bf7;
+  --floor-3: #cf9bf0;
+  --floor-4: #fbbc5c;
+  --floor-5: #f48fb1;
+  --floor-6: #f28b82;
 
   --glass-bg: var(--card);
   --glass-border: var(--border);
@@ -1428,7 +1430,7 @@ body.dark-theme .maplibregl-ctrl-attrib {
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
 }
 
-.manual-location-content h3 {
+.manual-location-content h3, .manual-location-content h2 {
   margin: 0;
   font-size: 16px;
   font-weight: 500;
@@ -3142,7 +3144,7 @@ body.dark-theme .language-loading-overlay {
   font-weight: 700;
   color: #141414;
   margin: 0 0 40px 0;
-  animation: pulseGlow 2s cubic-bezier(1, -0.148, 0, 1.079) infinite;
+  animation: pulseGlow 2s cubic-bezier(0.2, 0, 0, 1) infinite;
   user-select: none;
 }
 
@@ -3185,7 +3187,7 @@ body.dark-theme .language-loading-bar {
   background-size: 200% 100%;
   border-radius: 10px;
   width: 0%;
-  animation: progressBar 1.5s cubic-bezier(1, -0.148, 0, 1.079), shimmer 1.5s cubic-Bezier(1, -0.148, 0, 1.079) infinite;
+  animation: progressBar 1.5s cubic-bezier(0.2, 0, 0, 1), shimmer 1.5s cubic-Bezier(1, -0.148, 0, 1.079) infinite;
 }
 
 @keyframes progressBar {
@@ -3277,7 +3279,7 @@ body.dark-theme .language-loading-bar {
   body:not([data-display="desktop"]):not([data-display="tablet"]) .gm-search-box.search-focused {
     width: calc(100vw - 32px);
     max-width: calc(100vw - 32px);
-    transition: width 0.4s cubic-bezier(0.2, 0.368, 0, 1.226), max-width 0.4s cubic-bezier(0.2, 0.368, 0, 1.226);
+    transition: width 0.4s cubic-bezier(0.2, 0, 0, 1), max-width 0.4s cubic-bezier(0.2, 0, 0, 1);
   }
 
   body:not([data-display="desktop"]):not([data-display="tablet"]) #topbar.search-focused #menuToggle,
@@ -3288,12 +3290,12 @@ body.dark-theme .language-loading-bar {
     margin: 0;
     overflow: hidden;
     pointer-events: none;
-    transition: opacity 0.2s cubic-bezier(0.2, 0.368, 0, 1.226), width 0.3s cubic-bezier(0.2, 0.368, 0, 1.226);
+    transition: opacity 0.2s cubic-bezier(0.2, 0, 0, 1), width 0.3s cubic-bezier(0.2, 0, 0, 1);
   }
 
   body:not([data-display="desktop"]):not([data-display="tablet"]) #menuToggle,
   body:not([data-display="desktop"]):not([data-display="tablet"]) .floor-pill {
-    transition: opacity 0.2s cubic-bezier(0.2, 0.368, 0, 1.226), width 0.3s cubic-bezier(0.2, 0.368, 0, 1.226);
+    transition: opacity 0.2s cubic-bezier(0.2, 0, 0, 1), width 0.3s cubic-bezier(0.2, 0, 0, 1);
   }
 
   /* Search recommendations for mobile */
@@ -3303,14 +3305,14 @@ body.dark-theme .language-loading-bar {
     width: 320px;
     max-width: calc(100vw - 32px);
     right: auto;
-    transition: width 0.3s cubic-bezier(0.2, 0.368, 0, 1.226), max-width 0.3s cubic-bezier(0.2, 0.368, 0, 1.226);
+    transition: width 0.3s cubic-bezier(0.2, 0, 0, 1), max-width 0.3s cubic-bezier(0.2, 0, 0, 1);
   }
 
   /* Search recommendations expand when search bar is focused */
   body:not([data-display="desktop"]):not([data-display="tablet"]) .search-recommendations.expanded {
     width: calc(100vw - 48px);
     max-width: calc(100vw - 48px);
-    transition: width 0.3s cubic-bezier(0.2, 0.368, 0, 1.226), max-width 0.3s cubic-bezier(0.2, 0.368, 0, 1.226);
+    transition: width 0.3s cubic-bezier(0.2, 0, 0, 1), max-width 0.3s cubic-bezier(0.2, 0, 0, 1);
   }
 
   /* Sound toggle and theme toggle on mobile */
@@ -3593,7 +3595,7 @@ body[data-display="phone"] .search-container {
   flex: 1;
   max-width: 320px;
   height: 40px;
-  transition: max-width 0.4s cubic-bezier(0.2, 0.368, 0, 1.226);
+  transition: max-width 0.4s cubic-bezier(0.2, 0, 0, 1);
 }
 
 body[data-display="phone"] #searchInput {
@@ -3609,7 +3611,7 @@ body[data-display="phone"] #searchInput::placeholder {
 /* Search bar focused state for phone mode - expands to fill */
 body[data-display="phone"] #topbar.search-focused .search-container {
   max-width: calc(100vw - 48px);
-  transition: max-width 0.4s cubic-bezier(0.2, 0.368, 0, 1.226);
+  transition: max-width 0.4s cubic-bezier(0.2, 0, 0, 1);
 }
 
 body[data-display="phone"] #topbar.search-focused #menuToggle,
@@ -5525,7 +5527,8 @@ body.nav-picker-open #gmSearchBox, body.nav-picker-open .search-recommendations 
 @media (prefers-reduced-motion: reduce) { .nav-user-pulse { animation: none; } }
 
 /* ---- walkway editor (dev only): crosshair + bottom sheet, Google "Missing road" style ---- */
-:root { --ne-sheet-h: 0px; --ne-teal: #12b5cb; }
+:root { --ne-sheet-h: 0px; --ne-teal: #12b5cb; --ne-teal-text: #00707c; }   /* teal for text on light cards: 5.6:1 */
+body.dark-theme { --ne-teal-text: #12b5cb; }
 .ne-ui[hidden] { display: none; }
 .ne-ui { position: fixed; inset: 0; z-index: 1400; pointer-events: none; font-family: inherit; color: var(--text); }
 .ne-ui > * { pointer-events: auto; }
@@ -5533,7 +5536,7 @@ body.ne-active #gmSearchBox, body.ne-active #topbar, body.ne-active #searchEmpty
 body.ne-active .gps-btn, body.ne-active .layer-switcher, body.ne-active .maplibregl-ctrl-bottom-right, body.ne-active .maplibregl-ctrl-bottom-left { transform: translateY(calc(-1 * var(--ne-sheet-h))); transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1); }
 .ne-ui .material-symbols-rounded { font-size: 22px; }
 
-.ne-top { position: absolute; top: max(10px, env(safe-area-inset-top)); left: 10px; right: 10px; display: flex; align-items: center; gap: 8px; pointer-events: none; }
+.ne-top { position: absolute; top: max(10px, env(safe-area-inset-top)); left: 10px; right: 10px; display: flex; align-items: center; gap: 8px; pointer-events: none; z-index: 2; }  /* floor menu above the tool sheet */
 .ne-top > * { pointer-events: auto; }
 .ne-round { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--card); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,.3); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
 .ne-round:active { transform: scale(.94); }
@@ -5563,16 +5566,22 @@ body.ne-active .gps-btn, body.ne-active .layer-switcher, body.ne-active .maplibr
 .ne-cross .dotc { fill: var(--ne-teal); stroke: #fff; stroke-width: 1.5; }
 .ne-cross.snap .ring, .ne-cross.snap .tick { stroke: #34c759; }
 .ne-cross.snap .dotc { fill: #34c759; }
-.ne-ui[data-mode="edit"] .ne-cross { opacity: .0; }
+.ne-ui[data-mode="edit"] .ne-cross, .ne-ui[data-mode="check"] .ne-cross { opacity: .0; }
 .ne-ui[data-mode="edit"].has-sel .ne-cross { opacity: 1; }
 
 .ne-fabs { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(var(--ne-sheet-h) + 12px); display: flex; gap: 8px; white-space: nowrap; transition: bottom .3s cubic-bezier(.32,.72,0,1); }
 .ne-fabs[hidden] { display: none; }
+.ne-snapbtn { padding: 0 12px 0 10px; }
+.ne-snapbtn:not(.off) { color: var(--ne-teal-text); box-shadow: inset 0 0 0 2px var(--ne-teal), 0 1px 4px rgba(0,0,0,.3); }
+.ne-snapbtn:not(.off) .material-symbols-rounded { color: var(--ne-teal-text); }
+.ne-snapbtn.off { color: var(--muted); }
+.ne-snapbtn.off .material-symbols-rounded { color: var(--muted); }
 
 .ne-sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--card); border-radius: 22px 22px 0 0; box-shadow: 0 -4px 24px rgba(0,0,0,.25); padding: 8px 16px calc(14px + env(safe-area-inset-bottom)); max-height: 62vh; overflow-y: auto; }
 .ne-grab { width: 36px; height: 4px; border-radius: 2px; background: var(--border); margin: 0 auto 8px; }
-.ne-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0 -4px 8px; }
-.ne-tabs button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px 6px; border: 0; border-radius: 12px; background: transparent; color: var(--muted); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+.ne-tabs { display: flex; gap: 4px; margin: 0 -4px 8px; overflow-x: auto; scrollbar-width: none; }
+.ne-tabs::-webkit-scrollbar { display: none; }
+.ne-tabs button { position: relative; flex: 1 0 60px; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px 6px; border: 0; border-radius: 12px; background: transparent; color: var(--muted); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
 .ne-tabs button.on { background: color-mix(in srgb, var(--ne-teal) 22%, transparent); color: var(--text); }
 .ne-tabs button.on .material-symbols-rounded { color: var(--ne-teal); }
 .ne-title { font-size: 20px; font-weight: 600; margin: 4px 0 2px; }
@@ -5589,6 +5598,10 @@ body.ne-active .gps-btn, body.ne-active .layer-switcher, body.ne-active .maplibr
 .ne-chk input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ne-main { width: 100%; height: 50px; border: 0; border-radius: 25px; background: var(--ne-teal); color: #00363d; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 4px; }
 .ne-main:disabled { background: var(--border); color: var(--muted); cursor: default; }
+.ne-endtag { display: inline-flex; align-items: center; gap: 1px; padding: 1px 6px 1px 3px; border-radius: 9px; background: #af52de; color: #fff; font: 600 12px/18px Kanit, sans-serif; pointer-events: none; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.ne-endtag .material-symbols-rounded { font-size: 14px; }
+.ne-endtag.down { background: #7a2fa0; }
+.ne-main.danger { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: #d93025; color: #fff; }   /* 5.0:1 */
 .ne-main:active:not(:disabled) { transform: scale(.985); }
 .ne-row2 { display: flex; gap: 8px; margin-top: 6px; }
 .ne-sec { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 46px; border: 1px solid var(--border); border-radius: 23px; background: transparent; color: var(--text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
@@ -5598,6 +5611,11 @@ body.ne-active .gps-btn, body.ne-active .layer-switcher, body.ne-active .maplibr
   .ne-fabs { left: 432px; transform: none; bottom: 16px; }
   body.ne-active .gps-btn, body.ne-active .layer-switcher, body.ne-active .maplibregl-ctrl-bottom-right, body.ne-active .maplibregl-ctrl-bottom-left { transform: none; }
   .ne-cross { top: 50%; }
+}
+@media (min-width: 900px) {
+  .ne-sheet { width: 468px; }                       /* all 9 tool tabs fit without scrolling */
+  .ne-tabs button { flex-basis: 44px; }
+  .ne-fabs { left: 500px; }
 }
 @media (prefers-reduced-motion: reduce) { .ne-sheet, .ne-fabs { transition: none; } }
 
@@ -5616,12 +5634,6 @@ input[type="file"].dev-input { padding: 7px 8px; height: auto; font-size: 12px; 
 .dev-walk-text { margin: 0; font-size: 12.5px; line-height: 1.5; color: rgba(255, 255, 255, 0.6); }
 .dev-walk-open { width: 100%; justify-content: center; background: #12b5cb; color: #00363d; font-weight: 700; }
 .dev-walk-hint { align-self: center; }
-.dev-legacy { margin-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.08); padding-top: 10px; }
-.dev-legacy > summary { cursor: pointer; font-size: 12.5px; font-weight: 600; color: rgba(255, 255, 255, 0.7); padding: 6px 2px; list-style: none; }
-.dev-legacy > summary::-webkit-details-marker { display: none; }
-.dev-legacy > summary::before { content: "▸"; display: inline-block; width: 16px; transition: transform .2s; }
-.dev-legacy[open] > summary::before { transform: rotate(90deg); }
-.dev-legacy > summary span { font-weight: 400; color: rgba(255, 255, 255, 0.4); }
 
 @media (max-width: 768px) {
   .dev-panel { left: 0 !important; right: 0 !important; top: auto !important; bottom: 0 !important; width: 100%; max-height: 72vh; border-radius: 20px 20px 0 0; resize: none; flex-direction: column; font-size: 15px; }
@@ -5701,7 +5713,7 @@ input[type="file"].dev-input { padding: 7px 8px; height: auto; font-size: 12px; 
   --radius: 12px;
   --gm-hover: rgba(60, 64, 67, .08);
   --gm-pill-shadow: 0 1px 6px rgba(32, 33, 36, .28);
-  --floor-1: #1a73e8;
+  --floor-1: #4285f4;
   --color-iabout-light: transparent; --color-ihowto-light: transparent; --color-isettings-light: transparent;
   --color-idonate-light: transparent; --color-ifeedback-light: transparent;
 }
@@ -5820,6 +5832,7 @@ body.nav-picker-open .floor-pill, body.ne-active .floor-pill { display: none; }
 
 /* desktop: chips are in the top row, so the right-hand stack starts higher */
 body[data-display]:not([data-display="phone"]) .layer-switcher { top: 16px; }
+body.ne-active[data-display]:not([data-display="phone"]) .layer-switcher { top: 68px; }   /* clear of the editor's top bar */
 body[data-display]:not([data-display="phone"]) .floor-pill { top: 64px; }
 /* phone: no +/- buttons (pinch to zoom, like Google); keep the compass above the location button */
 body[data-display="phone"] .maplibregl-ctrl-zoom-in,
@@ -5870,10 +5883,10 @@ body[data-display] #mainSidebar .close-btn:hover { background: var(--gm-hover); 
 body[data-display] .sidebar-body { padding: 8px 12px 20px 0; }
 body[data-display] .menu-item { border-radius: 0 24px 24px 0; padding: 12px 24px; gap: 20px; font-weight: 400; font-size: 15px; border: 0; }
 body[data-display] .menu-item::before { display: none; }
-body[data-display] .menu-item .material-symbols-rounded { color: var(--muted) !important; font-size: 24px; }
-body[data-display] .menu-item:hover { background: var(--gm-hover) !important; }
-body[data-display] .menu-item:active { background: var(--accent-light) !important; color: var(--accent); }
-body[data-display] .menu-item:active .material-symbols-rounded { color: var(--accent) !important; }
+
+
+
+
 
 @media (prefers-reduced-motion: reduce) { .gm-chip { transition: none; } }
 
@@ -5980,3 +5993,689 @@ body[data-display="phone"]:has(.navigation-panel.active) .gm-bottom-bar, body[da
 @media (prefers-reduced-motion: reduce) { .gm-bottom-bar, .gm-directions-fab, .gps-btn { transition: none; } }
 /* menu button: exactly 40x40 (older rule made it 36) so its centre is the centre of the pill's left end */
 body[data-display][data-display][data-display] #menuToggle { width: 40px; height: 40px; min-width: 40px; top: 20px; left: 20px; }
+
+
+/* ==========================================================================
+   v1.5  MOTION + COLOUR
+   Motion (Operate surface = fast, purposeful):  the search dropdown unfolds from the pill, its rows arrive
+   one after another, a removed row slides away.  Colour: every colour has a job (see the --h-* roles).
+   ========================================================================== */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  /* colour roles ("hues"): blue = action, red = pin/destructive, green = go/ok, amber = saved/star, purple = settings ... */
+  --h-blue: #1a73e8; --h-red: #d93025; --h-green: #188038; --h-orange: #c5530a; --h-amber: #b45f06;
+  --h-purple: #8430ce; --h-teal: #00796b; --h-magenta: #c2185b; --h-slate: #5f6368;
+  --danger: #d93025; --danger-tint: rgba(217, 48, 37, .12);
+}
+body.dark-theme {
+  --h-blue: #8ab4f8; --h-red: #f28b82; --h-green: #81c995; --h-orange: #fcad70; --h-amber: #fdd663;
+  --h-purple: #d7aefb; --h-teal: #78d9ec; --h-magenta: #ff8bcb; --h-slate: #9aa0a6;
+  --danger: #f28b82; --danger-tint: rgba(242, 139, 130, .18);
+}
+
+/* ---------- 1) search dropdown motion ---------- */
+@keyframes gm-drop { from { opacity: 0; transform: translateY(-8px) scaleY(.94); } to { opacity: 1; transform: none; } }
+@keyframes gm-row-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes gm-row-out { from { opacity: 1; transform: none; max-height: 64px; } 60% { opacity: 0; transform: translateX(24px); max-height: 64px; } to { opacity: 0; transform: translateX(24px); max-height: 0; padding-top: 0; padding-bottom: 0; min-height: 0; } }
+#searchEmptyState { transform-origin: 50% 0; animation: gm-drop .26s var(--ease-out); }
+#searchEmptyState.gm-anim .gm-recent-item,
+#searchEmptyState.gm-anim .gm-section { animation: gm-row-in .3s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 32ms + 50ms); }
+#searchEmptyState.gm-anim .gm-section { animation-delay: 30ms; }
+#searchEmptyState .gm-recent-item.gm-leaving { animation: gm-row-out .19s ease-in both; overflow: hidden; pointer-events: none; }
+.search-recommendations.active .search-result-item { animation: gm-row-in .22s var(--ease-out) both; }
+.search-recommendations.active .search-result-item:nth-child(2) { animation-delay: 25ms; }
+.search-recommendations.active .search-result-item:nth-child(3) { animation-delay: 50ms; }
+.search-recommendations.active .search-result-item:nth-child(n+4) { animation-delay: 75ms; }
+@media (prefers-reduced-motion: reduce) {
+  @keyframes gm-drop { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes gm-row-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes gm-row-out { to { opacity: 0; } }
+}
+
+/* result rows look like history rows (same icon chip + two lines), instead of an emoji and a run-on line */
+.search-recommendations .search-result-item:not(.not-found) { display: flex; align-items: center; gap: 12px; padding: 10px 16px; min-height: 56px; }
+.search-recommendations .gm-recent-text { display: flex; flex-direction: column; min-width: 0; }
+.search-recommendations .gm-recent-title { font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.search-recommendations .gm-recent-subtitle { font-size: 12px; color: var(--muted); }
+/* icon chips take their colour from --hue (grey for history, a colour per kind of place for suggestions/results) */
+.gm-recent-icon { margin-right: 12px; background: color-mix(in srgb, var(--hue, var(--muted)) 14%, transparent); color: var(--hue, var(--muted)); }
+.search-recommendations .gm-recent-icon { margin-right: 0; flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.gm-recent-icon .material-symbols-rounded { color: inherit; font-size: 20px; }
+.gm-recent-item:hover .gm-recent-icon { background: color-mix(in srgb, var(--hue, var(--muted)) 22%, transparent); }
+
+/* ---------- 2) floor pill: no collapse/expand animation when the phone search is focused ---------- */
+body[data-display="phone"][data-display][data-display] .floor-pill,
+body[data-display="phone"][data-display][data-display] #menuToggle { transition-property: background-color, border-radius, box-shadow; }
+body[data-display="phone"][data-display][data-display] #topbar.search-focused .floor-pill {
+  width: 40px; height: 40px; opacity: 0; visibility: hidden; pointer-events: none; transition: none;   /* just hidden under the results, instantly */
+}
+body[data-display="phone"][data-display][data-display] .gm-search-box.search-focused { width: auto; max-width: none; transition: box-shadow .2s ease; }
+
+/* ---------- 3) colour ---------- */
+/* menu drawer: a round tinted icon per item */
+body[data-display] .menu-item { --hue: var(--h-slate); }
+body[data-display] .menu-item[data-modal="saved"] { --hue: var(--h-blue); }
+body[data-display] .menu-item[data-modal="about"] { --hue: var(--h-teal); }
+body[data-display] .menu-item[data-modal="howto"] { --hue: var(--h-green); }
+body[data-display] .menu-item[data-modal="settings"] { --hue: var(--h-purple); }
+body[data-display] .menu-item[data-modal="donate"] { --hue: var(--h-magenta); }
+body[data-display] .menu-item[data-action="feedback"] { --hue: var(--h-amber); }
+body[data-display] .menu-item#navEditorBtn { --hue: var(--h-teal); }
+body[data-display] .menu-item .material-symbols-rounded {
+  width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-size: 22px;
+  color: var(--hue) !important; background: color-mix(in srgb, var(--hue) 13%, transparent); transition: background .15s, transform .15s var(--ease-out);
+}
+body[data-display] .menu-item { padding-top: 8px; padding-bottom: 8px; }
+body[data-display] .menu-item:hover { background: color-mix(in srgb, var(--hue) 8%, transparent) !important; }
+body[data-display] .menu-item:hover .material-symbols-rounded { background: color-mix(in srgb, var(--hue) 22%, transparent); transform: scale(1.06); }
+body[data-display] .menu-item:active { background: color-mix(in srgb, var(--hue) 14%, transparent) !important; }
+
+/* close / delete / remove "X": calm grey at rest, red on hover and press */
+.close-btn, .overlay-close, .nav-close-btn, .search-clear, .gm-recent-remove, .btn-delete, .dev-close-btn, .dev-delete-btn, #navCloseBtn, .modal-close {
+  transition: background-color .15s, color .15s, transform .15s var(--ease-out);
+}
+body[data-display] .close-btn:hover, body[data-display] #mainSidebar .close-btn:hover, body[data-display] .overlay-close:hover,
+body[data-display] .nav-close-btn:hover, body[data-display] .search-clear:hover, body[data-display] .gm-recent-remove:hover,
+body[data-display] .dev-close-btn:hover, body[data-display] .dev-delete-btn:hover, body[data-display] .btn-delete:hover,
+body[data-display] #navCloseBtn:hover, body[data-display] .modal-close:hover,
+.close-btn:focus-visible, .gm-recent-remove:focus-visible, .nav-close-btn:focus-visible {
+  background: var(--danger-tint); color: var(--danger);
+}
+body[data-display] .overlay-close:hover { background: rgba(217, 48, 37, .92); color: #fff; }
+body[data-display] .close-btn:active, body[data-display] .gm-recent-remove:active, body[data-display] .nav-close-btn:active, body[data-display] .search-clear:active { transform: scale(.9); }
+body[data-display] .gm-section-act[data-act="clear"]:hover { background: var(--danger-tint); color: var(--danger); }
+body[data-display] .gm-section-act { color: var(--h-blue); }
+
+/* category chips: icon in the place's own colour; a hint of it on hover */
+.gm-chip .material-symbols-rounded { color: var(--hue, var(--accent)); }
+.gm-chip:hover { background: color-mix(in srgb, var(--hue, var(--accent)) 9%, var(--card)); }
+.gm-chip:active { transform: scale(.97); }
+
+/* bottom bar: each button keeps the colour of its menu twin */
+.gm-bar-btn[data-open="saved"] { --hue: var(--h-blue); }
+.gm-bar-btn[data-open="settings"] { --hue: var(--h-purple); }
+.gm-bar-btn[data-open="about"] { --hue: var(--h-teal); }
+.gm-bar-btn .gm-bar-icon .material-symbols-rounded { color: var(--hue); }
+.gm-bar-btn:active .gm-bar-icon, .gm-bar-btn:hover .gm-bar-icon { background: color-mix(in srgb, var(--hue) 16%, transparent); }
+.gm-bar-btn:active { color: var(--hue); }
+
+/* place card: the bookmark turns amber when the place is saved; share/streetview keep the blue action colour */
+.place-action-btn.saved .action-icon, .action-icon.saved { background: color-mix(in srgb, var(--h-amber) 16%, transparent); color: var(--h-amber); border-color: transparent; }
+.detail-row .material-symbols-rounded { color: var(--h-blue); }
+.detail-row:nth-child(2) .material-symbols-rounded { color: var(--h-red); }
+.detail-row:nth-child(3) .material-symbols-rounded { color: var(--h-green); }
+
+/* floating map buttons: colour on hover/active so they feel alive */
+body[data-display] .layer-switcher-btn:hover .material-symbols-rounded, body[data-display] .gm-compass:hover { color: var(--h-blue); }
+body[data-display] .gm-search-box:focus-within { box-shadow: 0 1px 6px rgba(32, 33, 36, .28), 0 0 0 2px color-mix(in srgb, var(--h-blue) 55%, transparent); }
+
+/* ============ v1.6 DEV TOOLS: building height (metres) + pin snapping ============ */
+.dev-label-hint { text-transform: none; letter-spacing: 0; font-weight: 400; color: rgba(255,255,255,.32); margin-left: 6px; }
+.dev-height-row { display: flex; align-items: center; gap: 8px; }
+.dev-height-row .dev-input { width: 84px; text-align: center; font-variant-numeric: tabular-nums; }
+.dev-unit { font-size: 13px; font-weight: 600; color: #8ab4f8; }
+.dev-height-floors { margin-left: auto; font-size: 12px; color: rgba(255,255,255,.5); background: rgba(138,180,248,.12); padding: 3px 9px; border-radius: 999px; }
+.dev-height-slider { width: 100%; margin-top: 6px; accent-color: #8ab4f8; }
+.dev-saved-height { display: flex; align-items: center; gap: 4px; margin: 0 6px 0 8px; padding: 2px 6px; border-radius: 6px; background: rgba(138,180,248,.1); color: #8ab4f8; font-size: 11px; flex-shrink: 0; }
+.dev-saved-height i { font-size: 10px; }
+.dev-saved-height .dev-height-edit { width: 44px; background: transparent; border: 0; border-bottom: 1px dashed rgba(138,180,248,.4); color: #fff; font-size: 12px; text-align: center; padding: 1px 0; outline: none; -moz-appearance: textfield; }
+.dev-saved-height .dev-height-edit:focus { border-bottom-color: #8ab4f8; }
+.dev-saved-height .dev-height-edit::-webkit-outer-spin-button, .dev-saved-height .dev-height-edit::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.dev-saved-height .dev-height-edit { margin: 0; }
+.dev-saved-item .dev-saved-meta { margin-left: 0; }
+
+/* ============ v1.6 DEV TOOLS: photo placer (360 pins on the walkway) ============ */
+.dev-photo-card, .dev-missing-card { display: flex; flex-direction: column; gap: 10px; }
+.dev-photo-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.dev-photo-title { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #fff; }
+.dev-photo-title > i { color: #8ab4f8; }
+.dev-missing-card .dev-photo-title > i { color: #f28b82; }
+.dev-count-badge.danger { background: rgba(242,139,130,.18); color: #f28b82; }
+.dev-photo-help { margin: 0; font-size: 12px; line-height: 1.5; color: rgba(255,255,255,.55); }
+.dev-photo-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.dev-seg { display: inline-flex; background: rgba(255,255,255,.06); border-radius: 8px; padding: 2px; }
+.dev-seg button { border: 0; background: transparent; color: rgba(255,255,255,.6); font: 500 11.5px Kanit, sans-serif; padding: 5px 10px; border-radius: 6px; cursor: pointer; transition: background .15s, color .15s; }
+.dev-seg button:hover { color: #fff; }
+.dev-seg button.active { background: #8ab4f8; color: #0b1f3a; }
+.dev-snap { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: rgba(255,255,255,.7); cursor: pointer; }
+.dev-snap input { accent-color: #34a853; width: 15px; height: 15px; }
+.dev-photo-list { display: flex; flex-direction: column; gap: 6px; max-height: 300px; overflow-y: auto; padding-right: 2px; }
+.dev-photo-row { display: flex; align-items: center; gap: 9px; padding: 6px 8px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.06); transition: background .15s, border-color .15s, transform .15s; }
+.dev-photo-row:hover { background: rgba(138,180,248,.09); border-color: rgba(138,180,248,.3); }
+.dev-photo-check input { accent-color: #8ab4f8; width: 16px; height: 16px; cursor: pointer; }
+.dev-photo-thumb { width: 72px; height: 36px; object-fit: cover; border-radius: 6px; background: #111; cursor: zoom-in; flex-shrink: 0; transition: transform .15s; }
+.dev-photo-thumb:hover { transform: scale(1.06); }
+.dev-photo-info { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.dev-photo-info b { font-size: 12.5px; font-weight: 500; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dev-photo-info b em { font-style: normal; font-weight: 400; color: rgba(255,255,255,.4); }
+.dev-photo-info span { font-size: 11px; color: rgba(255,255,255,.45); }
+.dev-photo-actions { display: flex; flex-direction: column; gap: 8px; }
+.dev-photo-row.problem { align-items: flex-start; background: rgba(242,139,130,.07); border-color: rgba(242,139,130,.25); }
+.dev-photo-row.problem .dev-problem-kind { color: #f28b82; font-weight: 600; }
+.dev-photo-row.problem .dev-problem-why { line-height: 1.45; white-space: normal; }
+.dev-photo-row.problem code { background: rgba(255,255,255,.08); padding: 0 4px; border-radius: 4px; color: #fff; font-size: 11px; }
+.dev-problem-btns { display: flex; flex-direction: column; gap: 6px; }
+.dev-btn-mini.primary { background: #1a73e8; color: #fff; border-color: transparent; }
+.dev-btn-mini.primary:hover { background: #3b86ee; }
+.dev-btn-mini.danger:hover { background: #d93025; color: #fff; border-color: transparent; }
+
+/* floating "where did you stand?" card */
+.dev-peek { position: fixed; left: 16px; bottom: 16px; z-index: 1400; display: flex; gap: 12px; width: min(440px, calc(100vw - 32px)); padding: 10px; border-radius: 16px; background: #202124; color: #fff; box-shadow: 0 10px 34px rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.08); animation: gm-drop .24s var(--ease-out); }
+.dev-peek[hidden] { display: none; }
+.dev-peek img { width: 168px; height: 84px; object-fit: cover; border-radius: 10px; cursor: zoom-in; flex-shrink: 0; background: #111; }
+.dev-peek-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.dev-peek-body b { font-size: 14px; font-weight: 600; }
+.dev-peek-body span { font-size: 12px; line-height: 1.4; color: rgba(255,255,255,.7); }
+.dev-peek-body small { color: rgba(255,255,255,.45); }
+.dev-peek-actions { display: flex; gap: 6px; margin-top: auto; flex-wrap: wrap; }
+.dev-peek [data-for="route"] { display: none; }
+.dev-peek[data-mode="confirm"] [data-for="route"] { display: inline-flex; }
+.dev-peek[data-mode="confirm"] [data-for="photo"], .dev-peek[data-mode="pick"] [data-for="photo"] { display: none; }
+@media (max-width: 560px) { .dev-peek { left: 8px; right: 8px; width: auto; bottom: 8px; } .dev-peek img { width: 110px; height: 55px; } }
+
+/* hover ring + route dots on the map */
+.dev-snap-ring { width: 22px; height: 22px; margin: 0; border-radius: 50%; border: 3px solid #9aa0a6; background: rgba(255,255,255,.35); pointer-events: none; box-shadow: 0 0 0 2px rgba(0,0,0,.15); transition: border-color .12s, background .12s, transform .12s; }
+.dev-snap-ring.snapped { border-color: #34a853; background: rgba(52,168,83,.3); transform: scale(1.1); }
+.dev-route-dot { min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; background: #1a73e8; color: #fff; font: 600 11px/22px Kanit, sans-serif; text-align: center; box-shadow: 0 0 0 2px #fff, 0 2px 6px rgba(0,0,0,.35); pointer-events: none; }
+.dev-route-dot.end { background: #34a853; }
+body.dev-placing .maplibregl-marker { pointer-events: none !important; }
+body.dev-placing .maplibregl-canvas { cursor: crosshair; }
+
+/* ============ v1.7 chips vs layers button, Ground floor pill ============ */
+/* the chip row stops before the layers button (12px gutter + 40px button + 16px gap) and scrolls inside that space */
+body[data-display]:not([data-display="phone"]) .gm-chips { right: 68px; }
+/* the layers panel opens leftwards over the chips: keep it on top */
+body[data-display]:not([data-display="phone"]) .layer-switcher { z-index: 1200; }
+/* Ground floor shows just "G" (no "F") */
+.floor-pill-item .floor-num { min-width: 1ch; }
+
+/* ============ v1.8 critique pass: Thai type, 44px targets, where-am-I, floor colour, toasts, route panel ============ */
+body { --accent-ink: #185abc; }
+body.dark-theme { --accent-ink: #8ab4f8; }
+
+/* type: inputs and buttons used to fall back to Arial (no Thai glyphs); Thai tone marks need line room */
+button, input, select, textarea { font-family: inherit; }
+.gm-chip { line-height: 1.4; font-family: 'Kanit', sans-serif; }
+
+/* touch targets >= 44px. Chips keep their 36px look, only the hit area grows. */
+.gm-chip { position: relative; }
+.gm-chip::after { content: ''; position: absolute; inset: -4px 0; }
+body[data-display][data-display] .layer-switcher-btn,
+body[data-display][data-display] .gm-compass,
+body[data-display][data-display] .floor-pill { width: 44px; height: 44px; }
+body[data-display="phone"][data-display] .floor-pill { top: 180px; }
+body[data-display="phone"][data-display] .gm-compass { top: 232px; }
+body[data-display]:not([data-display="phone"])[data-display] .floor-pill { top: 68px; }
+body[data-display]:not([data-display="phone"])[data-display] .gm-compass { top: 120px; }
+body[data-display][data-display][data-display][data-display] #menuToggle { width: 44px; height: 44px; min-width: 44px; top: 18px; left: 18px; }
+body[data-display][data-display][data-display] .floor-pill-item { min-height: 44px; }
+@media (pointer: coarse) { .maplibregl-ctrl-group button { width: 44px; height: 44px; } }
+.nav-icon-btn, .nav-close-btn { position: relative; }
+.nav-icon-btn::after, .nav-close-btn::after { content: ''; position: absolute; inset: -6px; }
+.gm-search-box .search-clear { position: relative; top: auto; right: auto; }
+.gm-search-box .search-clear::after { content: ''; position: absolute; inset: -12px -8px; }
+
+/* contrast: blue text on the light-blue chips and the tiny "F" under the floor number */
+#navStepDistance, .nav-current-step .step-distance, #navCloseBtn:not(:hover):not(:focus-visible), .nav-step .step-distance { color: var(--accent-ink); }
+body[data-display] .floor-pill-current .floor-label, body[data-display] .floor-pill-item .floor-label { opacity: 1; font-size: 10px; color: var(--muted); }
+
+/* floors are the one thing Google Maps cannot do, so the floor button carries its own colour */
+body[data-display][data-display] .floor-pill:not(.expanded) {
+  background: color-mix(in srgb, var(--floor-color, var(--accent)) 14%, var(--card));
+  box-shadow: inset 0 0 0 2px var(--floor-color, var(--accent)), var(--gm-pill-shadow);
+}
+body[data-display][data-display] .floor-pill:not(.expanded):hover { background: color-mix(in srgb, var(--floor-color, var(--accent)) 22%, var(--card)); }
+
+/* "where am I": building + floor from GPS, beside the floor button; tap it to choose the floor */
+.where-chip {
+  position: fixed; z-index: 1150; right: 64px; top: 184px; max-width: calc(100vw - 132px);
+  display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px 0 8px; border: 0; border-radius: 18px;
+  background: var(--card); color: var(--text); font: 500 13px/1.4 'Kanit', sans-serif; cursor: pointer; box-shadow: var(--gm-pill-shadow);
+}
+.where-chip[hidden] { display: none; }
+.where-chip::after { content: ''; position: absolute; inset: -4px 0; }
+.where-chip .material-symbols-rounded { font-size: 20px; color: var(--floor-color, var(--accent)); }
+.where-chip #whereChipText { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.where-chip:hover { background: var(--surface); }
+body[data-display]:not([data-display="phone"]) .where-chip { top: 72px; }
+body.nav-picker-open .where-chip, body.ne-active .where-chip, body.gm-searching .where-chip { display: none; }
+
+/* toasts no longer sit on the Start button or the bottom bar: they drop in under the search pill, left of the button stack */
+body[data-display] #toastContainer { top: 132px; bottom: auto; left: 16px; right: auto; max-width: calc(100vw - 96px); }
+body[data-display]:not([data-display="phone"]) #toastContainer { top: 84px; left: 428px; max-width: 420px; }
+.not-found-help { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+/* route panel: End is a quiet secondary action; the lift-only switch is labelled; steps get more room */
+body[data-display] .btn-end-nav { background: var(--card); color: #c5221f; border: 1.5px solid color-mix(in srgb, #c5221f 45%, transparent); box-shadow: none; }
+body[data-display] .btn-end-nav:hover { background: color-mix(in srgb, #c5221f 8%, var(--card)); }
+body.dark-theme[data-display] .btn-end-nav { color: #f28b82; border-color: color-mix(in srgb, #f28b82 50%, transparent); }
+.nav-tool-btn { width: 44px; height: 44px; }
+.nav-tool-btn.has-label { width: auto; height: 48px; padding: 0 16px 0 12px; gap: 8px; border-radius: 24px; font: 500 14px/1.4 'Kanit', sans-serif; }
+.nav-tools.preview > :not(#navAccessBtn) { display: none; }
+.navigation-panel:not(.min) .nav-steps-list { max-height: 42vh; }
+.np-check { min-height: 48px; font-size: 14px; gap: 10px; }
+.np-check input { width: 22px; height: 22px; accent-color: var(--accent); flex: 0 0 auto; }
+
+/* v1.9 floor colours: lighter, even palette; the selected floor is a soft tint with a ring instead of a solid dark disc with glow */
+body[data-display][data-display] .floor-pill-indicator {
+  background: color-mix(in srgb, var(--floor-color, var(--accent)) 22%, var(--card));
+  box-shadow: inset 0 0 0 2px var(--floor-color, var(--accent));
+}
+body[data-display][data-display] .floor-pill:not(.expanded) {
+  background: color-mix(in srgb, var(--floor-color, var(--accent)) 12%, var(--card));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--floor-color, var(--accent)) 80%, var(--card)), var(--gm-pill-shadow);
+}
+
+/* v2.0 toasts: quiet Google-style snackbar instead of loud blue/green/red pills; placed below the where-am-I chip */
+body[data-display][data-display] .toast { background: #323232; color: #fff; border: 0; border-radius: 8px; padding: 12px 8px 12px 16px; font-size: 14px; line-height: 1.4; box-shadow: 0 3px 8px rgba(0,0,0,.28); display: flex; align-items: center; gap: 10px; }
+body.dark-theme[data-display][data-display] .toast { background: #e8eaed; color: #202124; box-shadow: 0 3px 8px rgba(0,0,0,.6); }
+body.dark-theme[data-display][data-display] .toast .close { color: #5f6368; }
+body[data-display][data-display] .toast .close { color: #bdc1c6; }
+body[data-display="phone"][data-display] #toastContainer { top: 236px; }
+.toast .message { white-space: pre-line; overflow-wrap: anywhere; }
+
+/* v2.3 room destination pin (search result) */
+.dest-marker { pointer-events: none; }
+.dest-marker-pin { display: block; width: 44px; height: 44px; overflow: hidden; text-align: center; font-size: 44px; line-height: 44px; color: #ea4335; font-variation-settings: 'FILL' 1; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
+
+/* v2.3 critique P2: step list gets the room, contrast, layer labels */
+body[data-display][data-display] .navigation-panel.steps-open:not(.min) .nav-current-step { display: none; }
+body[data-display][data-display] .navigation-panel.steps-open:not(.min) .nav-notice { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+body[data-display][data-display] .navigation-panel.steps-open:not(.min) .nav-steps-list { max-height: 56vh; }
+body.dark-theme .nav-current-step .step-icon { color: #202124; }
+body[data-display][data-display] .layer-option-label { font-size: 11px; }
+.search-result-item.not-found, .search-result-item.not-found * { font-style: normal; }
+
+/* ============ v2.4 layout pass ============
+   Spatial thesis: search leads (top band), the floor context is the second read (floor button + where-chip, docked together),
+   map tools are one right-hand column, the lower right holds the two actions (locate, directions).
+   Spacing scale (4-base): 4 / 8 / 12 / 16 / 24. Outer gutter 16 = the search pill's edge. Buttons in a column are 8 apart.
+   Every right-hand control shares one centre line, 38px from the edge (44px buttons sit 16 in, 48px 14, 56px 10). */
+:root { --edge: 16px; --ctl: 44px; --gap: 8px; --gutter-col: 38px; }
+
+body[data-display][data-display] .layer-switcher,
+body[data-display][data-display] .floor-pill,
+body[data-display][data-display] .gm-compass { right: var(--edge); }
+body[data-display][data-display] .gps-btn { right: calc(var(--gutter-col) - 24px); bottom: calc(var(--gm-bar-h, 64px) + 16px + 56px + var(--gap)); }
+body[data-display][data-display] .gm-directions-fab { right: calc(var(--gutter-col) - 28px); }
+body[data-display]:not([data-display="phone"])[data-display] .gps-btn { bottom: 268px; }
+body[data-display]:not([data-display="phone"])[data-display] .gm-directions-fab { bottom: 208px; }
+body[data-display]:not([data-display="phone"]) .maplibregl-ctrl-bottom-right { right: 8px; }
+/* the where-chip and the chip row stop 8px short of the column */
+.where-chip, body[data-display]:not([data-display="phone"]) .where-chip { right: calc(var(--edge) + var(--ctl) + var(--gap)); }
+body[data-display]:not([data-display="phone"]) .gm-chips { right: calc(var(--edge) + var(--ctl) + var(--gap)); }
+body[data-display="phone"] .where-chip { top: 184px; }
+
+/* toasts: status colour is a dot, not a coloured stripe */
+body[data-display][data-display] .toast::before { content: ''; flex: 0 0 8px; height: 8px; border-radius: 50%; background: #9aa0a6; }
+body[data-display][data-display] .toast.info::before { background: #8ab4f8; }
+body[data-display][data-display] .toast.success::before { background: #46b97d; }
+body[data-display][data-display] .toast.error::before { background: #f28b82; }
+body.dark-theme[data-display][data-display] .toast.info::before { background: #1a73e8; }
+body.dark-theme[data-display][data-display] .toast.success::before { background: #1e8e3e; }
+body.dark-theme[data-display][data-display] .toast.error::before { background: #d93025; }
+body[data-display][data-display] .toast .message { flex: 1; }
+
+/* route preview: the one optional setting and the one action share a row; Start leads, the toggle supports */
+.nav-panel-footer:has(.nav-tools.preview) { flex-direction: row; align-items: center; gap: 10px; }
+.nav-panel-footer:has(.nav-tools.preview) .nav-tools { flex: 0 0 auto; }
+.nav-panel-footer:has(.nav-tools.preview) .btn-start-nav { flex: 1 1 auto; width: auto; min-width: 0; height: 48px; padding: 0 16px; }
+.nav-panel-footer:has(.nav-tools.preview) .nav-tool-btn.has-label { height: 48px; }
+.nav-panel-footer:has(.nav-tools.preview) .btn-end-nav { display: none; }
+
+/* room / place sheet on a phone: never more than 62% of the screen, so the pin and the route stay in view */
+body[data-display="phone"] .sidebar-panel.left.place-sidebar { max-height: 62vh; overflow-y: auto; overscroll-behavior: contain; }
+body[data-display="phone"] .place-image-carousel { height: clamp(140px, 22vh, 200px); }
+
+/* v2.4b: on short phones the lifted locate button would land on the layer/floor/compass column.
+   While a route panel is open the map already follows the route, so hide it there. */
+@media (max-height: 700px) {
+  body[data-display="phone"].nav-panel-open .gps-btn { display: none; }
+}
+
+/* v2.6: 360 viewer error inside the small photo strip: compact icon + readable one-line Thai message */
+#carousel360Viewer .psv-overlay { flex-direction: column; gap: 4px; }
+#carousel360Viewer .psv-overlay-image { height: auto; width: auto; }
+#carousel360Viewer .psv-overlay-image svg { width: 32px; height: 32px; }
+#carousel360Viewer .psv-overlay-title { font-size: 14px; line-height: 1.4; height: auto; padding: 0 16px; text-align: center; }
+
+/* v2.7: speed. Live backdrop blur re-runs on every map frame; use the card colour as-is. */
+.sidebar-panel,
+.modal-overlay,
+.overlay-close,
+.carousel-btn,
+.carousel-counter {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* v2.8: school gates = numbered blue circles; name appears on hover / tap */
+.gate-marker {
+  width: 30px; height: 30px; padding: 0; border-radius: 50%;
+  background: #1a73e8; color: #fff; border: 2.5px solid #fff;
+  font: 700 14px/1 'Kanit', system-ui, sans-serif; font-variant-numeric: tabular-nums;
+  display: grid; place-items: center; cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
+}
+.gate-marker:hover, .gate-marker:focus-visible { background: #1558b8; outline: 3px solid rgba(26, 115, 232, .35); outline-offset: 1px; }
+.gate-popup .maplibregl-popup-content { padding: 6px 12px; border-radius: 10px; font: 500 14px/1.3 'Kanit', system-ui, sans-serif; }
+body.gates-hidden .gate-marker, body.ne-active .gate-marker { display: none; }
+/* Stairs / lift icons from the Map Editor */
+.stairs-marker { width: 28px; height: 28px; padding: 0; border-radius: 50%; background: #e66a00; color: #fff; border: 2.5px solid #fff; display: grid; place-items: center; cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, .35); }
+.stairs-marker.lift { background: #00796b; }   /* white icon: 3.4:1 / 5.3:1 */
+.stairs-marker .material-symbols-rounded { font-size: 17px; }
+.stairs-marker:hover, .stairs-marker:focus-visible { outline: 3px solid rgba(230, 106, 0, .35); outline-offset: 1px; }
+body.stairs-far .stairs-marker, body.ne-active .stairs-marker { visibility: hidden; }
+
+/* v2.9 Map Editor: badge, checker list, overlap warning */
+.ne-badge { position: absolute; top: 2px; right: 8px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #ff3b30; color: #fff; font: 700 11px/18px inherit; font-style: normal; text-align: center; }
+.ne-badge[hidden] { display: none; }
+/* Checker: one group per kind of problem, rows inside it */
+.ne-igroup { margin: 0 0 14px; }
+.ne-igroup h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 14px; font-weight: 600; }
+.ne-igroup h4 .material-symbols-rounded { font-size: 20px; }
+.ne-igroup.error h4 .material-symbols-rounded { color: #ff3b30; }
+.ne-igroup.warn h4 .material-symbols-rounded { color: #ff9500; }
+.ne-igroup h4 b { margin-left: auto; min-width: 24px; padding: 1px 8px; border-radius: 10px; background: var(--border); font-size: 12px; font-variant-numeric: tabular-nums; text-align: center; }
+.ne-issue { display: flex; align-items: flex-start; gap: 10px; width: 100%; padding: 10px 12px; margin-bottom: 6px; border: 1px solid var(--border); border-radius: 12px; background: transparent; color: var(--text); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
+.ne-issue.error .material-symbols-rounded { color: #ff3b30; }
+.ne-irow { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 8px 4px 8px 28px; border: 0; border-bottom: 1px solid var(--border); background: transparent; color: var(--text); font: inherit; font-size: 13px; line-height: 1.4; text-align: left; cursor: pointer; }
+.ne-irow span:first-child { flex: 1; }
+.ne-irow .material-symbols-rounded { font-size: 18px; color: var(--muted); }
+.ne-more { display: block; min-height: 40px; padding: 0 0 0 28px; border: 0; background: transparent; color: var(--ne-teal-text); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.ne-igroup .ne-sec { margin-top: 8px; width: 100%; }
+/* First-run card and folded tips */
+.ne-intro { margin: 0 0 14px; padding: 4px 6px 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--ne-teal) 14%, transparent); }
+.ne-introhd { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 15px; }
+.ne-introhd button { min-height: 40px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: var(--ne-teal-text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.ne-intro ol { margin: 0; padding-left: 20px; font-size: 13px; line-height: 1.5; }
+.ne-intro li + li { margin-top: 2px; }
+.ne-gnote { margin: 0 0 2px 28px; font-size: 12px; line-height: 1.4; color: var(--muted); }
+.ne-how { margin: 0 0 10px; }
+.ne-how summary { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; color: var(--muted); font-size: 13px; cursor: pointer; list-style: none; }
+.ne-how summary::-webkit-details-marker { display: none; }
+.ne-how summary .material-symbols-rounded { font-size: 18px; }
+.ne-how[open] summary { margin-bottom: 4px; }
+/* Tool tabs: fade the edge that has more tabs behind it */
+.ne-tabs.more-r { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+.ne-tabs.more-l { -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%); mask-image: linear-gradient(90deg, transparent, #000 15%); }
+.ne-tabs.more-l.more-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
+.ne-warn { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #ff3b30; }
+.ne-warn[hidden] { display: none; }
+.ne-over { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 14px; color: var(--muted); }
+.ne-over input { width: 20px; height: 20px; }
+.dev-rail-btn[data-tab="buildings"], .dev-rail-btn[data-tab="paths"], .dev-rail-btn[data-tab="places"] { display: none; }   /* buildings, rooms and places now live in the Map Editor */
+
+/* v3.0 room Box / Draw switch */
+.ne-seg { display: flex; gap: 4px; padding: 3px; margin: 0 0 10px; border-radius: 12px; background: var(--bg-soft, rgba(128,128,128,.14)); }
+.ne-seg button { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; height: 40px; border: 0; border-radius: 10px; background: transparent; color: var(--text); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.ne-seg button.on { background: var(--surface, #fff); box-shadow: 0 1px 3px rgba(0,0,0,.2); color: #1a73e8; }
+.ne-seg .material-symbols-rounded { font-size: 20px; }
+
+/* v3.1 room list, door chips */
+.ne-chip { display: inline-flex; align-items: center; gap: 4px; height: 34px; padding: 0 12px; margin: 0 6px 6px 0; border: 1px solid var(--border); border-radius: 17px; background: transparent; color: var(--text); font: inherit; font-size: 13px; cursor: pointer; }
+.ne-chip .material-symbols-rounded { font-size: 18px; color: #34c759; }
+.ne-chip.ne-side:not(.on) { color: var(--muted); border-style: dashed; }
+.ne-chip.ne-side:not(.on) .material-symbols-rounded { color: var(--muted); }
+
+
+/* ===== Map labels (HTML, so Thai always shows). One chip per place; crowded ones are hidden by map-engine setLabels ===== */
+:root { --ml-building: #6b4eff; --ml-place: #1f9d55; --ml-room: var(--accent); }
+.map-labels { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.map-label {
+  position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 6px;
+  padding: 3px 9px 3px 7px; border: 0; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.95); color: #1c1c1e;
+  font: 500 12px/1.3 'Kanit', sans-serif; white-space: nowrap; letter-spacing: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 2px 8px rgba(0, 0, 0, 0.18);
+  opacity: 0; visibility: hidden; transition: opacity 0.18s ease-out, visibility 0s linear 0.18s;
+  pointer-events: auto; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.map-label.on { opacity: 1; visibility: visible; transition: opacity 0.18s ease-out; }
+.map-label::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--ml-c, var(--ml-room)); }
+.map-label::after { content: ''; position: absolute; inset: -9px -4px; }      /* bigger touch area than the chip */
+.map-label[data-k="building"] { --ml-c: var(--ml-building); font-weight: 600; }
+.map-label[data-k="place"] { --ml-c: var(--ml-place); }
+.map-label.is-short { padding: 2px 8px; font-size: 13px; font-weight: 600; }
+.map-label.is-short::before { display: none; }
+.map-label.is-short .ml-l, .map-label:not(.is-short) .ml-s { display: none; }
+.map-label.is-short { color: var(--ml-building); }
+.map-label:active { background: #fff; transform-origin: center; }
+.map-label:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+body.ne-active .map-labels { display: none; }
+@media (prefers-reduced-motion: reduce) { .map-label, .map-label.on { transition: none; } }
+
+/* ===== v4.1 Tablet = Google Maps tablet: the phone UI lives in a left column, the map and its tools fill the rest.
+   applyDisplayMode() sets data-display="phone" + .gm-tablet, so every phone rule applies and these only narrow it. ===== */
+body.gm-tablet { --gm-col: clamp(360px, 42vw, 460px); --gm-col-in: calc(var(--gm-col) - 32px); }
+body.gm-tablet[data-display][data-display][data-display] .gm-search-box,
+body.gm-tablet[data-display][data-display][data-display] .gm-search-box.search-focused { right: auto; width: var(--gm-col-in); }
+body.gm-tablet[data-display][data-display][data-display] .gm-search-dropdown,
+body.gm-tablet[data-display][data-display][data-display] .search-recommendations,
+body.gm-tablet[data-display][data-display][data-display] .search-recommendations.expanded { right: auto; width: var(--gm-col-in); max-width: none; }
+/* chips sit beside the search pill, between it and the right-hand tools */
+body.gm-tablet[data-display][data-display] .gm-chips { top: 16px; left: calc(var(--gm-col) - 8px); right: calc(var(--edge) + var(--ctl) + var(--gap)); padding: 6px 8px; }
+body.gm-tablet[data-display][data-display] .gm-chips .gm-chip { height: 40px; border-radius: 20px; }
+/* right-hand tools start level with the search pill, like the desktop column */
+body.gm-tablet[data-display][data-display] .layer-switcher { top: 16px; }
+body.gm-tablet.ne-active[data-display][data-display] .layer-switcher { top: 68px; }
+body.gm-tablet[data-display][data-display][data-display] .floor-pill { top: 68px; }
+body.gm-tablet[data-display][data-display] .gm-compass { top: 120px; }
+body.gm-tablet[data-display][data-display] .where-chip { top: 72px; }
+/* bottom bar: only under the column */
+body.gm-tablet[data-display][data-display] .gm-bottom-bar { right: auto; width: var(--gm-col); box-shadow: 1px 0 0 var(--border), 0 -1px 0 var(--border), 2px -2px 8px rgba(32, 33, 36, .08); }
+body.gm-tablet[data-display][data-display] .maplibregl-ctrl-bottom-right { left: var(--gm-col); }
+/* place card: a bottom sheet docked in the column, in both orientations */
+body.gm-tablet[data-display][data-display] .sidebar-panel.left.place-sidebar {
+  top: auto; bottom: 0; left: 0; width: var(--gm-col); max-width: none; height: auto;
+  max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px);
+  border-radius: 24px 24px 0 0; transform: translateY(110%); padding-top: 12px;
+}
+body.gm-tablet[data-display][data-display] .sidebar-panel.left.place-sidebar.open { transform: translateY(0); }
+body.gm-tablet[data-display][data-display] .place-sidebar .bottom-sheet-handle { display: block; margin: 0 auto 12px; }
+body.gm-tablet[data-display][data-display] .place-sidebar .close-btn { top: 12px; right: 16px; }
+/* route card stays in the column too */
+body.gm-tablet[data-display][data-display] .navigation-panel { left: 16px; right: auto; width: var(--gm-col-in); max-width: none; }
+/* the bar only covers the column, so the right-hand buttons drop to the corner */
+body.gm-tablet[data-display="phone"] { --gm-bar-h: 0px; }
+body.gm-tablet[data-display][data-display] .maplibregl-ctrl-bottom-left { bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+
+/* accessible rooms (name has คนพิการ / Disabled): wheelchair icon leads the name; zoomed out it is the icon alone */
+.map-label .ml-i { display: none; }
+.map-label[data-icon] .ml-i { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin-left: -3px; border-radius: 50%; background: #1a73e8; color: #fff; font-size: 14px; font-variation-settings: 'FILL' 1; }
+.map-label[data-icon]::before { display: none; }
+.map-label[data-icon].is-short { padding: 3px; }
+.map-label[data-icon].is-short .ml-i { margin: 0; width: 24px; height: 24px; font-size: 19px; }
+
+/* ===== v4.2 Place card on wide screens (desktop, landscape tablet) = Google Maps web:
+   one floating rounded card on the left, the search pill sits inside its top over the photo, the pill's × closes it. ===== */
+body.gm-card { --card-w: 408px; --card-in: 8px; }
+body.gm-card.gm-tablet { --card-w: var(--gm-col); }
+body.gm-card[data-display][data-display][data-display] .sidebar-panel.left.place-sidebar {
+  top: var(--card-in); bottom: var(--card-in); left: var(--card-in); height: auto; max-height: none;
+  width: var(--card-w); max-width: calc(100vw - 2 * var(--card-in)); padding-top: 0;
+  border: 0; border-radius: 16px; overflow: hidden;
+  box-shadow: 0 1px 3px rgba(60, 64, 67, .3), 0 4px 12px 2px rgba(60, 64, 67, .15);
+  transform: translateX(calc(-100% - 2 * var(--card-in)));
+}
+body.gm-card[data-display][data-display][data-display] .sidebar-panel.left.place-sidebar.open { transform: none; }
+body.gm-card[data-display][data-display][data-display] .place-sidebar .bottom-sheet-handle,
+body.gm-card[data-display][data-display][data-display] .place-sidebar .overlay-close { display: none; }
+body.gm-card[data-display] .place-image-carousel { height: 240px; }
+/* search pill + menu button ride on the card's top edge */
+body.gm-card:has(#placeSidebar.open) #topbar { z-index: 1410; }
+body.gm-card:has(#placeSidebar.open)[data-display][data-display][data-display] .gm-search-box {
+  z-index: 1409;   /* under #topbar (1410) so the menu button stays on top */
+  top: calc(var(--card-in) + 12px); left: calc(var(--card-in) + 12px); width: calc(var(--card-w) - 24px); max-width: none;
+  box-shadow: 0 1px 2px rgba(60, 64, 67, .3), 0 2px 6px 2px rgba(60, 64, 67, .15);
+}
+body.gm-card:has(#placeSidebar.open)[data-display][data-display][data-display][data-display] #menuToggle { top: calc(var(--card-in) + 14px); left: calc(var(--card-in) + 14px); }
+body.gm-card:has(#placeSidebar.open) .gm-search-box .search-clear { opacity: 1; visibility: visible; }
+body.gm-card:has(#placeSidebar.open)[data-display][data-display][data-display] .gm-search-dropdown,
+body.gm-card:has(#placeSidebar.open)[data-display][data-display][data-display] .search-recommendations { z-index: 1412; top: calc(var(--card-in) + 64px); left: calc(var(--card-in) + 12px); width: calc(var(--card-w) - 24px); }
+/* chips start beside the card */
+body.gm-card:has(#placeSidebar.open)[data-display][data-display] .gm-chips { display: flex; top: 16px; left: calc(var(--card-w) + 2 * var(--card-in) + 4px); }
+body.gm-card:has(#placeSidebar.open)[data-display][data-display] .gm-chips[hidden] { display: none; }
+.carousel-counter:empty { display: none; }   /* one photo or none: no empty pill */
+body.gm-card .carousel-counter { top: auto; bottom: 12px; }   /* the search pill covers the photo's top */
+
+/* ===== v4.3 polish / harden ===== */
+/* no photo: no grey box. Sheets start with the name; the wide card keeps just enough room for the search pill above it. */
+body[data-display][data-display] .place-image-carousel.no-photo { height: 0; background: transparent; }
+body.gm-card[data-display][data-display] .place-image-carousel.no-photo { height: 68px; }
+.place-sidebar:has(.no-photo) .place-title { padding-right: 44px; }
+/* toasts never cover the column's panels (route picker, place card, menu): tablet and card layouts put them on the map beside the column;
+   a phone with the route picker open puts them at the bottom, left of the button stack */
+body.gm-tablet[data-display][data-display][data-display] #toastContainer { top: 84px; bottom: auto; left: calc(var(--gm-col) + 12px); max-width: min(420px, calc(100vw - var(--gm-col) - 88px)); }
+body.gm-card:has(#placeSidebar.open)[data-display][data-display][data-display] #toastContainer { left: calc(var(--card-w) + 2 * var(--card-in) + 12px); }
+body[data-display="phone"]:not(.gm-tablet).nav-picker-open[data-display][data-display] #toastContainer,
+body[data-display="phone"]:not(.gm-tablet):has(#mainSidebar.open)[data-display][data-display] #toastContainer { top: auto; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); left: 16px; right: 84px; max-width: none; }
+/* the route picker replaces search: a suggestion list left open behind it is stale */
+body.nav-picker-open #searchEmptyState, body.nav-picker-open #searchRecommendations { display: none !important; }
+/* route picker fills the tablet column like the other column panels */
+body.gm-tablet[data-display] .nav-picker { top: 16px; left: 16px; right: auto; width: var(--gm-col-in); }
+/* Cancel on the "tap the map" banner: accent text on its light tint was 4.0:1 */
+body:not(.dark-theme) .cancel-manual-btn:not(:hover) { color: #1557b0; }
+
+/* =====================================================================
+   v4.5 critique fixes
+   ===================================================================== */
+/* F10/F11/F12: one close button everywhere: neutral round, Material "close" icon, 44px to tap */
+html body .ui-close.ui-close {
+  width: 44px; height: 44px; min-width: 44px; padding: 0; border: 0; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text); font-size: 0; line-height: 1; cursor: pointer;
+}
+html body .ui-close.ui-close .material-symbols-rounded { font-size: 22px; line-height: 1; }
+html body .ui-close.ui-close:hover { background: color-mix(in srgb, var(--text) 14%, transparent); color: var(--text); }
+html body .ui-close.ui-close:active { transform: scale(.92); }
+html body #npClose.ui-close, html body #closeSidebarBtn.ui-close { background: transparent; }
+html body #viewerClose.ui-close { background: rgba(32, 33, 36, .7); color: #fff; }
+/* search-pill clear: centred 40px round button, a real icon (was an 8x20 "x") */
+html body .gm-search-box .search-clear.ui-close { width: 40px; height: 40px; min-width: 40px; margin: 0 4px 0 0; background: transparent; color: var(--muted); align-self: center; flex: none; }
+html body .gm-search-box .search-clear.ui-close::after { content: none; }
+html body .gm-search-box .search-clear.ui-close:hover { background: var(--gm-hover, color-mix(in srgb, var(--text) 8%, transparent)); color: var(--text); }
+html body .gm-search-box .search-clear.ui-close:not(.visible) { opacity: 0; visibility: hidden; }
+
+/* F26: on phones a window is a full-height sheet, not a small floating dialog */
+body[data-display="phone"]:not(.gm-tablet) .modal-overlay { align-items: stretch; }
+body[data-display="phone"]:not(.gm-tablet) .modal-content { width: 100%; max-width: none; max-height: none; height: 100%; border-radius: 0; border: 0; }
+.modal-header .modal-close.ui-close { position: static; flex: none; }
+
+/* F6-F9: About / How-to pages */
+.info-page { display: flex; flex-direction: column; gap: 20px; font-size: 15px; line-height: 1.55; color: var(--text); }
+.info-head { display: flex; gap: 14px; align-items: flex-start; }
+.info-logo { flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--accent); color: #fff; font-size: 28px; }
+.info-name { font-size: 20px; font-weight: 700; line-height: 1.25; }
+.info-lead { margin: 4px 0 0; color: var(--text); }
+.info-meta { margin-top: 6px; font-size: 13px; color: var(--muted); }
+.info-sec { display: flex; flex-direction: column; gap: 6px; }
+.info-h { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--muted); }
+.info-p { margin: 0; color: var(--text); }
+.info-row { display: flex; align-items: center; gap: 14px; min-height: 52px; padding: 6px 8px; margin: 0 -8px; border-radius: 12px; color: var(--text); text-decoration: none; cursor: pointer; }
+.info-row.is-static { cursor: default; min-height: 44px; }
+a.info-row:hover, .saved-row:hover { background: var(--gm-hover, color-mix(in srgb, var(--text) 6%, transparent)); }
+a.info-row:focus-visible, .saved-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.info-row-icon { flex: none; font-size: 22px; color: var(--muted); }
+.info-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.info-row-title { font-weight: 500; }
+.info-row-sub { font-size: 13px; color: var(--muted); }
+.info-row.is-static .info-row-sub { font-size: 14px; color: var(--text); }
+.info-row-go { flex: none; font-size: 20px; color: var(--muted); }
+.info-thanks { margin: 0; font-size: 14px; color: var(--muted); text-align: center; }
+.info-list { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.info-empty { color: var(--muted); text-align: center; padding: 20px; }
+.howto-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; counter-reset: step; }
+.howto-step { display: flex; gap: 14px; align-items: flex-start; }
+.howto-icon { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; background: var(--accent-light, color-mix(in srgb, var(--accent) 14%, transparent)); color: var(--accent); }
+.howto-h { margin: 0 0 2px; font-size: 16px; font-weight: 600; }
+.howto-h::before { counter-increment: step; content: counter(step) ". "; color: var(--muted); font-weight: 500; }
+.saved-row { margin: 0; padding: 8px 12px; }
+
+/* F13: wheelchair icon before accessible room names (card title, results, recents) */
+.acc-ic { font-size: 1.05em; vertical-align: -0.15em; margin-right: 4px; color: var(--h-blue, #1a73e8); }
+
+/* F15: tabs are buttons now; keep the old look */
+.place-tab { border: 0; background: none; font: inherit; color: inherit; }
+.place-tabs[hidden] { display: none !important; }
+.place-about-text { color: var(--text); font-size: 14px; line-height: 1.5; margin: 0; }
+
+/* F1: "See all (N)" under the results; a dot per match on the map */
+.search-see-all { display: block; width: 100%; min-height: 44px; padding: 10px 16px; border: 0; border-top: 1px solid var(--border); background: none; color: var(--accent); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+.search-see-all:hover { background: var(--gm-hover, color-mix(in srgb, var(--text) 6%, transparent)); }
+.result-dot { display: block; width: 14px; height: 14px; border-radius: 50%; background: var(--hue, #d93025); border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.35); cursor: pointer; }
+
+/* F3: no "Get route" until there is a start */
+.np-go:disabled { opacity: .45; cursor: not-allowed; filter: none; }
+
+/* F27: one-time floor hint */
+.floor-hint { position: fixed; z-index: 1400; transform: translateY(-50%); padding: 8px 12px; border-radius: 10px; background: #202124; color: #fff; font-size: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.3); pointer-events: none; animation: fadeIn .2s ease-out; }
+.floor-hint::after { content: ''; position: absolute; right: -6px; top: 50%; margin-top: -6px; border: 6px solid transparent; border-right: 0; border-left-color: #202124; }
+
+/* F21: tablet: the results don't cover the floor button, so keep it */
+body.gm-tablet[data-display][data-display][data-display] #topbar.search-focused .floor-pill { opacity: 1; visibility: visible; pointer-events: auto; }
+
+
+/* F23: provider pickers folded under "Advanced" */
+.settings-advanced { border-top: 1px solid var(--border); padding-top: 8px; }
+.settings-advanced > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--muted); font-weight: 600; }
+
+/* F34: chips easier to hit */
+body[data-display] .gm-chip { min-height: 40px; }
+/* F35: the phone sheet has no side border */
+body[data-display="phone"]:not(.gm-card) .sidebar-panel.left { border-right: 0; }
+/* F36: clear effect without neon */
+.search-particle { box-shadow: none; background: var(--start-color, var(--muted)); }
+.text-wipe-rect { background: color-mix(in srgb, var(--accent) 35%, transparent); box-shadow: none; }
+.modal-header { padding: 10px 12px 10px 22px; }
+.detail-row[hidden] { display: none !important; }
+body.gm-searching .floor-hint, body:has(.sidebar-panel.open) .floor-hint, body:has(.modal-overlay.active) .floor-hint, body.nav-picker-open .floor-hint { display: none; }
+body.ne-active .floor-hint { display: none; }
+/* Copy this floor: one column (not the label | field grid of other fields) */
+.ne-field.ne-copy { display: flex; flex-direction: column; align-items: stretch; gap: 10px; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--border); }
+.ne-field.ne-copy > label { display: flex; align-items: center; gap: 8px; font-weight: 600; width: auto; }
+.ne-field.ne-copy .ne-tip { margin: 0; }
+.ne-field.ne-copy .ne-chks { display: flex; flex-wrap: wrap; gap: 8px; }
+.ne-field.ne-copy .ne-over { display: flex; align-items: center; gap: 8px; }
+.ne-field.ne-copy #neCopyGo { width: 100%; justify-content: center; }
+.ne-copyf { cursor: pointer; }
+.ne-copyf input { margin: 0 4px 0 0; }
+.ne-field.ne-copy #neCopyGo { min-height: 48px; }
+/* Map editor: collapsible tool sheet (tap the handle) */
+.ne-grabbtn { display: flex; align-items: center; justify-content: center; gap: 4px; width: calc(100% + 32px); min-height: 32px; margin: -8px -16px 4px; padding: 6px 16px 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; position: relative; }
+.ne-grabbtn .ne-grab { position: absolute; top: 6px; left: 50%; margin: 0 0 0 -18px; }
+.ne-grabbtn .material-symbols-rounded { font-size: 20px; margin-top: 6px; transition: transform .2s; }
+.ne-grabtxt { margin-top: 6px; }
+.ne-grabbtn:hover { color: var(--text); }
+.ne-grabbtn:focus-visible { outline: 2px solid var(--ne-teal); outline-offset: -2px; border-radius: 12px; }
+.ne-sheet.collapsed .ne-body { display: none; }
+.ne-sheet.collapsed { overflow: hidden; }
+.ne-sheet.collapsed .ne-grabbtn .material-symbols-rounded { transform: rotate(180deg); }
+/* floor button: a vertical swipe changes floor, so the map must not take that gesture */
+#floorPillCurrent { touch-action: none; }
+/* search results: long lists scroll with a finger swipe inside the box, not the map behind */
+body[data-display] .search-recommendations, body[data-display] .search-recommendations.active {
+  max-height: calc(100vh - 110px); max-height: calc(100dvh - 110px);
+  overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; touch-action: pan-y;
+}
+body[data-display] .gm-search-dropdown { touch-action: pan-y; -webkit-overflow-scrolling: touch; }
+/* floor button: number follows the finger, then the new floor rolls in from the swipe direction */
+#floorPillCurrent { overflow: hidden; }
+#floorPillCurrent .floor-num, #floorPillCurrent .floor-label { display: inline-block; transform: translateY(var(--drag, 0px)); transition: transform .12s var(--ease-out, ease-out); }
+#floorPillCurrent.roll-up .floor-num, #floorPillCurrent.roll-up .floor-label { animation: floorRollUp .32s var(--ease-out, ease-out); }
+#floorPillCurrent.roll-down .floor-num, #floorPillCurrent.roll-down .floor-label { animation: floorRollDown .32s var(--ease-out, ease-out); }
+#floorPillCurrent.roll-bump .floor-num { animation: floorBump .3s var(--ease-out, ease-out); }
+@keyframes floorRollUp { from { transform: translateY(110%); opacity: 0; } 60% { opacity: 1; } to { transform: translateY(0); opacity: 1; } }
+@keyframes floorRollDown { from { transform: translateY(-110%); opacity: 0; } 60% { opacity: 1; } to { transform: translateY(0); opacity: 1; } }
+@keyframes floorBump { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-3px); } 70% { transform: translateY(2px); } }
+/* search bar: a downward swipe opens the search; the bar gives a small pull to show it */
+#gmSearchBox { touch-action: pan-x; }
+#gmSearchBox.pulled { animation: searchPull .3s var(--ease-out, ease-out); }
+@keyframes searchPull { 0% { transform: translateY(0); } 40% { transform: translateY(5px); } 100% { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) {
+  #floorPillCurrent .floor-num, #floorPillCurrent .floor-label { transition: none; animation: none !important; transform: none; }
+  #gmSearchBox.pulled { animation: none; }
+}
+#gmSearchBox.pushed { animation: searchPush .3s var(--ease-out, ease-out); }
+@keyframes searchPush { 0% { transform: translateY(0); } 40% { transform: translateY(-5px); } 100% { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { #gmSearchBox.pushed { animation: none; } }

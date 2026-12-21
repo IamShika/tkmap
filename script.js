@@ -2,7 +2,15 @@
 const APP_VERSION = 'BETA Aug1.5H';
 // version identifer [release] {month Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec}{howmanyversionnow}{is "H"alf a month}
 const CENTER = [14.085933, 100.608844];
+// FLOORS is indexed by "level": index 0 = Ground floor (G, no floor-plan image), index N = Floor N.
+// Pins, places, the floor pill and the walkway editor all use this same index. Navigation floor = index + 1.
 const FLOORS = [
+  {
+    id: 'floorG',
+    name: 'Ground floor',
+    img: null,
+    bounds: [[14.086142, 100.606071], [14.083915, 100.610199]]
+  },
   {
     id: 'floor1',
     name: 'Floor 1',
@@ -41,8 +49,45 @@ const FLOORS = [
   }
 ];
 
+// Floor-label helpers: one place that turns a level index into what the person reads (G, 1, 2, 3 ...)
+const FloorUtil = {
+  label(level) { level = Number(level) || 0; return level === 0 ? 'G' : String(level); },
+  /** updates the big floor button ("3 F", or just "G" on the Ground floor) */
+  showCurrent(level) {
+    const n = document.getElementById('currentFloorNum'); if (!n) return;
+    n.textContent = FloorUtil.label(level);
+    const f = n.parentElement && n.parentElement.querySelector('.floor-label');
+    if (f) f.style.display = Number(level) === 0 ? 'none' : '';
+  },
+  /** "Floor 3" / "Floor G" for one level */
+  one(level) { return `${t('floor')} ${FloorUtil.label(level)}`; },
+  /** "อาคาร 3 · ชั้น 2" for a pin (building found from its coordinates), plain floor text otherwise */
+  where(r) {
+    const ft = FloorUtil.text(r.floor);
+    try {
+      if ((r.type === 'pin' || r.type === 'place') && r.lat != null && window.NavSystem && NavSystem.buildingAt) {
+        const b = NavSystem.buildingAt({ lat: r.lat, lng: r.lng }, r.type === 'pin' ? 20 : 5);
+        if (b && b.name !== r.name) return ft ? `${b.name} · ${ft}` : b.name;
+      }
+    } catch (e) { /* building lookup is optional */ }
+    return ft;
+  },
+  /** Text for a place/pin/search-result floor value: a level, a list of levels, or 'all' */
+  text(f, allText) {
+    if (Array.isArray(f)) {
+      if (f.includes('all')) return allText || 'ชั้นทั้งหมด';
+      const nums = f.map(Number).filter(n => !isNaN(n)).sort((a, b) => a - b);
+      return nums.length ? `${t('floor')} ${nums.map(FloorUtil.label).join(', ')}` : '';
+    }
+    if (f === 'all') return allText || 'ชั้นทั้งหมด';
+    if (f === undefined || f === null || f === '') return '';
+    return FloorUtil.one(f);
+  }
+};
+window.FloorUtil = FloorUtil;
+
 // =================== SEARCH CONFIG ===================
-const SEARCH_MAX_RESULTS = 4; // Adjustable: How many search results to show
+const SEARCH_MAX_RESULTS = 5; // rows shown before "See all (N)"
 
 // Locations from JSON file
 let locationsFromFile = [];
@@ -187,7 +232,7 @@ function playGlitchSound() {
 
 // =================== SETTINGS & TRANSLATIONS ===================
 let currentLanguage = localStorage.getItem('language') || 'th';
-let currentTheme = localStorage.getItem('theme') || 'light';
+let currentTheme = localStorage.getItem('theme') || ((window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light');
 let displayMode = localStorage.getItem('displayMode') || 'auto';
 let translations = {};
 
@@ -220,6 +265,13 @@ function applyTranslations() {
     }
   });
 
+  // aria-label + tooltip from translations (data-aria="key")
+  document.querySelectorAll('[data-aria]').forEach(el => {
+    const v = t(el.getAttribute('data-aria'));
+    if (v && v !== el.getAttribute('data-aria')) { el.setAttribute('aria-label', v); if (el.hasAttribute('title')) el.setAttribute('title', v); }
+  });
+  if (typeof FloorUtil !== 'undefined' && typeof currentFloor === 'number') FloorUtil.showCurrent(currentFloor);
+
   // Update all translatable elements
   const searchInputEl = document.getElementById('searchInput');
   if (searchInputEl) searchInputEl.placeholder = t('searchPlaceholder');
@@ -242,6 +294,7 @@ function applyTranslations() {
     const action = item.getAttribute('data-action');
     const textSpan = item.querySelector('.menu-text') || item;
 
+    if (modalId === 'saved') textSpan.textContent = t('savedPlaces');
     if (modalId === 'about') textSpan.textContent = t('about');
     if (modalId === 'howto') textSpan.textContent = t('howto');
     if (modalId === 'settings') textSpan.textContent = t('settings');
@@ -296,7 +349,7 @@ function applyTranslations() {
   // Update current floor display
   const currentFloorNum = document.getElementById('currentFloorNum');
   if (currentFloorNum) {
-    currentFloorNum.textContent = currentFloor + 1;
+    FloorUtil.showCurrent(currentFloor);
   }
 
   // Update placeholders
@@ -357,37 +410,36 @@ function changeLanguage(lang) {
   });
 }
 
-function applyTheme(theme) {
+function applyTheme(theme, persist) {
   if (theme === 'dark') {
     document.body.classList.add('dark-theme');
   } else {
     document.body.classList.remove('dark-theme');
   }
   currentTheme = theme;
-  localStorage.setItem('theme', theme);
+  if (persist !== false) localStorage.setItem('theme', theme);     // the first automatic choice is not saved: the phone setting keeps deciding until the person picks one
+}
+
+/** Auto: a touch screen picks by its short side (phones < 600px, tablets up to 1400px long), so a tablet stays a tablet when it turns. Mouse screens go by width. */
+function autoDisplay() {
+  const w = window.innerWidth, h = window.innerHeight, short = Math.min(w, h);
+  if (window.matchMedia && matchMedia('(pointer: coarse)').matches && Math.max(w, h) <= 1400) return short < 600 ? 'phone' : 'tablet';
+  return w <= 768 ? 'phone' : w <= 1024 ? 'tablet' : 'desktop';
 }
 
 function applyDisplayMode(mode) {
   displayMode = mode;
   localStorage.setItem('displayMode', mode);
-
-  // Auto-detect if mode is auto
-  if (mode === 'auto') {
-    const width = window.innerWidth;
-    if (width <= 768) {
-      document.body.setAttribute('data-display', 'phone');
-    } else if (width <= 1024) {
-      document.body.setAttribute('data-display', 'tablet');
-    } else {
-      document.body.setAttribute('data-display', 'desktop');
-    }
-  } else {
-    document.body.setAttribute('data-display', mode);
-  }
+  const shown = mode === 'auto' ? autoDisplay() : mode;
+  // Tablet = the phone UI in a left column (Google Maps tablet), so it reuses every phone rule plus .gm-tablet.
+  document.body.setAttribute('data-display', shown === 'tablet' ? 'phone' : shown);
+  document.body.classList.toggle('gm-tablet', shown === 'tablet');
+  // Wide screens show the place as a floating card with the search pill inside its top (Google Maps web); phones and upright tablets use the bottom sheet.
+  document.body.classList.toggle('gm-card', shown === 'desktop' || (shown === 'tablet' && window.innerWidth > window.innerHeight));
 }
 
 // Initialize settings
-applyTheme(currentTheme);
+applyTheme(currentTheme, false);
 applyDisplayMode(displayMode);
 
 // =================== TOAST SYSTEM ===================
@@ -466,7 +518,7 @@ mapEngine._ready.then(() => {
       mapEngine.addBuildingFromCoords(bldg.id, bldg.coords, bldg);
       // Make it searchable (search code expects labelPosition)
       bldg.labelPosition = bldg.coords[0];
-      bldg.floors = 1; // Default
+      bldg.floors = bldg.floors || Math.max(1, Math.round((bldg.heightM || 12) / 3.5)); // from real height
       savedBuildings.push(bldg);
     });
   } catch (e) { }
@@ -494,7 +546,7 @@ setTimeout(() => {
 
 window.addEventListener('resize', () => {
   mapEngine.resize();
-  if (displayMode === 'auto') applyDisplayMode('auto');
+  applyDisplayMode(displayMode);      // auto re-detects; a chosen tablet still flips card/sheet when turned
 });
 
 // ---- Leaflet Compat: patch map methods immediately ----
@@ -644,6 +696,7 @@ fetch('config.json')
   })
   .then(cfg => {
     window.devMode = !!cfg.devMode;
+    if (window.devMode) loadPSV().catch(() => {});   // dev tools use the viewer directly
 
     // Show 3D toggle only in dev mode
     const toggle3dEl = document.getElementById('toggle3dOption');
@@ -652,6 +705,15 @@ fetch('config.json')
     // Cloudflare Worker proxy URL (preferred — keeps API keys server-side)
     if (cfg.workerUrl) {
       mapEngine.setWorkerUrl(cfg.workerUrl);
+    // If satellite tiles never load, go back to the Map view and say so (instead of a blank map)
+    mapEngine.onSatelliteFailed = (reason, detail) => {
+      document.querySelectorAll('#layerSwitcherPanel .layer-option:not([data-layer="3d"])').forEach(opt => {
+        const on = opt.getAttribute('data-layer') === 'osm';
+        opt.classList.toggle('active', on);
+        opt.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      showToast(t('satellite_failed') + (detail ? '\n(' + String(detail).slice(0, 320) + ')' : ''), 'error', { duration: 12000 });
+    };
       console.log('[Config] Worker proxy URL set successfully');
     }
 
@@ -682,7 +744,7 @@ fetch('config.json')
     }
 
     // Restore saved base layer state
-    const savedBaseLayer = localStorage.getItem('baseMapType');
+    const savedBaseLayer = localStorage.getItem('baseMapType') || 'satellite';   // first visit: satellite (falls back to Map if its tiles fail)
     if (savedBaseLayer) {
       mapEngine.switchBaseLayer(savedBaseLayer);
 
@@ -704,6 +766,7 @@ fetch('config.json')
   });
 
 function closeAllSidebars() {
+  if (typeof clearDestMarker === 'function') clearDestMarker();
   if (mainSidebar) mainSidebar.classList.remove('open');
   if (mainSidebar) {
     mainSidebar.classList.remove('active');
@@ -790,7 +853,7 @@ if (mapEngine && mapEngine._ready) {
   mapEngine._ready.then(() => {
     mapEngine.map.on('click', (e) => {
       const features = mapEngine.map.queryRenderedFeatures(e.point);
-      const clickedPlace = features.some(f => f.layer.id.startsWith('poly-fill-'));
+      const clickedPlace = features.some(f => (f.layer.id.startsWith('poly-fill-') || f.layer.id === 'places-fill'));
       if (!clickedPlace) {
         const placeSidebar = document.getElementById('placeSidebar');
         if (placeSidebar) placeSidebar.classList.remove('open');
@@ -860,6 +923,8 @@ function generateSettingsHTML() {
         </select>
       </div>
 
+      <details class="settings-advanced">
+      <summary>${t('settings_advanced')}</summary>
       <!-- Map Provider Setting -->
       <div class="settings-row">
         <span class="settings-label"><b>${t('mapProvider')}</b></span>
@@ -877,18 +942,40 @@ function generateSettingsHTML() {
           <option value="gistda" ${(localStorage.getItem('satelliteProvider') || mapEngine._satelliteProvider || 'google') === 'gistda' ? 'selected' : ''}>${t('gistda')}</option>
         </select>
       </div>
+      </details>
     </div>
   `;
+}
+
+// About + How-to: text lives in translations.json (aboutInfo / howtoGuide); the markup is built here.
+const escHTML = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const linkRow = l => `<a class="info-row" href="${escHTML(l.href)}" target="_blank" rel="noopener"><span class="material-symbols-rounded info-row-icon" aria-hidden="true">${escHTML(l.icon || 'open_in_new')}</span><span class="info-row-text"><span class="info-row-title">${escHTML(l.t)}</span>${l.sub ? `<span class="info-row-sub">${escHTML(l.sub)}</span>` : ''}</span><span class="material-symbols-rounded info-row-go" aria-hidden="true">chevron_right</span></a>`;
+function renderAbout() {
+  const a = t('aboutInfo'); if (!a || typeof a !== 'object') return '';
+  return `<div class="info-page"><div class="info-head"><span class="info-logo material-symbols-rounded" aria-hidden="true">map</span><div><div class="info-name">${escHTML(a.name)}</div><p class="info-lead">${escHTML(a.tagline)}</p><div class="info-meta">${escHTML(a.version)} ${escHTML(APP_VERSION)}</div></div></div>` +
+    a.sections.map(sec => `<section class="info-sec"><h3 class="info-h">${escHTML(sec.h)}</h3>${sec.p ? `<p class="info-p">${escHTML(sec.p)}</p>` : ''}${(sec.links || []).map(linkRow).join('')}</section>`).join('') +
+    `<p class="info-thanks">${escHTML(a.thanks)}</p></div>`;
+}
+function renderHowto() {
+  const g = t('howtoGuide'); if (!g || typeof g !== 'object') return '';
+  const touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+  const word = touch ? g.tap : g.click;
+  const fill = p => escHTML(p).replace(/{tap}/g, word).replace(/{tapl}/g, word.toLowerCase());
+  return `<div class="info-page"><p class="info-lead">${escHTML(g.intro)}</p><ol class="howto-steps">` +
+    g.steps.map(st => `<li class="howto-step"><span class="material-symbols-rounded howto-icon" aria-hidden="true">${escHTML(st.icon)}</span><div><h3 class="howto-h">${escHTML(st.h)}</h3><p class="info-p">${fill(st.p)}</p></div></li>`).join('') +
+    `</ol><section class="info-sec"><h3 class="info-h">${escHTML(g.more_h)}</h3>` +
+    g.more.map(m => `<div class="info-row is-static"><span class="material-symbols-rounded info-row-icon" aria-hidden="true">${escHTML(m.icon)}</span><span class="info-row-text"><span class="info-row-sub">${fill(m.p)}</span></span></div>`).join('') +
+    `</section>` + (touch ? '' : `<section class="info-sec"><h3 class="info-h">${escHTML(g.desk_h)}</h3><ul class="info-list">${g.desk.map(d => `<li>${escHTML(d)}</li>`).join('')}</ul></section>`) + `</div>`;
 }
 
 const modalContent = {
   about: {
     get title() { return t('aboutTitle'); },
-    get body() { return t('aboutContent').replace(/{{VERSION}}/g, APP_VERSION); }
+    get body() { return renderAbout(); }
   },
   howto: {
     get title() { return t('howtoTitle'); },
-    get body() { return t('howtoContent'); }
+    get body() { return renderHowto(); }
   },
   settings: {
     get title() { return t('settings'); },
@@ -899,7 +986,7 @@ const modalContent = {
     get body() { return t('donateContent'); }
   },
   saved: {
-    get title() { return 'Saved Places'; },
+    get title() { return t('savedPlaces'); },
     get body() { return '<div id="savedPlacesList">Loading...</div>'; }
   }
 };
@@ -1037,25 +1124,24 @@ function openModal(modalId) {
       const container = document.getElementById('savedPlacesList');
       const savedPlaces = JSON.parse(localStorage.getItem('saved_places') || '[]');
       if (savedPlaces.length === 0) {
-        container.innerHTML = '<p style="color:var(--muted);text-align:center;padding:20px;">No places saved yet.</p>';
+        container.innerHTML = '<p class="info-empty">' + t('noSavedPlaces') + '</p>';
       } else {
         container.innerHTML = '';
         savedPlaces.forEach(id => {
           const place = allPlaces.find(p => p.id === id);
           if (place) {
             const item = document.createElement('div');
-            item.style.cssText = 'padding:12px; border-bottom:1px solid #333; cursor:pointer; display:flex; align-items:center; gap:10px;';
-
-            const floorStr = Array.isArray(place.floor) ? (place.floor.includes('all') ? 'All floors' : `Floor ${place.floor.join(',')}`) : `Floor ${place.floor || 'G'}`;
-
+            item.className = 'info-row saved-row';
+            item.setAttribute('role', 'button'); item.tabIndex = 0;
+            const floorStr = FloorUtil.text(place.floor) || FloorUtil.one(0);
+            const icon = window.GmUI ? GmUI.iconFor(place.category) : 'place';
+            const hue = window.GmUI ? GmUI.hueFor(place.category) : 'var(--accent)';
             item.innerHTML = `
-              <div style="width:40px;height:40px;border-radius:8px;background:#333;background-image:url('images/streetview/${place.image || ''}');background-size:cover;background-position:center;"></div>
-              <div style="flex:1;">
-                <div style="font-weight:600;">${place.name}</div>
-                <div style="font-size:12px;color:var(--muted);">${t(place.category) || place.category} • ${floorStr}</div>
-              </div>
-              <span class="material-symbols-rounded" style="color:var(--primary);">chevron_right</span>
+              <span class="gm-recent-icon" style="--hue:${hue}"><span class="material-symbols-rounded">${icon}</span></span>
+              <span class="info-row-text"><span class="info-row-title">${escHTML(place.name)}</span><span class="info-row-sub">${escHTML([place.category ? t(place.category) : '', floorStr].filter(Boolean).join(' · '))}</span></span>
+              <span class="material-symbols-rounded info-row-go" aria-hidden="true">chevron_right</span>
             `;
+            item.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); item.onclick(); } };
             item.onclick = () => {
               closeModal();
               openPlaceSidebar(place);
@@ -1085,6 +1171,7 @@ document.querySelectorAll('.menu-item').forEach(item => {
       // Open feedback form in new tab
       window.open('https://forms.gle/o3W4wVamF4PA1AFy9', '_blank');
     } else if (modalId) {
+      closeAllSidebars();          // one close gets you back to the map
       openModal(modalId);
     }
   };
@@ -1235,6 +1322,8 @@ function loadPlaces() {
     .then(places => {
       allPlaces = places || [];
       renderPlaces();
+      openSharedPlace();
+      setTimeout(showFloorHintOnce, 1500);
     })
     .catch(err => {
       console.log('No places data found');
@@ -1242,19 +1331,62 @@ function loadPlaces() {
     });
 }
 
+/** First visit: say once that GPS can't know the floor, next to the floor button. */
+function showFloorHintOnce() {
+  try { if (localStorage.getItem('floor_hint_seen')) return; } catch (e) { return; }
+  const pill = document.getElementById('floorPill'); if (!pill) return;
+  const tip = document.createElement('div');
+  tip.className = 'floor-hint'; tip.setAttribute('role', 'status'); tip.textContent = t('floor_hint');
+  document.body.appendChild(tip);
+  const place = () => { const r = pill.getBoundingClientRect(); tip.style.top = (r.top + r.height / 2) + 'px'; tip.style.right = (window.innerWidth - r.left + 10) + 'px'; };
+  place();
+  const done = () => { tip.remove(); pill.removeEventListener('click', done); window.removeEventListener('resize', place); try { localStorage.setItem('floor_hint_seen', '1'); } catch (e) {} };
+  pill.addEventListener('click', done);
+  window.addEventListener('resize', place);
+  setTimeout(done, 8000);
+}
+
+/** ?place=<id> or ?place=pin:<id> (a shared link) opens that place once the data is in. */
+function openSharedPlace() {
+  let id = null; try { id = new URLSearchParams(location.search).get('place'); } catch (e) {}
+  if (!id) return;
+  const tryOpen = (n) => {
+    if (id.startsWith('pin:')) {
+      const pin = allPins.find(p => String(p.id) === id.slice(4));
+      if (!pin) { if (n < 20) setTimeout(() => tryOpen(n + 1), 300); return; }
+      selectSearchResult({ type: 'pin', id: pin.id, name: pin.name, floor: pin.floor, lat: pin.lat, lng: pin.lng });
+    } else {
+      const p = allPlaces.find(x => String(x.id) === id); if (!p) return;
+      const c = getPolygonCenter(p.coords);
+      selectSearchResult({ type: 'place', id: p.id, name: p.name, floor: p.floor, lat: c[0], lng: c[1] });
+    }
+  };
+  mapEngine._ready.then(() => tryOpen(0));
+}
+
+const ROOM_ZOOM = 19.2;
+const ACCESSIBLE_RE = /คนพิการ|ผู้พิการ|disabled|wheelchair|accessible/i;   // these names get the wheelchair icon on the map   // room names appear at this zoom (map-engine RULE.room)
 function renderPlaces() {
   // Clear old markers
   placeMarkers.forEach(m => m.remove());
   placeMarkers = [];
+  const labels = [];
+  // Room centres on this floor: a building holding any of them hides its name and stops taking taps when zoomed in (ROOM_ZOOM)
+  const onFloor = p => Array.isArray(p.floor) ? (p.floor.includes('all') || p.floor.map(Number).includes(currentFloor)) : (p.floor === 'all' || Number(p.floor) === currentFloor);
+  const roomPts = allPlaces.filter(r => r.kind === 'room' && r.coords && r.coords.length >= 3 && onFloor(r)).map(r => getPolygonCenter(r.coords));
+  const inside = (pt, c) => { let o = false; for (let i = 0, j = c.length - 1; i < c.length; j = i++) if ((c[i][0] > pt[0]) !== (c[j][0] > pt[0]) && pt[1] < (c[j][1] - c[i][1]) * (pt[0] - c[i][0]) / (c[j][0] - c[i][0]) + c[i][1]) o = !o; return o; };
 
   allPlaces.forEach(p => {
     // Support p.floor being a single number, 'all', or an array
-    const floorMatch = Array.isArray(p.floor)
-      ? (p.floor.includes('all') || p.floor.includes(currentFloor) || p.floor.includes(0))
-      : (p.floor === 'all' || p.floor === currentFloor || p.floor === 0);
+    const floorMatch = p.kind === 'building' || (Array.isArray(p.floor)       // a building outline shows on every floor
+      ? (p.floor.includes('all') || p.floor.map(Number).includes(currentFloor))
+      : (p.floor === 'all' || Number(p.floor) === currentFloor));
 
-    if (!floorMatch) return;
-    if (!p.coords || p.coords.length < 3) return;
+    if (!floorMatch || !p.coords || p.coords.length < 3) { mapEngine.removePolygon(p.id); return; }     // not on this floor: take it off the map
+    const kind = p.kind || (window.NavSystem && NavSystem.isBuildingPlace(p) ? 'building' : 'place'), c = getPolygonCenter(p.coords);
+    // only a real "Building N" is shortened to N on the map
+    const zoomOff = kind === 'building' && roomPts.some(pt => inside(pt, p.coords)) ? ROOM_ZOOM : 0;
+    labels.push({ id: p.id, lat: c[0], lng: c[1], kind, zoomOff, big: kind === 'place' && ringAreaM2(p.coords) >= 600, text: kind === 'building' ? buildingLabel(p) : p.name, short: kind === 'building' && p.number && /^(อาคาร|building)/i.test(p.name) ? String(p.number) : '', icon: ACCESSIBLE_RE.test(p.name || '') ? 'accessible' : '', onClick: () => openPlaceSidebar(p) });
 
     // Visibility logic
     let fillOpacity = 0;
@@ -1266,14 +1398,19 @@ function renderPlaces() {
       strokeOpacity = 1;
     }
 
+    // Rooms keep a thin outline and faint fill so their walls read inside the building; other places stay hover-only
+    const room = kind === 'room';
     // Single addPolygon call — includes label, hover, visibility, and click handler
     mapEngine.addPolygon(p.id, p.coords, {
       color: '#1a73e8',
       fillColor: '#1a73e8',
-      fillOpacity: fillOpacity,
-      opacity: strokeOpacity,
-      weight: 2,
-      label: p.name,
+      fillOpacity: fillOpacity || 0.4,
+      opacity: strokeOpacity || 0.9,
+      restFill: room ? 0.07 : 0,
+      restLine: Math.max(window.devMode ? 0 : strokeOpacity, room ? 0.6 : 0),   // navigation destination stays outlined
+      weight: room ? 1.5 : 2,
+      zoomOff,
+      label: '',                                       // names are HTML labels (setLabels), not map text
       interactiveHover: true,
       onClick: (e) => {
         openPlaceSidebar(p);
@@ -1282,6 +1419,31 @@ function renderPlaces() {
 
 
   });
+  syncBuildings();
+  mapEngine.setLabels(labels);
+}
+
+/** Area of an outline [[lat,lng]..] in square metres: big open places (cafeteria, field) get their label earlier when zoomed out. */
+function ringAreaM2(c) {
+  const k = Math.cos(c[0][0] * Math.PI / 180) * 111320;
+  let a = 0;
+  for (let i = 0; i < c.length; i++) { const p = c[i], q = c[(i + 1) % c.length]; a += (p[1] - c[0][1]) * k * (q[0] - c[0][0]) * 111320 - (q[1] - c[0][1]) * k * (p[0] - c[0][0]) * 111320; }
+  return Math.abs(a) / 2;
+}
+
+const buildingLabel = p => (p.number && !String(p.name).includes(p.number) ? `${p.name} ${p.number}` : p.name);
+
+/** Buildings from places.json (kind 'building') are drawn by the buildings layer (flat + 3D). Skips the redraw when nothing changed. */
+let _bldSig = '';
+function syncBuildings() {
+  const list = allPlaces.filter(p => p.kind === 'building' && p.coords && p.coords.length >= 3);
+  const sig = JSON.stringify(list.map(p => [p.id, p.name, p.number, p.floors, p.heightM, p.color, p.coords]));
+  if (sig === _bldSig) return;
+  _bldSig = sig;
+  mapEngine.setPlaceBuildings(list.map(p => ({
+    id: p.id, coords: p.coords,
+    props: Object.assign({ name: buildingLabel(p), heightM: p.heightM || (p.floors || 3) * 3.5 }, { color: p.color || '#6b4eff' })
+  })));
 }
 
 // MapEngine might need a quick addPolygon/removePolygon helper since map-engine.js's native removeLine/Polygon is messy.
@@ -1304,15 +1466,25 @@ function openPlaceSidebar(place) {
   if (!sidebar) return;
 
   // Set content
-  document.getElementById('placeTitle').textContent = place.name;
+  const titleEl = document.getElementById('placeTitle');
+  titleEl.textContent = place.name;
+  if (ACCESSIBLE_RE.test(place.name || '')) titleEl.insertAdjacentHTML('afterbegin', `<span class="material-symbols-rounded acc-ic" role="img" aria-label="${escHTML(t('accessible_room'))}">accessible</span>`);
 
-  const catTrans = t(place.category) || place.category;
-  document.getElementById('placeCategory').textContent = catTrans;
+  const catTrans = place.category ? (t(place.category) || place.category) : '';
+  const catEl = document.getElementById('placeCategory');
 
-  const floorDisplay = Array.isArray(place.floor)
-    ? (place.floor.includes('all') ? 'ชั้นทั้งหมด' : `ชั้น ${place.floor.join(', ')}`)
-    : `ชั้น ${place.floor || 'G'}`;
-  document.getElementById('placeLocationText').textContent = floorDisplay;
+  const floorDisplay = FloorUtil.text(place.floor) || `${t('floor')} G`;
+  let where = place.buildingName ? `${place.buildingName} · ${floorDisplay}` : floorDisplay;
+  if (place.kind === 'building') where = [place.number ? `${t('building_word')} ${place.number}` : '', place.floors ? `${place.floors} ${t('floors_word')}` : ''].filter(Boolean).join(' · ') || floorDisplay;
+  else if (place.kind === 'room') {           // which building is it in?
+    try { const c = getPolygonCenter(place.coords), b = window.NavSystem && NavSystem.buildingAt({ lat: c[0], lng: c[1] }, 5); if (b) where = `${b.name} · ${floorDisplay}`; } catch (e) { /* optional */ }
+  }
+  document.getElementById('placeLocationText').textContent = where;
+  const sub = [catTrans && catTrans !== place.name ? catTrans : '', where].filter(Boolean).join(' · ');
+  catEl.textContent = sub;
+  catEl.parentElement.style.display = sub ? '' : 'none';
+  // saving and "nearby" only make sense for places, not for a room pin
+  ['placeSaveBtn', 'placeNearbyBtn'].forEach(id => { const el = document.getElementById(id); if (el) el.style.display = place.isPin ? 'none' : ''; });
 
   // Build image carousel
   const images = place.images || (place.image ? [place.image] : []);
@@ -1355,40 +1527,17 @@ function openPlaceSidebar(place) {
       ? `images/streetview/${pin.image}`
       : `images/streetview/${place.panoramaId}`;
 
-    // Load mini viewer when slide becomes visible
-    let miniViewer = null;
-    const initMiniViewer = () => {
-      if (miniViewer) return;
-      try {
-        miniViewer = new PhotoSphereViewer.Viewer({
-          container: viewerContainer,
-          panorama: panoSrc,
-          navbar: false,
-          defaultZoomLvl: 0,
-          mousewheel: false,
-          touchmoveTwoFingers: true,
-        });
-      } catch (e) {
-        console.warn('Mini 360 viewer failed:', e);
-        viewerContainer.innerHTML = '<div class="slide-360-label"><span class="material-symbols-rounded">360</span><span>360° ไม่สามารถโหลดได้</span></div>';
-      }
-    };
-
-    // Init viewer when scrolled into view
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          initMiniViewer();
-          observer.disconnect();
-        }
-      });
-    }, { threshold: 0.5 });
-    observer.observe(slide360);
+    // Static preview: a live WebGL viewer here made phones lag (2nd GL canvas + big texture upload).
+    // The real viewer opens on tap.
+    viewerContainer.style.backgroundImage = `url('${panoSrc}')`;
+    viewerContainer.style.backgroundSize = 'cover';
+    viewerContainer.style.backgroundPosition = 'center';
+    viewerContainer.style.backgroundColor = '#333';
+    slide360.addEventListener('click', () => expandBtn.click());
 
     // Expand to full viewer on button click
     expandBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      if (miniViewer) { try { miniViewer.destroy(); } catch(e){} miniViewer = null; }
       sidebar.classList.remove('open');
       if (pin) {
         openViewer(place.panoramaId);
@@ -1401,15 +1550,11 @@ function openPlaceSidebar(place) {
     track.appendChild(slide360);
   }
 
-  // If no images and no 360, show placeholder
-  if (images.length === 0 && !place.panoramaId) {
-    const slide = document.createElement('div');
-    slide.className = 'carousel-slide';
-    slide.style.backgroundImage = `url('https://via.placeholder.com/380x220?text=No+Image')`;
-    track.appendChild(slide);
-  }
+  // No photo and no 360: no grey "No Image" box (it also needed an outside site); the card starts with the name
+  carousel.classList.toggle('no-photo', images.length === 0 && !place.panoramaId);
 
   const totalSlides = track.children.length;
+  dots.style.display = totalSlides > 1 ? '' : 'none';     // one dot for one photo says nothing
   let currentSlide = 0;
 
   // Build dots
@@ -1494,16 +1639,17 @@ function openPlaceSidebar(place) {
 
   // Populate About Text
   const aboutText = document.getElementById('placeAboutText');
-  aboutText.textContent = place.about || 'ไม่มีข้อมูลเพิ่มเติม (No additional info)';
+  aboutText.textContent = place.about || '';
+  document.querySelector('.place-tabs').hidden = !(place.about && String(place.about).trim());   // one tab of real content needs no tab bar
 
   // Setup Tabs
   const tabs = document.querySelectorAll('.place-tab');
   const contents = document.querySelectorAll('.place-tab-content');
   tabs.forEach(tab => {
     tab.onclick = () => {
-      tabs.forEach(t => t.classList.remove('active'));
+      tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); t.tabIndex = -1; });
       contents.forEach(c => c.style.display = 'none');
-      tab.classList.add('active');
+      tab.classList.add('active'); tab.setAttribute('aria-selected', 'true'); tab.tabIndex = 0;
       const targetId = 'placeTab' + tab.dataset.tab.charAt(0).toUpperCase() + tab.dataset.tab.slice(1);
       const targetContent = document.getElementById(targetId);
       if (targetContent) targetContent.style.display = 'block';
@@ -1528,7 +1674,7 @@ function openPlaceSidebar(place) {
   const saveBtn = document.getElementById('placeSaveBtn');
   const updateSaveIcon = () => {
     const isSaved = savedPlaces.includes(place.id);
-    saveBtn.innerHTML = `<div class="action-icon ${isSaved ? 'primary' : ''}"><span class="material-symbols-rounded">${isSaved ? 'bookmark' : 'bookmark_border'}</span></div><span>บันทึก</span>`;
+    saveBtn.innerHTML = `<div class="action-icon ${isSaved ? 'primary' : ''}"><span class="material-symbols-rounded">${isSaved ? 'bookmark' : 'bookmark_border'}</span></div><span>${t('pc_save')}</span>`;
   };
   updateSaveIcon();
 
@@ -1542,11 +1688,36 @@ function openPlaceSidebar(place) {
     updateSaveIcon();
   };
 
+  // Share: the phone's share sheet, else copy a link that opens this place
+  document.getElementById('placeShareBtn').onclick = async () => {
+    const url = location.origin + location.pathname + '?place=' + encodeURIComponent(place.isPin ? 'pin:' + place.id : place.id);
+    try {
+      if (navigator.share) { await navigator.share({ title: place.name, url }); return; }
+      await navigator.clipboard.writeText(url); showToast(t('pc_linkCopied'), 'success');
+    } catch (e) { if (e && e.name !== 'AbortError') showToast(url, 'info'); }
+  };
+  // Nearby: other places, nearest first
+  document.getElementById('placeNearbyBtn').onclick = () => {
+    const c = place.center || getPolygonCenter(place.coords);
+    const list = allPlaces.filter(p => p.id !== place.id && p.name && p.coords && p.kind !== 'building').map(p => {
+      const pc = getPolygonCenter(p.coords);
+      return { id: p.id, name: p.name, floor: p.floor !== undefined ? p.floor : 0, lat: pc[0], lng: pc[1], type: 'place', category: p.category, _d: MapEngine.distance(c[0], c[1], pc[0], pc[1]) };
+    }).sort((a, b) => a._d - b._d);
+    sidebar.classList.remove('open');
+    searchInput.value = ''; searchInput.focus();
+    if (searchEmptyState) searchEmptyState.style.display = 'none';
+    (window.displaySearchResults || displaySearchResults)(list);
+  };
+  document.getElementById('placeSuggestEditBtn').onclick = () => window.open('https://forms.gle/o3W4wVamF4PA1AFy9', '_blank', 'noopener');
+
   // Nav button
   const navBtn = document.getElementById('placeNavBtn');
   navBtn.onclick = () => {
     sidebar.classList.remove('open');
-    if (window.NavSystem) {
+    clearDestMarker();
+    if (window.NavSystem && place.pinDest) {
+      window.NavSystem.navigateTo(place.pinDest);
+    } else if (window.NavSystem) {
       window.NavSystem.navigateTo({
         type: 'place',
         id: place.id,
@@ -1562,6 +1733,7 @@ function openPlaceSidebar(place) {
   // Close btn
   document.getElementById('closePlaceSidebarBtn').onclick = () => {
     sidebar.classList.remove('open');
+    clearDestMarker();
   };
 
   // DevTools Edit Button
@@ -1580,8 +1752,13 @@ function openPlaceSidebar(place) {
   sidebar.classList.add('open');
 
   // Pan map
-  const center = getPolygonCenter(place.coords);
-  mapEngine.panTo([center[0], center[1]]);
+  const center = place.center || getPolygonCenter(place.coords);
+  if (window.innerWidth <= 700 && mapEngine.map && mapEngine.map.easeTo) {
+    // phone: the sheet covers the lower half, so centre the place in the part of the map that stays visible
+    mapEngine.map.easeTo({ center: [center[1], center[0]], padding: { bottom: Math.round(Math.min(window.innerHeight * 0.62, (document.getElementById('placeSidebar') || {}).offsetHeight || window.innerHeight * 0.5)) } , duration: 400 });
+  } else {
+    mapEngine.panTo([center[0], center[1]]);
+  }
 }
 const all = allPins.map(p => [p.lat, p.lng]);
 if (all.length > 1) {
@@ -1733,7 +1910,38 @@ function loadSavedPaths() {
 loadSavedPaths();
 
 // =================== VIEWER ===================
+// 360 viewer libs (three.js + Photo Sphere Viewer, ~1 MB) load on first use, not at page start.
+let _psvPromise = null;
+function loadPSV() {
+  if (window.PhotoSphereViewer) return Promise.resolve();
+  if (_psvPromise) return _psvPromise;
+  const B = 'https://cdn.jsdelivr.net/npm/';
+  const js = src => new Promise((ok, fail) => {
+    const el = document.createElement('script');
+    el.src = src; el.onload = ok; el.onerror = () => fail(new Error('load ' + src));
+    document.head.appendChild(el);
+  });
+  ['core', 'virtual-tour-plugin', 'markers-plugin', 'plan-plugin'].forEach(n => {
+    const l = document.createElement('link');
+    l.rel = 'stylesheet'; l.href = B + '@photo-sphere-viewer/' + n + '@5/index.min.css';
+    document.head.appendChild(l);
+  });
+  _psvPromise = js(B + 'three@0.160.0/build/three.min.js')
+    .then(() => js(B + '@photo-sphere-viewer/core@5/index.min.js'))
+    .then(() => Promise.all(['virtual-tour-plugin', 'markers-plugin', 'plan-plugin'].map(n => js(B + '@photo-sphere-viewer/' + n + '@5/index.min.js'))))
+    .catch(e => { _psvPromise = null; throw e; });
+  return _psvPromise;
+}
+// Run fn once the viewer libs are present. Returns true if the caller must stop (fn re-runs later).
+function _psvGate(fn, args) {
+  if (window.PhotoSphereViewer) return false;
+  showToast(t('pano_loading'), 'info');
+  loadPSV().then(() => fn(...args)).catch(() => showToast(t('pano_load_error'), 'error'));
+  return true;
+}
+
 function _openDirectPanorama(src, name) {
+  if (_psvGate(_openDirectPanorama, arguments)) return;
   const viewerOverlay = document.getElementById('viewerOverlay');
   viewerOverlay.style.display = 'flex';
   try {
@@ -1748,6 +1956,7 @@ function _openDirectPanorama(src, name) {
     const fullSrc = src.includes('/') ? src : `images/streetview/${src}`;
 
     viewerInstance = new PhotoSphereViewer.Viewer({
+      lang: { loadError: t('pano_load_error') },
       container: document.getElementById('viewer'),
       panorama: fullSrc,
       caption: name || '360\u00b0 View',
@@ -1832,6 +2041,7 @@ function drawStreetViewPaths() {
 }
 
 function openViewer(idOrName, directName = null) {
+  if (_psvGate(openViewer, arguments)) return;
   // Try finding by ID first, then fallback to name
   const pin = allPins.find(p => p.id === idOrName) || allPins.find(p => p.name === idOrName);
   
@@ -1854,9 +2064,10 @@ function openViewer(idOrName, directName = null) {
 
     document.getElementById('viewer').innerHTML = '';
     showViewerLoading();
-    const src = pin.local ? pin.image : `images/streetview/${pin.image}`;
+    const src = pin.local ? pin.image : 'images/streetview/' + encodeURIComponent(pin.image);
 
     viewerInstance = new PhotoSphereViewer.Viewer({
+      lang: { loadError: t('pano_load_error') },
       container: document.getElementById('viewer'),
       plugins: [
         [PhotoSphereViewer.MarkersPlugin, {}],
@@ -1881,10 +2092,17 @@ function openViewer(idOrName, directName = null) {
         links: []
       }], pin.id);
     } else {
+      // Neighbours come from the WALKWAY network (walk outwards from a photo until the next photo). Hand-set
+      // `connections` in pins.json still win; the old name-number guess is only the last fallback.
+      let walkLinks = null;
+      try { const g = window.NavSystem && NavSystem.getGraph(); if (g && !g.incomplete && g.pinLinks) walkLinks = g.pinLinks(); } catch (e) { walkLinks = null; }
+      const known = new Set(allPins.filter(p => !p.local).map(p => p.id));
       const nodes = allPins.filter(p => !p.local).map(p => {
         let links = [];
         if (p.connections && Object.keys(p.connections).length > 0) {
-          links = Object.keys(p.connections).map(targetId => ({ nodeId: targetId }));
+          links = Object.keys(p.connections).filter(id => known.has(id)).map(targetId => ({ nodeId: targetId }));
+        } else if (walkLinks && walkLinks[p.id]) {
+          links = walkLinks[p.id].filter(id => known.has(id)).map(targetId => ({ nodeId: targetId }));
         } else {
           // Smart sequential auto-link logic
           const sameFloorPins = allPins.filter(other => other.floor === p.floor && !other.local);
@@ -1937,7 +2155,7 @@ function openViewer(idOrName, directName = null) {
 
         return {
           id: p.id,
-          panorama: `images/streetview/${p.image}`,
+          panorama: 'images/streetview/' + encodeURIComponent(p.image),
           name: p.name,
           caption: p.name,
           links: links,
@@ -1956,7 +2174,7 @@ function openViewer(idOrName, directName = null) {
     viewerInstance.addEventListener('error', (e) => {
       hideViewerLoading();
       if (!pin.image.startsWith('blob:')) {
-        showToast(`Image not found! Make sure '${pin.image}' is inside the images/streetview/ folder.`, 'error');
+        showToast(`Photo not found: images/streetview/${pin.image} (check it is uploaded and the name matches exactly, upper/lower case too)`, 'error');
       }
     });
 
@@ -1985,6 +2203,7 @@ window.openViewer = openViewer;
 
 // Open panorama viewer for path 360\u00b0 photos
 function openPanoramaViewer(panorama) {
+  if (_psvGate(openPanoramaViewer, arguments)) return;
   if (!panorama) {
     showToast('Panorama not found', 'error');
     return;
@@ -2003,6 +2222,7 @@ function openPanoramaViewer(panorama) {
     const src = panorama.local ? panorama.image : `images/streetview/${panorama.image}`;
 
     viewerInstance = new PhotoSphereViewer.Viewer({
+      lang: { loadError: t('pano_load_error') },
       container: document.getElementById('viewer'),
       panorama: src,
       caption: panorama.name || '360\u00b0 View'
@@ -2050,8 +2270,8 @@ function initFloorPill() {
     item.className = 'floor-pill-item';
     item.setAttribute('data-floor', index);
     item.innerHTML = `
-      <span class="floor-num">${index + 1}</span>
-      <span class="floor-label">F</span>
+      <span class="floor-num">${FloorUtil.label(index)}</span>
+      ${index === 0 ? '' : '<span class="floor-label">F</span>'}
     `;
     item.onclick = (e) => {
       e.stopPropagation();
@@ -2068,7 +2288,7 @@ function initFloorPill() {
   // Update the current floor display in the button
   const currentFloorNumEl = document.getElementById('currentFloorNum');
   if (currentFloorNumEl) {
-    currentFloorNumEl.textContent = currentFloor + 1;
+    FloorUtil.showCurrent(currentFloor);
   }
 }
 
@@ -2154,7 +2374,7 @@ function switchFloor(floorIndex) {
   // Update current floor display
   const currentFloorNumEl = document.getElementById('currentFloorNum');
   if (currentFloorNumEl) {
-    currentFloorNumEl.textContent = floorIndex + 1;
+    FloorUtil.showCurrent(floorIndex);
   }
 
   // Auto-close floor pill
@@ -2164,16 +2384,17 @@ function switchFloor(floorIndex) {
   }
   // Update ARIA label
   if (floorPill) {
-    floorPill.setAttribute('aria-label', `Floor selector, current floor ${floorIndex + 1}`);
+    floorPill.setAttribute('aria-label', t('aria_floor').replace('{floor}', FloorUtil.label(floorIndex)));
   }
-  showToast(`${t('floor')} ${floorIndex + 1}`, 'info');
+  // the floor button and the where-am-I chip already show the floor; a toast only when no chip is visible
+  const wc = document.getElementById('whereChip');
+  if (!wc || wc.hidden) showToast(FloorUtil.one(floorIndex), 'info');
 }
 
 // Floor wayfinding color — updates indicator and exposes --floor-color
 function updateFloorColor(floorIndex) {
-  const floorNum = floorIndex + 1;
   const root = document.documentElement;
-  const floorColor = getComputedStyle(root).getPropertyValue(`--floor-${floorNum}`).trim();
+  const floorColor = getComputedStyle(root).getPropertyValue(`--floor-${floorIndex}`).trim();
   if (floorColor) {
     root.style.setProperty('--floor-color', floorColor);
   }
@@ -2203,11 +2424,49 @@ function closeFloorPill() {
   }
 }
 
+/** One floor up (+1) or down (-1), stopping at the top and G. */
+function stepFloor(d) {
+  const n = Math.max(0, Math.min(FLOORS.length - 1, currentFloor + d));
+  if (n === currentFloor) { rollFloor('bump'); return; }
+  rollFloor(d > 0 ? 'up' : 'down');
+  switchFloor(n);
+}
+/** The new floor number slides in from where the finger went (up: from below, down: from above); 'bump' = already at the end. */
+function rollFloor(dir) {
+  const el = floorPillCurrent; if (!el) return;
+  el.style.removeProperty('--drag');
+  el.classList.remove('roll-up', 'roll-down', 'roll-bump');
+  void el.offsetWidth;                                   // restart the animation
+  el.classList.add('roll-' + dir);
+  clearTimeout(rollFloor.t); rollFloor.t = setTimeout(() => el.classList.remove('roll-' + dir), 400);
+}
+let floorSwiped = false;
 if (floorPillCurrent) {
   floorPillCurrent.addEventListener('click', (e) => {
     e.stopPropagation();
+    if (floorSwiped) { floorSwiped = false; return; }   // a swipe already changed the floor
     toggleFloorPill();
   });
+  // Swipe up on the floor button = floor up, swipe down = floor down (a tap still opens the list). Mouse wheel does the same.
+  let sy = null, sx = 0;
+  floorPillCurrent.addEventListener('pointerdown', e => { sy = e.clientY; sx = e.clientX; floorSwiped = false; });
+  floorPillCurrent.addEventListener('pointermove', e => {   // the number follows the finger a little while swiping
+    if (sy === null || floorPill.classList.contains('expanded')) return;
+    floorPillCurrent.style.setProperty('--drag', Math.max(-12, Math.min(12, (e.clientY - sy) * 0.4)) + 'px');
+  });
+  floorPillCurrent.addEventListener('pointerup', e => {
+    if (sy === null) return;
+    const dy = e.clientY - sy, dx = e.clientX - sx; sy = null;
+    if (Math.abs(dy) >= 24 && Math.abs(dy) > Math.abs(dx) && !floorPill.classList.contains('expanded')) { floorSwiped = true; stepFloor(dy < 0 ? 1 : -1); }
+    else floorPillCurrent.style.removeProperty('--drag');
+  });
+  floorPillCurrent.addEventListener('pointercancel', () => { sy = null; floorPillCurrent.style.removeProperty('--drag'); });
+  let wheelAt = 0;
+  floorPillCurrent.addEventListener('wheel', e => {
+    e.preventDefault();
+    if (Date.now() - wheelAt < 250 || floorPill.classList.contains('expanded')) return;   // one floor per flick
+    wheelAt = Date.now(); stepFloor(e.deltaY < 0 ? 1 : -1);
+  }, { passive: false });
 }
 
 // Keyboard support for floor pill
@@ -2216,6 +2475,8 @@ if (floorPill) {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       toggleFloorPill();
+    } else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && !floorPill.classList.contains('expanded')) {
+      e.preventDefault(); stepFloor(e.key === 'ArrowUp' ? 1 : -1);
     } else if (e.key === 'Escape' && floorPill.classList.contains('expanded')) {
       e.stopPropagation();
       closeFloorPill();
@@ -2242,7 +2503,7 @@ window.addEventListener('languagechange', () => {
   initFloorPill();
   const currentFloorNumEl = document.getElementById('currentFloorNum');
   if (currentFloorNumEl) {
-    currentFloorNumEl.textContent = currentFloor + 1;
+    FloorUtil.showCurrent(currentFloor);
   }
 });
 
@@ -2376,7 +2637,7 @@ function searchLocations(query) {
   // Search in places (new feature)
   if (allPlaces && allPlaces.length > 0) {
     const placeResults = allPlaces.filter(place => {
-      const matchName = place.name && place.name.toLowerCase().includes(query);
+      const matchName = (place.name && place.name.toLowerCase().includes(query)) || (place.number && String(place.number).toLowerCase() === query);
       const matchCategory = place.category && (t(place.category).toLowerCase().includes(query) || place.category.toLowerCase().includes(query));
       return matchName || matchCategory;
     }).map(place => {
@@ -2410,21 +2671,53 @@ function searchLocations(query) {
     results = results.concat(buildingResults);
   }
 
-  // Remove duplicates by name
+  // Remove duplicates: same thing (type + id); things without an id by name
   const uniqueResults = [];
   const seen = new Set();
   for (const result of results) {
-    if (!seen.has(result.name)) {
-      seen.add(result.name);
-      uniqueResults.push(result);
-    }
+    const k = result.id != null ? result.type + ':' + result.id : 'n:' + result.name;
+    if (!seen.has(k)) { seen.add(k); uniqueResults.push(result); }
   }
 
-  // Return only max results
-  return uniqueResults.slice(0, SEARCH_MAX_RESULTS);
+  // Best match first: exact name, then starts with, then a word starts with, then contains, then category only. Ties: nearest to you.
+  const me = searchOrigin();
+  const score = r => {
+    const n = String(r.name || '').toLowerCase();
+    if (n === query) return 0;
+    if (n.startsWith(query)) return 1;
+    if (n.split(/[\s()·\-]+/).some(w => w.startsWith(query))) return 2;
+    return n.includes(query) ? 3 : 4;
+  };
+  uniqueResults.forEach(r => { r._s = score(r); r._d = me && r.lat != null ? MapEngine.distance(me.lat, me.lng, r.lat, r.lng) : 0; });
+  // With a position: exact name first, then nearest first (user wants the closest restroom, not the first in the file)
+  uniqueResults.sort(me
+    ? (a, b) => (a._s > 0) - (b._s > 0) || a._d - b._d || a._s - b._s
+    : (a, b) => a._s - b._s || String(a.name).localeCompare(String(b.name), 'th'));
+  return uniqueResults;
 }
 
 // Opens a search result (from the result list or from "recent searches"): switches floor, flies there, opens its card.
+// ---- room (pin) card: same bottom sheet as places, plus a destination marker on the map
+let destMarkerId = null;
+function clearDestMarker() {
+  if (destMarkerId) { try { mapEngine.removeMarker(destMarkerId); } catch (e) {} destMarkerId = null; }
+  // the phone bottom sheet no longer covers the map: give the map its full height back
+  try { const m = mapEngine.map; if (m && m.getPadding && m.getPadding().bottom) m.easeTo({ padding: { bottom: 0 }, duration: 250 }); } catch (e) {}
+}
+function openPinCard(pin) {
+  const b = window.NavSystem && window.NavSystem.buildingAt ? window.NavSystem.buildingAt({ lat: pin.lat, lng: pin.lng }) : null;
+  openPlaceSidebar({
+    id: pin.id, name: pin.name, category: '', floor: pin.floor, center: [pin.lat, pin.lng],
+    panoramaId: pin.image ? pin.id : null, images: [], about: '', isPin: true, buildingName: b ? b.name : '',
+    pinDest: { type: 'pin', id: pin.id, name: pin.name, lat: pin.lat, lng: pin.lng, floor: pin.floor }
+  });
+  clearDestMarker();
+  destMarkerId = mapEngine.addMarker([pin.lat, pin.lng], {
+    id: 'search_dest_marker', floor: pin.floor !== undefined ? pin.floor : 0, className: 'dest-marker',
+    html: '<span class="material-symbols-rounded dest-marker-pin">location_on</span>'
+  });
+}
+
 function selectSearchResult(result) {
   playRandomSound(); // Play sound on click
   // For buildings, just zoom to location
@@ -2433,23 +2726,23 @@ function selectSearchResult(result) {
   } else {
     // For regular locations, switch floor if needed
     let targetFloor = result.floor;
-    if (Array.isArray(result.floor)) {
-      if (!result.floor.includes('all') && !result.floor.includes(currentFloor)) {
-        targetFloor = result.floor[0];
-      } else {
-        targetFloor = currentFloor; // Stay on current floor if applicable
-      }
-    }
-    if (targetFloor !== undefined && targetFloor !== currentFloor) {
+    if (Array.isArray(targetFloor)) {
+      const nums = targetFloor.map(Number).filter(n => !isNaN(n));
+      targetFloor = (targetFloor.includes('all') || nums.includes(currentFloor) || !nums.length) ? currentFloor : nums[0];
+    } else if (targetFloor === 'all' || targetFloor === undefined || targetFloor === null || isNaN(Number(targetFloor))) {
+      targetFloor = currentFloor;
+    } else targetFloor = Number(targetFloor);
+    if (targetFloor !== currentFloor && targetFloor >= 0 && targetFloor < FLOORS.length) {
+      window.__floorSource = 'search';   // not the person saying "I am on this floor"
       switchFloor(targetFloor);
+      window.__floorSource = null;
     }
     mapEngine.setView([result.lat, result.lng], 19, { animate: true });
 
     if (result.type === 'pin' && result.id) {
-      // Give the map a moment to pan before opening popup
-      setTimeout(() => {
-        mapEngine.openMarkerPopup(`pin_marker_${result.id}`);
-      }, 100);
+      // A room is the reason this app exists: always drop a pin and open its card (name, building, floor, 360 photo, directions)
+      const pin = allPins.find(p => p.id === result.id);
+      if (pin) setTimeout(() => openPinCard(pin), 100);
     } else if (result.type === 'place' && result.id) {
       const p = allPlaces.find(x => x.id === result.id);
       if (p) openPlaceSidebar(p);
@@ -2458,23 +2751,44 @@ function selectSearchResult(result) {
 
   // Close search dropdown
   searchRecommendations.classList.remove('active');
+  clearResultDots();
   searchInput.value = '';
   if (searchEmptyState) searchEmptyState.style.display = 'none';
   if (searchInput.blur) searchInput.blur();
 
-  showToast(`${t('searchResults')}: ${result.name}`, 'success');
+  if (result.type === 'building') showToast(`${t('searchResults')}: ${result.name}`, 'success');
 }
 
+// Every match gets a small dot on the map while the list is open (tap a chip -> see where all restrooms are)
+let resultDotIds = [];
+function clearResultDots() { resultDotIds.forEach(id => { try { mapEngine.removeMarker(id); } catch (e) {} }); resultDotIds = []; }
+window.clearResultDots = clearResultDots;
+function showResultDots(results) {
+  clearResultDots();
+  if (results.length < 2) return;
+  results.forEach((r, i) => {
+    if (r.lat == null || r.type === 'building') return;
+    const f = Array.isArray(r.floor) ? (r.floor.map(Number).find(n => !isNaN(n)) ?? currentFloor) : (isNaN(Number(r.floor)) ? currentFloor : Number(r.floor));
+    resultDotIds.push(mapEngine.addMarker([r.lat, r.lng], { id: 'result_dot_' + i, floor: f, className: 'result-dot-marker', html: '<span class="result-dot" style="--hue:' + (window.GmUI ? GmUI.hueFor(r.category) : 'var(--h-red)') + '"></span>', onClick: () => selectSearchResult(r) }));
+  });
+}
+let searchShowAll = false;
 function displaySearchResults(results) {
   if (!searchRecommendations) return;
 
   searchRecommendations.innerHTML = '';
+  showResultDots(results);
+  const allResults = results;
+  if (!searchShowAll) results = results.slice(0, SEARCH_MAX_RESULTS);
 
   if (results.length === 0) {
     // Show "Not found" message
     const notFoundDiv = document.createElement('div');
     notFoundDiv.className = 'search-result-item not-found';
-    notFoundDiv.textContent = t('notFound');
+    notFoundDiv.innerHTML = '';
+    const nfTitle = document.createElement('div'); nfTitle.textContent = t('notFound');
+    const nfHelp = document.createElement('div'); nfHelp.className = 'not-found-help'; nfHelp.textContent = t('search_noResultsHelp');
+    notFoundDiv.append(nfTitle, nfHelp);
     searchRecommendations.appendChild(notFoundDiv);
   } else {
     // Show results
@@ -2483,24 +2797,12 @@ function displaySearchResults(results) {
       resultDiv.className = 'search-result-item';
 
       // Determine icon and info text based on type
-      let icon = '<span class="material-symbols-rounded">location_on</span>';
-      let infoText = '';
-
-      if (result.type === 'building') {
-        icon = '🏢';
-        infoText = `${result.floors} floor${result.floors > 1 ? 's' : ''} • ${result.buildingType}`;
-      } else if (result.floor !== undefined) {
-        if (Array.isArray(result.floor)) {
-          infoText = result.floor.includes('all') ? 'ชั้นทั้งหมด' : `${t('floor')} ${result.floor.join(', ')}`;
-        } else {
-          infoText = `${t('floor')} ${result.floor}`;
-        }
-      }
-
+      const { icon: iconName, sub: infoText } = resultLook(result);
+      const hue = window.GmUI ? window.GmUI.hueFor(result.type === 'building' ? 'building' : result.category) : 'var(--h-red)';
+      const acc = ACCESSIBLE_RE.test(result.name || '') ? `<span class="material-symbols-rounded acc-ic" role="img" aria-label="${escHTML(t('accessible_room'))}">accessible</span>` : '';
       resultDiv.innerHTML = `
-        <span style="margin-right:8px;">${icon}</span>
-        <strong>${result.name}</strong>
-        <span style="color:var(--muted);font-size:12px;margin-left:8px;">${infoText}</span>
+        <span class="gm-recent-icon" style="--hue:${hue}"><span class="material-symbols-rounded">${iconName}</span></span>
+        <span class="gm-recent-text"><span class="gm-recent-title">${acc}${escHTML(result.name)}</span>${infoText ? `<span class="gm-recent-subtitle">${escHTML(infoText)}</span>` : ''}</span>
       `;
 
       resultDiv.addEventListener('click', () => {
@@ -2510,10 +2812,45 @@ function displaySearchResults(results) {
 
       searchRecommendations.appendChild(resultDiv);
     });
+    if (allResults.length > SEARCH_MAX_RESULTS) {
+      const more = document.createElement('button');
+      more.type = 'button'; more.className = 'search-see-all';
+      more.textContent = searchShowAll ? t('search_seeLess') : t('search_seeAll').replace('{n}', allResults.length);
+      more.addEventListener('mousedown', e => e.preventDefault());     // keep the keyboard open on phones
+      more.addEventListener('click', e => { e.stopPropagation(); searchShowAll = !searchShowAll; (window.displaySearchResults || displaySearchResults)(allResults); });
+      searchRecommendations.appendChild(more);
+    }
   }
 
   searchRecommendations.classList.add('active');
 }
+/** Where "nearest" is measured from: the live GPS dot, else a quiet one-off fix (only if location is already allowed; never prompts). */
+let _searchFix = null;
+function searchOrigin() {
+  const live = window.NavSystem && NavSystem.tracker && NavSystem.tracker.pos;
+  if (live) return live;
+  return _searchFix && Date.now() - _searchFix.t < 120000 ? _searchFix : null;
+}
+function refreshSearchFix() {
+  if (searchOrigin() || !navigator.geolocation || !navigator.permissions) return;
+  navigator.permissions.query({ name: 'geolocation' }).then(st => {
+    if (st.state !== 'granted') return;
+    navigator.geolocation.getCurrentPosition(p => {
+      _searchFix = { lat: p.coords.latitude, lng: p.coords.longitude, t: Date.now() };
+      const q = searchInput && searchInput.value.trim();
+      if (q) searchInput.dispatchEvent(new Event('input', { bubbles: true }));   // re-rank what is on screen
+    }, () => {}, { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 });
+  }).catch(() => {});
+}
+const distText = d => d < 1000 ? `${Math.round(d / 5) * 5} ${t('unit_m')}` : `${(d / 1000).toFixed(1)} ${t('unit_km')}`;
+
+/** Icon + "category · building · floor" for a search row (search-history.js uses the same). */
+function resultLook(r) {
+  if (r.type === 'building') return { icon: 'apartment', sub: [r.buildingType, r.floors ? `${r.floors} ${t('floors_word')}` : ''].filter(Boolean).join(' · ') };
+  const icon = r.type === 'pin' ? 'meeting_room' : (window.GmUI ? GmUI.iconFor(r.category) : 'location_on');
+  return { icon, sub: [r._d > 0 ? distText(r._d) : '', r.category ? t(r.category) : '', r.floor !== undefined ? FloorUtil.where(r) : ''].filter(Boolean).join(' · ') };
+}
+window.resultLook = resultLook;
 window.displaySearchResults = displaySearchResults;
 
 if (searchInput) {
@@ -2539,6 +2876,7 @@ if (searchInput) {
     }
 
     if (searchEmptyState) searchEmptyState.style.display = 'none';
+    searchShowAll = false;
     const results = searchLocations(query);
     (window.displaySearchResults || displaySearchResults)(results);
     searchInput.setAttribute('aria-expanded', searchRecommendations.classList.contains('active') ? 'true' : 'false');
@@ -2548,6 +2886,7 @@ if (searchInput) {
     updateClearButton();
     if (e.target.value.trim() === '') {
       searchRecommendations.classList.remove('active');
+      clearResultDots();
       if (searchEmptyState) searchEmptyState.style.display = 'block';
     } else {
       if (searchEmptyState) searchEmptyState.style.display = 'none';
@@ -2640,11 +2979,11 @@ if (searchInput) {
 
         // Randomly assign one of 5 color cycling animations for variety
         const colorAnimIndex = Math.floor(Math.random() * 5) + 1;
-        particle.style.animationName = `glitchMove, glitchColor${colorAnimIndex}`;
-        particle.style.animationDuration = '0.7s, 0.1s';  // moving, color changes
-        particle.style.animationTimingFunction = 'linear, steps(1)';
-        particle.style.animationIterationCount = '1, infinite';
-        particle.style.animationFillMode = 'forwards, none';
+        particle.style.setProperty('--start-color', colorAnimIndex > 3 ? 'var(--accent)' : 'var(--muted)');   // calm: theme colours, no neon cycling
+        particle.style.animationName = 'glitchMove';
+        particle.style.animationDuration = '0.7s';
+        particle.style.animationTimingFunction = 'linear';
+        particle.style.animationFillMode = 'forwards';
 
         container.appendChild(particle);
 
@@ -2661,6 +3000,11 @@ if (searchInput) {
     searchClear.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
+      // Place card open (wide screens): the × in the search pill closes the card, like Google Maps
+      const ps = document.getElementById('placeSidebar');
+      if (!searchInput.value && ps && ps.classList.contains('open') && document.body.classList.contains('gm-card')) {
+        document.getElementById('closePlaceSidebarBtn').click(); return;
+      }
 
       // Create snap effect before clearing + play glitch sound
       if (searchInput.value.length > 0) {
@@ -2670,6 +3014,7 @@ if (searchInput) {
 
       searchInput.value = '';
       searchRecommendations.classList.remove('active');
+      clearResultDots();
       if (searchEmptyState) searchEmptyState.style.display = 'block';
       updateClearButton();
       searchInput.focus();
@@ -2678,6 +3023,29 @@ if (searchInput) {
 
   // Mobile/Phone mode: expand search bar on focus, collapse on blur
   const topbar = document.getElementById('topbar');
+  searchInput.addEventListener('focus', refreshSearchFix);
+  // Swipe down on the search bar opens the search (like pulling down the Google Maps search)
+  const sbox = document.getElementById('gmSearchBox');
+  if (sbox) {
+    let py = null, px = 0;
+    sbox.addEventListener('pointerdown', e => { py = e.clientY; px = e.clientX; });
+    sbox.addEventListener('pointerup', e => {
+      if (py === null) return;
+      const dy = e.clientY - py, dx = e.clientX - px; py = null;
+      if (Math.abs(dy) < 24 || Math.abs(dy) <= Math.abs(dx) || (e.target.closest && e.target.closest('#menuToggle, .search-clear'))) return;
+      const isOpen = document.activeElement === searchInput || searchRecommendations.classList.contains('active') || (searchEmptyState && searchEmptyState.style.display !== 'none');
+      if (dy > 0 && !isOpen) {                         // pull down: open
+        searchInput.focus();
+        sbox.classList.remove('pulled', 'pushed'); void sbox.offsetWidth; sbox.classList.add('pulled');
+      } else if (dy < 0 && isOpen) {                   // push up: close (the typed text stays)
+        searchInput.blur();
+        searchRecommendations.classList.remove('active'); clearResultDots();
+        if (searchEmptyState) searchEmptyState.style.display = 'none';
+        sbox.classList.remove('pulled', 'pushed'); void sbox.offsetWidth; sbox.classList.add('pushed');
+      }
+    });
+    sbox.addEventListener('pointercancel', () => { py = null; });
+  }
   if (topbar) {
     searchInput.addEventListener('focus', () => {
       if (searchInput.value.trim() === '') {
@@ -2778,7 +3146,7 @@ let isDragging = false;
 
 if (placeSidebar && handle) {
   const onTouchStart = (e) => {
-    if (window.innerWidth > 768) return; // Only on mobile
+    if (document.body.getAttribute('data-display') !== 'phone') return; // bottom sheet: phones and tablets
     startY = e.touches[0].clientY;
     isDragging = true;
     placeSidebar.style.transition = 'none';
